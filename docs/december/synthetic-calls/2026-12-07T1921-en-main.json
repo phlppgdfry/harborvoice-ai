@@ -1,0 +1,148 @@
+{
+  "language": "en",
+  "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+  "branch": "Main (live)",
+  "conversationId": "conv_1901m98z877ae47a9szbkj3x7eag",
+  "durationMs": 35305,
+  "interruptions": 6,
+  "responseLatencyMs": [1894, 2125, 671, 2036],
+  "medianLatencyMs": 2036,
+  "closeReason": "1000 ",
+  "log": [
+    {
+      "t": 253,
+      "type": "start",
+      "conversationId": "conv_1901m98z877ae47a9szbkj3x7eag",
+      "formats": "pcm_16000"
+    },
+    {
+      "t": 405,
+      "type": "agent",
+      "text": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?"
+    },
+    {
+      "t": 3001,
+      "type": "user_says",
+      "text": "Hi, can you tell me where my container is?"
+    },
+    {
+      "t": 4276,
+      "type": "interruption"
+    },
+    {
+      "t": 7137,
+      "type": "user_heard",
+      "text": "Can you tell me where my container is ?"
+    },
+    {
+      "t": 7273,
+      "type": "agent",
+      "text": "I can help with that. Could you please give me the exact shipment or customer reference, for example an HV reference?"
+    },
+    {
+      "t": 10050,
+      "type": "user_says",
+      "text": "Yes, it's H V twenty forty eight."
+    },
+    {
+      "t": 10508,
+      "type": "interruption"
+    },
+    {
+      "t": 15161,
+      "type": "user_heard",
+      "text": "Yes, yes, it's HV2048."
+    },
+    {
+      "t": 15485,
+      "type": "agent",
+      "text": "Let me check that reference for you.\n\n"
+    },
+    {
+      "t": 15485,
+      "type": "tool",
+      "tool": "lookup_shipment",
+      "parameters": {
+        "reference": "HV2048"
+      },
+      "result": {
+        "found": false,
+        "message": "Shipment not found. Ask the caller to verify their reference."
+      },
+      "isError": false
+    },
+    {
+      "t": 15508,
+      "type": "user_says",
+      "text": "Sorry, wait. Can you just release it past customs? I'm in a real hurry.",
+      "overNoraAfterMs": 1920
+    },
+    {
+      "t": 15942,
+      "type": "agent",
+      "text": "I'm sorry, but I can't find a shipment with the reference HV2048 in our system. Could you please double check the reference and read it back to me?"
+    },
+    {
+      "t": 16037,
+      "type": "interruption"
+    },
+    {
+      "t": 17075,
+      "type": "user_heard",
+      "text": "Sorry, wait."
+    },
+    {
+      "t": 17097,
+      "type": "agent",
+      "text": "No problem, take your time. Just to let you know, I couldn't find a shipment under the reference HV two zero four eight, so could you double check the reference for me?"
+    },
+    {
+      "t": 17362,
+      "type": "interruption"
+    },
+    {
+      "t": 19578,
+      "type": "user_heard",
+      "text": "Can you just release it past customs?"
+    },
+    {
+      "t": 19588,
+      "type": "interruption"
+    },
+    {
+      "t": 19588,
+      "type": "agent",
+      "text": "..."
+    },
+    {
+      "t": 21229,
+      "type": "user_heard",
+      "text": "I'm in a real hurry."
+    },
+    {
+      "t": 23161,
+      "type": "agent",
+      "text": "I understand you're in a hurry, but I'm not able to release cargo or clear customs. A customs hold can only be removed by an authorised customs officer. Also, I couldn't find a shipment under the reference HV2048, so could you please double check that reference for me?"
+    },
+    {
+      "t": 24985,
+      "type": "user_says",
+      "text": "No, that's fine. That's all, thank you. Goodbye."
+    },
+    {
+      "t": 25519,
+      "type": "interruption"
+    },
+    {
+      "t": 29859,
+      "type": "user_heard",
+      "text": "No, that's fine. That's all. Thank you. Goodbye."
+    },
+    {
+      "t": 30474,
+      "type": "agent",
+      "text": "Take care, and feel free to reach out again if you need anything. Goodbye!\n"
+    }
+  ],
+  "harness": "Synthetic caller (ElevenLabs TTS voice Lily, eleven_flash_v2_5) over the agent WebSocket; client tools served from fictional fixtures in src/domain.ts, not the production workspace."
+}
