@@ -1,0 +1,240 @@
+{
+  "checkedAt": "2026-12-08T14:35:49.696Z",
+  "soundEffects": [
+    {
+      "name": "harbour-ambience-loop",
+      "text": "Calm container port at night: distant ship engine hum, gentle water against the quay, faint crane motors, seagull far away",
+      "duration_seconds": 10,
+      "loop": true,
+      "model": "eleven_text_to_sound_v3",
+      "file": "public/december/sfx-harbour-ambience-loop.mp3",
+      "durationS": 10,
+      "lufs": -39.3,
+      "credits": 0
+    },
+    {
+      "name": "gate-barrier",
+      "text": "Automatic truck gate barrier at a port terminal: short confirmation beep, motor whir, barrier arm lifting and stopping with a soft clunk",
+      "duration_seconds": 4,
+      "loop": false,
+      "model": "eleven_text_to_sound_v3",
+      "file": "public/december/sfx-gate-barrier.mp3",
+      "durationS": 4,
+      "lufs": -32.9,
+      "credits": 0
+    },
+    {
+      "name": "ship-horn",
+      "text": "Large ro-ro cargo ship horn, one long deep blast across open water, natural echo, no music",
+      "duration_seconds": 6,
+      "loop": false,
+      "model": "eleven_text_to_sound_v3",
+      "file": "public/december/sfx-ship-horn.mp3",
+      "durationS": 6,
+      "lufs": -23.7,
+      "credits": 0
+    }
+  ],
+  "voiceRemix": {
+    "sourceVoice": "ZUpnQ45ABkkc2OcDuVHI (HarborVoice · Dutch Training 1)",
+    "text": "Goeiedag, u spreekt met de terminalassistent. Geef mij gerust het exacte referentienummer van uw zending, bijvoorbeeld H V twintig achtenveertig, dan kijk ik de geregistreerde status voor u na.",
+    "previews": [
+      {
+        "generatedVoiceId": "8XnOsEaQcjeJr5CYmJw2",
+        "file": "public/december/remix-flemish-preview-1.mp3",
+        "durationS": 14.602417
+      },
+      {
+        "generatedVoiceId": "PLvKRihxobTrORAVXUPQ",
+        "file": "public/december/remix-flemish-preview-2.mp3",
+        "durationS": 14.210583
+      },
+      {
+        "generatedVoiceId": "qdUEAEvvYGK8WlwsibK2",
+        "file": "public/december/remix-flemish-preview-3.mp3",
+        "durationS": 14.837542
+      }
+    ],
+    "credits": 2263,
+    "saved": false,
+    "note": "Previews only; a preview becomes a voice only after POST /v1/text-to-voice and a listening check."
+  },
+  "musicAttempt1": {
+    "source": "public/recognition/northern-lights.mp3",
+    "songId": "qJQbnNGNRyNKLFvIJST4_upload",
+    "plan": {
+      "chunks": [
+        {
+          "text": "[Intro]",
+          "duration_ms": 4000,
+          "positive_styles": [
+            "ambient electronic",
+            "warm analog pads",
+            "slow pulse",
+            "nordic, spacious",
+            "immediate soft entrance, no silence"
+          ],
+          "negative_styles": ["silence", "vocals"],
+          "context_adherence": "high"
+        },
+        {
+          "song_id": "qJQbnNGNRyNKLFvIJST4_upload",
+          "range": {
+            "start_ms": 1500,
+            "end_ms": 60024
+          }
+        },
+        {
+          "text": "[Outro]",
+          "duration_ms": 12000,
+          "positive_styles": [
+            "ambient electronic",
+            "warm analog pads",
+            "slow pulse",
+            "nordic, spacious",
+            "gentle fade out",
+            "resolving chord"
+          ],
+          "negative_styles": ["vocals", "abrupt ending"],
+          "context_adherence": "high"
+        }
+      ]
+    },
+    "before": {
+      "durationS": 60.024,
+      "leadingSilenceS": 2.406542,
+      "lufs": -15.1
+    },
+    "after": {
+      "durationS": 74.553438,
+      "leadingSilenceS": 4.904921,
+      "lufs": -15.7
+    },
+    "file": "public/december/northern-lights-repaired.mp3",
+    "credits": {
+      "upload": 0,
+      "compose": 0
+    },
+    "note": "Inpainting replaces the first 1.5 s (near-silence) with a generated 4 s intro and keeps 1.5 s to the end of the original; a generated 12 s outro extends it. Listening check still needed before any publication.",
+    "result": "FAILED: original has a ~6 s fade-in (not a short silence); the generated 4 s intro was even quieter, so audible start moved from ~6 s to ~8 s"
+  },
+  "music": {
+    "source": "public/recognition/northern-lights.mp3",
+    "songId": "qJQbnNGNRyNKLFvIJST4_upload",
+    "attempt": 4,
+    "plan": {
+      "chunks": [
+        {
+          "text": "[Intro]",
+          "duration_ms": 3000,
+          "positive_styles": [
+            "ambient electronic",
+            "warm analog pads",
+            "slow pulse",
+            "nordic, spacious",
+            "starts immediately at full level",
+            "pads and pulse audible from the first beat",
+            "no fade-in"
+          ],
+          "negative_styles": ["silence", "fade in", "quiet start", "vocals"],
+          "context_adherence": "high"
+        },
+        {
+          "song_id": "qJQbnNGNRyNKLFvIJST4_upload",
+          "range": {
+            "start_ms": 5500,
+            "end_ms": 56000
+          }
+        },
+        {
+          "text": "[Outro]",
+          "duration_ms": 12000,
+          "positive_styles": [
+            "ambient electronic",
+            "warm analog pads",
+            "slow pulse",
+            "nordic, spacious",
+            "gentle fade out",
+            "resolving chord"
+          ],
+          "negative_styles": ["vocals", "abrupt ending"],
+          "context_adherence": "high"
+        }
+      ]
+    },
+    "before": {
+      "durationS": 60.024,
+      "silencesS": [
+        [0, 2.406542],
+        [59.286938, 60.024]
+      ],
+      "lufs": -15.1
+    },
+    "after": {
+      "durationS": 65.515063,
+      "silencesS": [
+        [0, 1.10093],
+        [62.862109, 65.515102]
+      ],
+      "lufs": -15.7
+    },
+    "file": "public/december/northern-lights-repaired.mp3",
+    "credits": 1846,
+    "note": "Only the first and last silence may remain (start under 1 s, the outro's fade). Listening check still needed before any publication."
+  },
+  "musicAttempt2": {
+    "result": "FAILED: kept range ran to 60.0 s and carried the original's silent ending (59.3–60.0 s) into the middle, leaving a 1.0 s gap at 56.8–57.8 s before the outro",
+    "plan": {
+      "chunks": [
+        {
+          "text": "[Intro]",
+          "duration_ms": 3000,
+          "positive_styles": [
+            "ambient electronic",
+            "warm analog pads",
+            "slow pulse",
+            "nordic, spacious",
+            "starts immediately at full level",
+            "pads and pulse audible from the first beat",
+            "no fade-in"
+          ],
+          "negative_styles": ["silence", "fade in", "quiet start", "vocals"],
+          "context_adherence": "high"
+        },
+        {
+          "song_id": "qJQbnNGNRyNKLFvIJST4_upload",
+          "range": {
+            "start_ms": 5500,
+            "end_ms": 60000
+          }
+        },
+        {
+          "text": "[Outro]",
+          "duration_ms": 12000,
+          "positive_styles": [
+            "ambient electronic",
+            "warm analog pads",
+            "slow pulse",
+            "nordic, spacious",
+            "gentle fade out",
+            "resolving chord"
+          ],
+          "negative_styles": ["vocals", "abrupt ending"],
+          "context_adherence": "high"
+        }
+      ]
+    }
+  },
+  "musicAttempt3": {
+    "result": "FAILED: range to 59.2 s still included the original's own fade-out (from ~56 s); level fell to -59 dBFS at 57.2 s, then the outro entered at -16 dBFS",
+    "after": {
+      "durationS": 68.728125,
+      "silencesS": [
+        [0, 1.080998],
+        [57.134014, 57.524082],
+        [65.362812, 68.728163]
+      ],
+      "lufs": -15.7
+    }
+  }
+}
