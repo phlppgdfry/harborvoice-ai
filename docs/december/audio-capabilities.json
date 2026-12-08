@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-08T00:19:05.997Z",
+  "ttsFirstAudio": {
+    "eleven_v4_turbo · http": {
+      "samplesMs": [775, 217, 223, 138, 153],
+      "medianMs": 217,
+      "maxMs": 775
+    },
+    "eleven_v4_turbo · websocket": {
+      "error": "WebSocket error"
+    },
+    "eleven_flash_v2_5 · http": {
+      "samplesMs": [281, 203, 166, 151, 157],
+      "medianMs": 166,
+      "maxMs": 281
+    },
+    "eleven_flash_v2_5 · websocket": {
+      "samplesMs": [153, 163, 180, 180, 176],
+      "medianMs": 176,
+      "maxMs": 180
+    }
+  },
+  "multichannelTranscription": {
+    "file": "public/december/demo-call-stereo.mp3",
+    "model": "scribe_v3",
+    "channels": [
+      {
+        "channel": 0,
+        "speaker": "caller",
+        "language": "eng",
+        "text": "Hi, I'm calling about shipment HV2048. Is it ready for pickup? Can you get someone to review the hold today? The customs documents were sent yesterday.",
+        "wordErrorRatePercent": 7.1,
+        "referenceHeard": true
+      },
+      {
+        "channel": 1,
+        "speaker": "nora",
+        "language": "eng",
+        "text": "HV2048 is recorded under a customs hold at Key 4 Zone C, so it is not ready for pickup. I can prepare a human review. What is the reason for the review? Thank you. The review for HV2048 is pending. A colleague will check . Colleague will check the documents.",
+        "wordErrorRatePercent": 18.8,
+        "referenceHeard": true
+      }
+    ]
+  },
+  "contentProvenance": {
+    "elevenlabs-tts": {
+      "status": 401,
+      "body": {
+        "detail": {
+          "type": "authentication_error",
+          "code": "unauthorized",
+          "message": "The API key you used is missing the permission watermark to execute this operation.",
+          "status": "missing_permissions",
+          "request_id": "a089f72983c1a247a773438929223993"
+        }
+      }
+    },
+    "control-sine-tone": {
+      "status": 401,
+      "body": {
+        "detail": {
+          "type": "authentication_error",
+          "code": "unauthorized",
+          "message": "The API key you used is missing the permission watermark to execute this operation.",
+          "status": "missing_permissions",
+          "request_id": "292a61a87b9ef11b687494742c59adbc"
+        }
+      }
+    }
+  },
+  "scope": "Measured from a home connection in Belgium, 5 samples per cell; the WebSocket connection is opened before timing starts. Not a percentile benchmark. Stereo call built from TTS, not a recorded phone call."
+}
