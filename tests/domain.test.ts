@@ -13,6 +13,12 @@ test("lookup requires an exact reference, supports case and whitespace", () => {
   assert.equal(findShipment(state, " hv-2048 ")?.status, "Customs hold");
   assert.equal(findShipment(state, "HV-204"), undefined);
   assert.equal(findShipment(state, "NL-88204")?.id, "HV-2048");
+  // Speech recognition output seen in live calls on 7 Dec 2026.
+  assert.equal(findShipment(state, "HV2048")?.id, "HV-2048");
+  assert.equal(findShipment(state, "HV 2050")?.id, "HV-2050");
+  assert.equal(findShipment(state, "nl 88204")?.id, "HV-2048");
+  assert.equal(findShipment(state, "V2048"), undefined);
+  assert.equal(findShipment(state, " - "), undefined);
 });
 test("unknown shipment cannot create an escalation", () => {
   const state = structuredClone(initialState);

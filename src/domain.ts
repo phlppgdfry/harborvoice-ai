@@ -115,9 +115,18 @@ export const initialState: State = {
   sessions: [],
   audit: [],
 };
+// Spoken references arrive as "HV2048", "HV 2048" or "hv-2048": speech
+// recognition drops or moves the hyphen. Compare letters and digits only,
+// so a voice caller finds the same shipment as a typed one. A partial number
+// still matches nothing.
+const referenceKey = (value: string) =>
+  value.toUpperCase().replace(/[^A-Z0-9]/g, "");
 export function findShipment(state: State, reference: string) {
-  const ref = reference.trim().toUpperCase();
-  return state.shipments.find((s) => s.id === ref || s.reference === ref);
+  const ref = referenceKey(reference);
+  if (!ref) return undefined;
+  return state.shipments.find(
+    (s) => referenceKey(s.id) === ref || referenceKey(s.reference) === ref,
+  );
 }
 export function proposeEscalation(
   state: State,

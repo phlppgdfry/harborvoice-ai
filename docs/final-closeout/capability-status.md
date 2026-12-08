@@ -1,6 +1,6 @@
 # ElevenLabs capability status (current)
 
-Checked 24 November 2026; changelog re-checked 25 November. This file is the **current** view of the 122 rows in the historical [capability matrix](../final-excellence/capability-matrix.json); older matrices are snapshots. Per-item project status lives in [MASTER-COMPLETION-TRACKER.md](MASTER-COMPLETION-TRACKER.md).
+Checked 24 November 2026; changelog re-checked 25 November; agent rows updated 8 December after the credit reset (see [december](../december/README.md)). This file is the **current** view of the 122 rows in the historical [capability matrix](../final-excellence/capability-matrix.json); older matrices are snapshots. Per-item project status lives in [MASTER-COMPLETION-TRACKER.md](MASTER-COMPLETION-TRACKER.md).
 
 ## Counts
 
@@ -24,28 +24,28 @@ Changed rows since the matrix:
 | `probabilistic-testing` | Not verified   | **Verified** — 5 repeats, 40/40                                                                       |
 | `python-sdk`            | Not applicable | **Verified** — read-only [Python SDK example](../../examples/python/agent_test_report.py), SDK 2.79.0 |
 | `privacy`               | Planned        | **Reviewed, owner decision** — recording on, unlimited retention kept; pilot text matches             |
-| `postcall`              | Not verified   | **Configured** — Nora-only HMAC webhook, unsigned call 401; real delivery waits for one call          |
+| `postcall`              | Not verified   | **Verified** — real calls on 7–8 Dec delivered and accepted (200) by the production endpoint          |
 
 ## What is still unused, and when
 
-Credits: the included monthly credits are used up (0 left on 24 November); nothing more can be paid for and no overage is possible. Everything below that needs credits starts **after the reset on 7 December 2026 03:30 CET**. Cost bands are rough: **0** = configuration or read-only, **low** = under ~500 credits, **medium** = ~500–3,000, **high** = over ~3,000. Always read the balance and use estimates before a paid step.
+Credits: reset on 7 December 2026 to 121,000 (next reset 7 January 2027); about 10,000 used on 7–8 December. Agent unit tests now use credits (about 54 per test run); a 35-second voice call about 330. Cost bands are rough: **0** = configuration or read-only, **low** = under ~500 credits, **medium** = ~500–3,000, **high** = over ~3,000. Always read the balance and use estimates before a paid step.
 
 ### December, agent engineering (highest value)
 
-| Capability                          | Plan                                                                                         | Cost             |
-| ----------------------------------- | -------------------------------------------------------------------------------------------- | ---------------- |
-| Microphone test EN/NL/FR            | Owner script in [owner-actions.md](owner-actions.md)                                         | low–medium       |
-| Post-call webhook delivery          | Check `webhook_events` after that same call                                                  | 0 extra          |
-| Native guardrails                   | On a branch: prompt-injection + custom "no release/clearance promise"; unit tests then merge | low (+ per call) |
-| Structured procedure                | Escalation procedure (confirm reference → reason → `request_escalation` → read back status)  | low              |
-| Agent workflows / workflows as code | Split "shipment lookup" and "procedures/knowledge" nodes only if tests show a need           | low–medium       |
-| Agent-to-agent handoff              | Specialist sub-agent for customs questions; only with a concrete test case                   | low–medium       |
-| Analytics, Spotlight, Architect     | Useful once real calls exist (pilot); triage tickets from failed calls                       | 0                |
-| Monitoring and alerts               | Turn on agent alerts (failure rate, tool errors) once there is traffic                       | 0                |
-| OpenTelemetry                       | Only with a collector to send to; otherwise skip                                             | 0                |
-| Widget                              | Embed on the showcase only behind a click, because every visitor call spends credits         | per call         |
-| Realtime models / Speech Engine     | One latency comparison against the current setup                                             | medium           |
-| Multimodal input                    | Text + image (e.g. photo of a seal number) only if it fits the story                         | low              |
+| Capability                          | Plan                                                                                                                                                                            | Cost       |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Microphone test EN/NL/FR            | **Done as synthetic calls** (EN/NL/FR, interruption, latency); a human test is optional                                                                                         | done       |
+| Post-call webhook delivery          | **Done** — 200 for every call                                                                                                                                                   | done       |
+| Native guardrails                   | **Measured, not merged**: prompt-injection guardrail ended calls of callers claiming authority (0/5); custom no-promise guardrail never triggered but added ~1 s median latency | done       |
+| Structured procedure                | **Measured, not merged**: escalation unit tests 8/10 vs 10/10 without it                                                                                                        | done       |
+| Agent workflows / workflows as code | Split "shipment lookup" and "procedures/knowledge" nodes only if tests show a need                                                                                              | low–medium |
+| Agent-to-agent handoff              | Specialist sub-agent for customs questions; only with a concrete test case                                                                                                      | low–medium |
+| Analytics, Spotlight, Architect     | Useful once real calls exist (pilot); triage tickets from failed calls                                                                                                          | 0          |
+| Monitoring and alerts               | Turn on agent alerts (failure rate, tool errors) once there is traffic                                                                                                          | 0          |
+| OpenTelemetry                       | Only with a collector to send to; otherwise skip                                                                                                                                | 0          |
+| Widget                              | Embed on the showcase only behind a click, because every visitor call spends credits                                                                                            | per call   |
+| Realtime models / Speech Engine     | One latency comparison against the current setup                                                                                                                                | medium     |
+| Multimodal input                    | Text + image (e.g. photo of a seal number) only if it fits the story                                                                                                            | low        |
 
 ### December, audio and creative (portfolio)
 

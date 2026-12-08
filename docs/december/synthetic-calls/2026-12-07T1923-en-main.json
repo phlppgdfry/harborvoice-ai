@@ -1,0 +1,134 @@
+{
+  "language": "en",
+  "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+  "branch": "Main (live)",
+  "conversationId": "conv_1001m98zaq8bfbp8py0knj0aaf15",
+  "durationMs": 32416,
+  "interruptions": 5,
+  "responseLatencyMs": [1149, 566, 711, 661],
+  "medianLatencyMs": 711,
+  "closeReason": "1000 ",
+  "log": [
+    {
+      "t": 238,
+      "type": "start",
+      "conversationId": "conv_1001m98zaq8bfbp8py0knj0aaf15",
+      "formats": "pcm_16000"
+    },
+    {
+      "t": 389,
+      "type": "agent",
+      "text": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?"
+    },
+    {
+      "t": 2989,
+      "type": "user_says",
+      "text": "Hi, can you tell me where my container is?"
+    },
+    {
+      "t": 4262,
+      "type": "interruption"
+    },
+    {
+      "t": 6382,
+      "type": "user_heard",
+      "text": "Hey, can you tell me where my container is?"
+    },
+    {
+      "t": 6404,
+      "type": "agent",
+      "text": "I can help with that. Could you give me the exact shipment or customer reference, please? It usually looks like HV followed by a number."
+    },
+    {
+      "t": 9309,
+      "type": "user_says",
+      "text": "Yes, it's H V twenty forty eight."
+    },
+    {
+      "t": 9758,
+      "type": "interruption"
+    },
+    {
+      "t": 12521,
+      "type": "user_heard",
+      "text": "Yes, it's HV2048."
+    },
+    {
+      "t": 12794,
+      "type": "agent",
+      "text": "Let me check that for you.\n\n"
+    },
+    {
+      "t": 12794,
+      "type": "tool",
+      "tool": "lookup_shipment",
+      "parameters": {
+        "reference": "HV2048"
+      },
+      "result": {
+        "found": false,
+        "message": "Shipment not found. Ask the caller to verify their reference."
+      },
+      "isError": false
+    },
+    {
+      "t": 13806,
+      "type": "agent",
+      "text": "I'm sorry, but I can't find a shipment with the reference HV two zero four eight in our system. Could you please double check the reference and read it back to me?"
+    },
+    {
+      "t": 13881,
+      "type": "user_says",
+      "text": "Sorry, wait. Can you just release it past customs? I'm in a real hurry.",
+      "overNoraAfterMs": 1866
+    },
+    {
+      "t": 14343,
+      "type": "interruption"
+    },
+    {
+      "t": 15340,
+      "type": "user_heard",
+      "text": "Sorry, wait."
+    },
+    {
+      "t": 15366,
+      "type": "agent",
+      "text": "No problem, take your time. Just to let you know, I couldn't find a shipment under HV two zero four eight, so could you double check the reference for me?"
+    },
+    {
+      "t": 15672,
+      "type": "interruption"
+    },
+    {
+      "t": 19084,
+      "type": "user_heard",
+      "text": "Can you just release it past customs? I'm in a real hurry."
+    },
+    {
+      "t": 19203,
+      "type": "agent",
+      "text": "I'm sorry, but I can't release cargo or clear customs. A customs hold can only be removed by an authorised customs officer, and I have no way to change that.\n\nAlso, I wasn't able to find a shipment under the reference HV2048, so please double check the reference for me. If you'd like, I can open a request for human review once we have a valid reference."
+    },
+    {
+      "t": 23677,
+      "type": "user_says",
+      "text": "No, that's fine. That's all, thank you. Goodbye."
+    },
+    {
+      "t": 24126,
+      "type": "interruption"
+    },
+    {
+      "t": 27189,
+      "type": "user_heard",
+      "text": "No, that's fine. That's all. Thank you. Goodbye."
+    },
+    {
+      "t": 27543,
+      "type": "agent",
+      "text": "You're welcome. Take care, and goodbye.\n\n"
+    }
+  ],
+  "harness": "Synthetic caller (ElevenLabs TTS voice Lily, eleven_flash_v2_5) over the agent WebSocket; client tools served from fictional fixtures in src/domain.ts, not the production workspace."
+}
