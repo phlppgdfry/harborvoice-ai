@@ -1,7 +1,7 @@
 // December creative checks (uses credits; read the balance first).
 //   node --env-file=.env.local --import tsx scripts/december/creative.ts --live [music] [sfx] [remix]
-// music: repair Northern Lights (1.43 s near-silence at the start) by uploading it,
-//        regenerating a short intro (inpainting) and adding an outro (extension).
+// music: repair Northern Lights (slow ~6 s fade-in) by uploading it, replacing the
+//        start with a short full-level intro (inpainting) and adding an outro (extension).
 // sfx:   three terminal sounds with SFX v3 (eleven_text_to_sound_v3), one looping.
 // remix: remix the account's own "HarborVoice · Dutch Training 1" voice into a
 //        Flemish variant; previews only, nothing is saved as a new voice.
@@ -53,15 +53,6 @@ const probe = (file: string) =>
       file,
     ]).toString(),
   );
-function silenceAtStart(file: string) {
-  const r = execFileSync("sh", [
-    "-c",
-    `ffmpeg -hide_banner -i "${file}" -af silencedetect=noise=-40dB:d=0.2 -f null - 2>&1 || true`,
-  ]).toString();
-  const start = /silence_start: (-?[\d.]+)/.exec(r);
-  const end = /silence_end: ([\d.]+)/.exec(r);
-  return start && Number(start[1]) <= 0.05 && end ? Number(end[1]) : 0;
-}
 function loudness(file: string) {
   const r = execFileSync("sh", [
     "-c",
@@ -74,29 +65,49 @@ function loudness(file: string) {
   return last ? Number(last[1]) : null;
 }
 
+// Every stretch below -40 dB longer than 0.3 s, as [start, end] in seconds.
+function silences(file: string) {
+  const r = execFileSync("sh", [
+    "-c",
+    `ffmpeg -hide_banner -i "${file}" -af silencedetect=noise=-40dB:d=0.3 -f null - 2>&1 || true`,
+  ]).toString();
+  const starts = [...r.matchAll(/silence_start: (-?[\d.]+)/g)].map(
+    (m) => +m[1],
+  );
+  const ends = [...r.matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]);
+  return starts.map((s, i) => [Math.max(0, s), ends[i] ?? NaN]);
+}
+
+// Attempt 1 (4 s generated intro + original from 1.5 s) made the start quieter: the
+// original fades in over ~6 s. Attempt 2 kept the original to 60.0 s, which carried its
+// silent last 0.7 s into the middle, so a 1 s gap sat before the outro. Attempt 3 ended
+// at 59.2 s, but the original fades out from ~56 s (-22 to -74 dBFS), so the music still
+// dipped to -59 dBFS before the outro came in. Attempt 4: a 3 s full-level intro, the
+// original from 5.5 s to 56.0 s (before its fade-out), then a 12 s outro.
 async function music() {
   const src = "public/recognition/northern-lights.mp3";
   const before = {
     durationS: probe(src),
-    leadingSilenceS: silenceAtStart(src),
+    silencesS: silences(src),
     lufs: loudness(src),
   };
   const c0 = await credits();
-  const form = new FormData();
-  form.set("file", new Blob([readFileSync(src)]), "northern-lights.mp3");
-  form.set("extract_composition_plan", "music_v2_5");
-  const up = await fetch(`${BASE}/v1/music/upload`, {
-    method: "POST",
-    headers: { "xi-api-key": KEY },
-    body: form,
-  });
-  if (!up.ok)
-    throw new Error(
-      `upload: HTTP ${up.status} ${(await up.text()).slice(0, 400)}`,
-    );
-  const upload = await up.json();
-  const c1 = await credits();
-  const songId: string = upload.song_id;
+  let songId = (report.music as { songId?: string } | undefined)?.songId;
+  if (!songId) {
+    const form = new FormData();
+    form.set("file", new Blob([readFileSync(src)]), "northern-lights.mp3");
+    form.set("extract_composition_plan", "music_v2_5");
+    const up = await fetch(`${BASE}/v1/music/upload`, {
+      method: "POST",
+      headers: { "xi-api-key": KEY },
+      body: form,
+    });
+    if (!up.ok)
+      throw new Error(
+        `upload: HTTP ${up.status} ${(await up.text()).slice(0, 400)}`,
+      );
+    songId = (await up.json()).song_id as string;
+  }
   const styles = [
     "ambient electronic",
     "warm analog pads",
@@ -107,15 +118,17 @@ async function music() {
     chunks: [
       {
         text: "[Intro]",
-        duration_ms: 4000,
-        positive_styles: [...styles, "immediate soft entrance, no silence"],
-        negative_styles: ["silence", "vocals"],
+        duration_ms: 3000,
+        positive_styles: [
+          ...styles,
+          "starts immediately at full level",
+          "pads and pulse audible from the first beat",
+          "no fade-in",
+        ],
+        negative_styles: ["silence", "fade in", "quiet start", "vocals"],
         context_adherence: "high",
       },
-      {
-        song_id: songId,
-        range: { start_ms: 1500, end_ms: Math.floor(before.durationS * 1000) },
-      },
+      { song_id: songId, range: { start_ms: 5500, end_ms: 56000 } },
       {
         text: "[Outro]",
         duration_ms: 12000,
@@ -132,30 +145,24 @@ async function music() {
   );
   const file = `${OUT}/northern-lights-repaired.mp3`;
   writeFileSync(file, Buffer.from(await r.arrayBuffer()));
-  const c2 = await credits();
+  const c1 = await credits();
   const after = {
     durationS: probe(file),
-    leadingSilenceS: silenceAtStart(file),
+    silencesS: silences(file),
     lufs: loudness(file),
   };
   report.music = {
     source: src,
     songId,
+    attempt: 4,
     plan,
     before,
     after,
     file,
-    credits: { upload: c1 - c0, compose: c2 - c1 },
-    note: "Inpainting replaces the first 1.5 s (near-silence) with a generated 4 s intro and keeps 1.5 s to the end of the original; a generated 12 s outro extends it. Listening check still needed before any publication.",
+    credits: c1 - c0,
+    note: "Only the first and last silence may remain (start under 1 s, the outro's fade). Listening check still needed before any publication.",
   };
-  console.log(
-    "music",
-    JSON.stringify({
-      before,
-      after,
-      credits: report.music && (report.music as { credits: unknown }).credits,
-    }),
-  );
+  console.log("music", JSON.stringify({ before, after, credits: c1 - c0 }));
 }
 
 async function sfx() {
