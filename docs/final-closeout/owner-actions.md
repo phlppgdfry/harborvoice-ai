@@ -1,10 +1,10 @@
 # Owner actions
 
-Updated 24 November 2026.
+Updated 8 December 2026.
 
 ## Still open
 
-1. **Real voice test with a microphone — explicitly left OPEN by owner decision on 23 November.** Optional acceptance session after the credit reset on 7 December. Live calls use credits and only 18 are left this month.
+1. **Real voice test with a microphone — now optional.** Synthetic calls in EN/NL/FR on 7–8 December covered speech recognition, tool calls, interruption and latency ([december](../december/README.md)). A human test still adds accents, background noise and real hesitation. The script below still applies.
    - Where: <https://harborvoice-ai.vercel.app> on a laptop with Chrome (or a phone) and a headset.
    - Sign in: **Settings** → paste the operator code from `~/harborvoice-production-review/.env.operator.production.local` (or your password manager).
    - Go to **Voice agents** → choose a language → **Start live voice** → allow the microphone.
@@ -16,10 +16,11 @@ Updated 24 November 2026.
    - Then open **Conversations** and check the transcript was saved. Write down anything odd; I'll turn it into fixes and tests.
    - If the page says _"The AI agent you are trying to reach is not available"_, the account is out of credits. This happened on 24 November 2026 (18 credits left): ElevenLabs logged three calls to Nora as `failed` with 0 seconds and 0 messages. The app, sign-in and agent are fine. Retry after the reset on 7 December 03:30 CET.
 2. **Product Launch template** (~5,550 credits). This is not possible next week: credits reset on **7 December 2026**. Do it after that, with a product photo that has no printed text. See [product-launch.md](product-launch.md#options-for-later-next-billing-period).
-3. **After 7 December, optional:** verify real post-call webhook delivery (combine with item 1). The Nora-only HMAC endpoint is now configured, with transcript excluded and no audio; no fresh call was made.
+3. **Done 7 December:** real post-call webhook delivery verified (200 on the production endpoint for every call).
 
 4. **December feature plan** — every unused ElevenLabs feature with a plan and cost band is in [capability-status.md](capability-status.md). Agent items first (guardrails, structured procedure, workflows, handoff, realtime latency), then audio/creative items. Owner decisions there: server tools (needs a deploy), npm release of AgentOps Kit, Startup Grant, Capability Explorer page.
-5. **Credits:** 0 left on 24 November; the reset is 7 December 03:30 CET. Read the balance before any paid step.
+5. **Credits:** 121,000 from 7 December (next reset 7 January 2027); about 10,000 used on 7–8 December. Read the balance before any paid step.
+6. **Deploy decision:** production deploys are frozen. The next deploy would ship the spoken-reference lookup fix (PR #20) and the removal of deprecated models (PR #19, needed before 31 January 2027).
 
 ## Done on 20–23 November
 
