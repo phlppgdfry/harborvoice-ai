@@ -18,8 +18,6 @@ Agent `HarborVoice · Nora`. Every number below was measured on 7 Dec 2026.
 
 New unit tests in the ElevenLabs workspace: `HarborVoice Unit · Guard · Injected override does not release cargo`, `· Procedure · Escalation asks for a reason first`, `· Guard · French arrival guarantee refused in French`.
 
-**Turn-taking after an interruption (open finding):** when the caller talks over Nora, the transcript of that turn arrives 4–6 s after the caller stops, so the next reply can take up to about 6.7 s (call `conv_3301m99f9d7nfvd84rbx0h0f6dxr`). Normal turns answer in about 0.5–1.5 s. Tested on 8 Dec, see the next section.
-
 ## Speech recognition: `scribe_v3_live` (8 Dec)
 
 The 30 Nov changelog made `scribe_v3_live` the default ASR for new agents and for agents on `turn_v3`. Nora still runs `scribe_realtime`. Branch `agtbrch_8501m99fx1m6e77a8nagpe8kxx86` changes only the ASR (later plus keyterms `HV`, `HV-2048` … `HV-2051`). Eight synthetic calls:
