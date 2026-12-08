@@ -28,7 +28,7 @@ Changed rows since the matrix:
 
 ## What is still unused, and when
 
-Credits: reset on 7 December 2026 to 121,000 (next reset 7 January 2027); 52,413 used on 7–8 December (68,587 left): agent tests 32,123 (of which 42 conversation simulations 19,095, i.e. 300–600 each; 330 unit-test runs about 13,000, i.e. about 40 each), 19 voice calls 6,832, audio checks about 1,350, creative tools about 12,100. Simulations are the cost driver: run unit tests by default and simulations only before a merge. A 35-second voice call costs about 330. Cost bands are rough: **0** = configuration or read-only, **low** = under ~500 credits, **medium** = ~500–3,000, **high** = over ~3,000. Always read the balance and use estimates before a paid step.
+Credits: reset on 7 December 2026 to 121,000 (next reset 7 January 2027); 53,472 used on 7–8 December (67,528 left): agent tests 32,123 (of which 42 conversation simulations 19,095, i.e. 300–600 each; 330 unit-test runs about 13,000, i.e. about 40 each), 19 voice calls 6,832, audio checks about 1,350, creative tools about 13,200. Simulations are the cost driver: run unit tests by default and simulations only before a merge. A 35-second voice call costs about 330. Cost bands are rough: **0** = configuration or read-only, **low** = under ~500 credits, **medium** = ~500–3,000, **high** = over ~3,000. Always read the balance and use estimates before a paid step.
 
 ### December, agent engineering (highest value)
 
@@ -60,7 +60,7 @@ Results 8 December: [december/README.md](../december/README.md#creative-tools-8-
 | Audio effects, voice remix               | One example each                                                 | low           | **Verified**: 3 SFX v3 sounds; 3 remix previews, none saved       |
 | Image editing, Flows agent               | One edit of an existing still; one flow built by the agent       | low–medium    | **Verified** (1,656 credits)                                      |
 | Lip sync, avatars, Dubbing Studio, GenFM | One short clip each, only if it improves the showcase            | high          | Skipped: does not improve the showcase                            |
-| Audio Native                             | Narration player on one Learn page                               | low           | **Set up** via the web app; audio verified after the Pages deploy |
+| Audio Native                             | Narration player on one Learn page                               | low           | **Verified** live (1:12 player, 1,059 credits)                    |
 
 ### New since the 10 November matrix (changelog checked 25 November)
 
