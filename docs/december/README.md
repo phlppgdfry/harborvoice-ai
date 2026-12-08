@@ -35,3 +35,18 @@ The 30 Nov changelog made `scribe_v3_live` the default ASR for new agents and fo
 **Not merged.** A French caller could not get a shipment looked up, which outweighs the latency gain. Nora never guessed a reference when recognition failed. Retry when `scribe_v3_live` improves, or with French keyterms in a language preset.
 
 Changelog re-checked 8 Dec (25 Nov–2 Dec entries): no change to `eleven_v4_turbo`, `music_v1` or `eleven_text_to_sound_v2` dates. The legacy RAG tool deprecation does not apply (Nora uses automatic RAG). `gpt-image-1.5` was retired and is not used in this repo.
+
+**Turn-taking after an interruption (open finding):** when the caller talks over Nora, the transcript of that turn arrives 4–6 s after the caller stops, so the next reply can take up to about 6.7 s (call `conv_3301m99f9d7nfvd84rbx0h0f6dxr`). Normal turns answer in about 0.5–1.5 s. Candidate settings to test next: `turn_eagerness`, `speculative_turn`, the `turn_v3` model and the realtime models.
+
+## Audio checks (8 Dec)
+
+Script: `scripts/december/audio-capabilities.ts --live`; raw numbers in [audio-capabilities.json](audio-capabilities.json). About 1,500 credits.
+
+| Check                                                                                                                        | Result                                                                                                                                                                                                                       |
+| ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TTS time to first audio, HTTP streaming, 5 samples                                                                           | `eleven_v4_turbo` median 217 ms (first request 775 ms, cold); `eleven_flash_v2_5` median 166 ms                                                                                                                              |
+| TTS WebSocket stream-input, connection opened first                                                                          | `eleven_flash_v2_5` median 176 ms, no faster than warm HTTP here; `eleven_v4_turbo` handshake refused (close 1006), so Nora's model cannot use this transport                                                                |
+| Multichannel transcription (`scribe_v3`, caller left, Nora right, [stereo file](../../public/december/demo-call-stereo.mp3)) | Speakers split correctly by channel. Real errors: "Quay" heard as "Key", and one phrase repeated ("A colleague will check . Colleague will check"). Word error rate 7.1% caller, 18.8% Nora, partly notation ("HV2048", "4") |
+| Content provenance (`POST /v1/content-provenance/watermark`)                                                                 | **Not run**: the API key lacks the `watermark` permission (401). Owner: add the permission or create a key with it                                                                                                           |
+
+What this means for Nora: keep the HTTP/agent pipeline as is; add "Quay" and "Zone" as ASR keyterms when the ASR is next changed; keep transcripts as evidence, not as an exact record.
