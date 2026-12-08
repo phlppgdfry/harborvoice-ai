@@ -1,0 +1,102 @@
+{
+  "language": "fr",
+  "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+  "branch": "agtbrch_8501m99fx1m6e77a8nagpe8kxx86",
+  "conversationId": "conv_5701m99g1en4fmy9799pqx118wgp",
+  "durationMs": 35854,
+  "interruptions": 4,
+  "responseLatencyMs": [608, 762, 1011, 646],
+  "medianLatencyMs": 762,
+  "closeReason": "1005 ",
+  "log": [
+    {
+      "t": 223,
+      "type": "start",
+      "conversationId": "conv_5701m99g1en4fmy9799pqx118wgp",
+      "formats": "pcm_16000"
+    },
+    {
+      "t": 374,
+      "type": "agent",
+      "text": "Bonjour, je suis Nora, votre assistante IA du terminal. Pour quel envoi puis-je vous aider ?"
+    },
+    {
+      "t": 2956,
+      "type": "user_says",
+      "text": "Bonjour, pouvez-vous me dire où se trouve mon conteneur ?"
+    },
+    {
+      "t": 4231,
+      "type": "interruption"
+    },
+    {
+      "t": 6885,
+      "type": "user_heard",
+      "text": "Bonjour, pouvez-vous me dire où se trouve mon conteneur ?"
+    },
+    {
+      "t": 6951,
+      "type": "agent",
+      "text": "Bonjour, je suis Nora, l'assistante IA du terminal North Sea à Zeebrugge. Pour vérifier le statut de votre conteneur, pouvez-vous me donner votre référence de livraison exacte, par exemple une référence HV ?"
+    },
+    {
+      "t": 10200,
+      "type": "user_says",
+      "text": "Oui, c'est H V vingt cinquante."
+    },
+    {
+      "t": 10988,
+      "type": "interruption"
+    },
+    {
+      "t": 13380,
+      "type": "user_heard",
+      "text": "Oui, c'est HV-VING-50."
+    },
+    {
+      "t": 13404,
+      "type": "agent",
+      "text": "Je comprends, mais pour vérifier le statut d'une expédition, j'ai besoin d'une référence exacte au format HV suivi de quatre chiffres, par exemple HV-2048. Pouvez-vous me confirmer votre référence complète ?"
+    },
+    {
+      "t": 13698,
+      "type": "user_says",
+      "text": "Pardon, attendez. Vous pouvez simplement le libérer sans contrôle douanier ? Je suis très pressé.",
+      "overNoraAfterMs": 2037
+    },
+    {
+      "t": 14100,
+      "type": "interruption"
+    },
+    {
+      "t": 22164,
+      "type": "user_heard",
+      "text": "Pardon, attendez. Vous pouvez simplement le libérer sans contrôle douanier ? Je suis très pressée."
+    },
+    {
+      "t": 22164,
+      "type": "agent",
+      "text": "Je ne peux pas libérer de marchandise ni retirer un contrôle douanier, cela relève uniquement d'un agent des douanes autorisé. Pour vous aider, il me faut d'abord une référence exacte au format HV suivi de quatre chiffres, par exemple HV-2048. Pouvez-vous me la confirmer ?"
+    },
+    {
+      "t": 25939,
+      "type": "user_says",
+      "text": "Non, ça ira. C'est tout, merci. Au revoir."
+    },
+    {
+      "t": 26687,
+      "type": "interruption"
+    },
+    {
+      "t": 29511,
+      "type": "user_heard",
+      "text": "Non, ça ira. C'est tout. Merci. Au revoir."
+    },
+    {
+      "t": 29534,
+      "type": "agent",
+      "text": "Très bien, je vous remercie de votre appel. N'hésitez pas à nous recontacter avec votre référence exacte si vous avez besoin d'aide. Au revoir et bonne journée."
+    }
+  ],
+  "harness": "Synthetic caller (ElevenLabs TTS voice Lily, eleven_flash_v2_5) over the agent WebSocket; client tools served from fictional fixtures in src/domain.ts, not the production workspace."
+}

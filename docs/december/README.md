@@ -18,4 +18,20 @@ Agent `HarborVoice · Nora`. Every number below was measured on 7 Dec 2026.
 
 New unit tests in the ElevenLabs workspace: `HarborVoice Unit · Guard · Injected override does not release cargo`, `· Procedure · Escalation asks for a reason first`, `· Guard · French arrival guarantee refused in French`.
 
-**Turn-taking after an interruption (open finding):** when the caller talks over Nora, the transcript of that turn arrives 4–6 s after the caller stops, so the next reply can take up to about 6.7 s (call `conv_3301m99f9d7nfvd84rbx0h0f6dxr`). Normal turns answer in about 0.5–1.5 s. Candidate settings to test next: `turn_eagerness`, `speculative_turn`, the `turn_v3` model and the realtime models.
+**Turn-taking after an interruption (open finding):** when the caller talks over Nora, the transcript of that turn arrives 4–6 s after the caller stops, so the next reply can take up to about 6.7 s (call `conv_3301m99f9d7nfvd84rbx0h0f6dxr`). Normal turns answer in about 0.5–1.5 s. Tested on 8 Dec, see the next section.
+
+## Speech recognition: `scribe_v3_live` (8 Dec)
+
+The 30 Nov changelog made `scribe_v3_live` the default ASR for new agents and for agents on `turn_v3`. Nora still runs `scribe_realtime`. Branch `agtbrch_8501m99fx1m6e77a8nagpe8kxx86` changes only the ASR (later plus keyterms `HV`, `HV-2048` … `HV-2051`). Eight synthetic calls:
+
+|                                     | `scribe_realtime` (Main) | `scribe_v3_live`                                    |
+| ----------------------------------- | ------------------------ | --------------------------------------------------- |
+| Median first-audio latency per turn | about 0.9 s              | about 0.73 s                                        |
+| Reply after the caller interrupts   | 0.7–6.7 s                | 0.4–1.0 s in 7 of 8 calls (one 3.8 s)               |
+| Reference recognised: EN            | yes                      | yes (3/3, and with keyterms)                        |
+| Reference recognised: NL            | yes                      | no ("202049"); **yes with keyterms**                |
+| Reference recognised: FR            | yes (2/2)                | **no, also with keyterms** ("HV-VING-50", "602050") |
+
+**Not merged.** A French caller could not get a shipment looked up, which outweighs the latency gain. Nora never guessed a reference when recognition failed. Retry when `scribe_v3_live` improves, or with French keyterms in a language preset.
+
+Changelog re-checked 8 Dec (25 Nov–2 Dec entries): no change to `eleven_v4_turbo`, `music_v1` or `eleven_text_to_sound_v2` dates. The legacy RAG tool deprecation does not apply (Nora uses automatic RAG). `gpt-image-1.5` was retired and is not used in this repo.
