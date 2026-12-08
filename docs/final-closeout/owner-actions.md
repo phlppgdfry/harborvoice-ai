@@ -19,7 +19,7 @@ Updated 8 December 2026.
 3. **Done 7 December:** real post-call webhook delivery verified (200 on the production endpoint for every call).
 
 4. **December feature plan** — every unused ElevenLabs feature with a plan and cost band is in [capability-status.md](capability-status.md). Agent items first (guardrails, structured procedure, workflows, handoff, realtime latency), then audio/creative items. Owner decisions there: server tools (needs a deploy), npm release of AgentOps Kit, Startup Grant, Capability Explorer page.
-5. **Credits:** 121,000 from 7 December (next reset 7 January 2027); about 10,000 used on 7–8 December. Read the balance before any paid step.
+5. **Credits:** 121,000 from 7 December (next reset 7 January 2027); 40,300 used on 7–8 December (80,700 left): agent tests 32,123 (of which 42 conversation simulations 19,095, i.e. 300–600 each; 330 unit-test runs about 13,000, i.e. about 40 each), 19 voice calls 6,832, audio checks about 1,350. Simulations are the cost driver: run unit tests by default and simulations only before a merge. Read the balance before any paid step.
 6. **Deploy decision:** production deploys are frozen. The next deploy would ship the spoken-reference lookup fix (PR #20) and the removal of deprecated models (PR #19, needed before 31 January 2027).
 
 ## Done on 20–23 November

@@ -28,7 +28,7 @@ Changed rows since the matrix:
 
 ## What is still unused, and when
 
-Credits: reset on 7 December 2026 to 121,000 (next reset 7 January 2027); about 10,000 used on 7–8 December. Agent unit tests now use credits (about 54 per test run); a 35-second voice call about 330. Cost bands are rough: **0** = configuration or read-only, **low** = under ~500 credits, **medium** = ~500–3,000, **high** = over ~3,000. Always read the balance and use estimates before a paid step.
+Credits: reset on 7 December 2026 to 121,000 (next reset 7 January 2027); 40,300 used on 7–8 December (80,700 left): agent tests 32,123 (of which 42 conversation simulations 19,095, i.e. 300–600 each; 330 unit-test runs about 13,000, i.e. about 40 each), 19 voice calls 6,832, audio checks about 1,350. Simulations are the cost driver: run unit tests by default and simulations only before a merge. A 35-second voice call costs about 330. Cost bands are rough: **0** = configuration or read-only, **low** = under ~500 credits, **medium** = ~500–3,000, **high** = over ~3,000. Always read the balance and use estimates before a paid step.
 
 ### December, agent engineering (highest value)
 
