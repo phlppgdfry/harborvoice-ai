@@ -8,9 +8,14 @@ export default defineConfig({
     {
       name: "public-build-provenance",
       generateBundle() {
-        const commit = execFileSync("git", ["rev-parse", "HEAD"], {
-          encoding: "utf8",
-        }).trim();
+        // Vercel CLI deploys upload files without .git; the platform passes the
+        // commit instead. Fall back to git for local and CI builds.
+        const commit =
+          process.env.VERCEL_GIT_COMMIT_SHA ||
+          process.env.GITHUB_SHA ||
+          execFileSync("git", ["rev-parse", "HEAD"], {
+            encoding: "utf8",
+          }).trim();
         const { version } = JSON.parse(readFileSync("package.json", "utf8"));
         this.emitFile({
           type: "asset",
