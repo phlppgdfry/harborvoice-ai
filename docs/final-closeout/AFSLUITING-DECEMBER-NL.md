@@ -5,7 +5,7 @@ Stand op 9 december 2026. Dit is het eindoverzicht na de creditreset van 7 decem
 ## In één oogopslag
 
 - **77 van de 122 ElevenLabs-functies zijn aantoonbaar gebruikt** (63%). Van de 98 functies die dit abonnement (Creator) toelaat, is dat **79%**. Op 24 november waren het er 63. De volledige telling staat in [capability-status.md](capability-status.md).
-- **Credits:** 53,472 van 121,000 gebruikt sinds 7 december, dus nog 67,528 over tot de reset op 7 januari 2027.
+- **Credits:** 64,454 van 121,000 gebruikt sinds 7 december, dus nog 56,546 over tot de reset op 7 januari 2027. Op 9 december ging er ongeveer 11,000 naar 22 synthetische oproepen, unittests op de Realtime-branch en de audiochecks.
 - **Alles wat zonder jou kon, is afgewerkt.** Wat overblijft, vraagt jouw akkoord of echte mensen.
 
 ## Wat in december is afgewerkt
