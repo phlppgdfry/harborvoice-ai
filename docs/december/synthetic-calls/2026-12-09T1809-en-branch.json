@@ -5,12 +5,7 @@
   "conversationId": "conv_5701m9dzx3kbfebatab4jpkkwac9",
   "durationMs": 33491,
   "interruptions": 4,
-  "responseLatencyMs": [
-    1943,
-    1510,
-    595,
-    1569
-  ],
+  "responseLatencyMs": [1943, 1510, 595, 1569],
   "medianLatencyMs": 1569,
   "closeReason": "1000 ",
   "log": [

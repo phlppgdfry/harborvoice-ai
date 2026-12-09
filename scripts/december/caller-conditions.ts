@@ -6,7 +6,7 @@
 //    audio and a saved two-speaker clip.
 //   node --env-file=.env.local --import tsx scripts/december/caller-conditions.ts --live
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 
 if (!process.argv.includes("--live"))
   throw new Error("Pass --live: this uses credits.");
@@ -83,7 +83,7 @@ async function effects() {
       .toLowerCase()}.mp3`;
     writeFileSync(file, Buffer.from(await r.arrayBuffer()));
     const form = new FormData();
-    form.set("file", new Blob([execFileSync("cat", [file])]), "caller.mp3");
+    form.set("file", new Blob([readFileSync(file)]), "caller.mp3");
     form.set("model_id", "scribe_v3");
     form.set("language_code", "eng");
     const s = await fetch(`${BASE}/v1/speech-to-text`, {

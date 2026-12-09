@@ -5,18 +5,8 @@
   "conversationId": "conv_4201m9e0rf6heb8b1nxf9gfz6c3r",
   "durationMs": 34602,
   "interruptions": 4,
-  "responseLatencyMs": [
-    1042,
-    745,
-    644,
-    746
-  ],
-  "transcriptAfterSpeechEndMs": [
-    1009,
-    745,
-    602,
-    743
-  ],
+  "responseLatencyMs": [1042, 745, 644, 746],
+  "transcriptAfterSpeechEndMs": [1009, 745, 602, 743],
   "medianLatencyMs": 746,
   "closeReason": "1005 ",
   "log": [

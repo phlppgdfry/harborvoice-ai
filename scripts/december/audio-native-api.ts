@@ -13,8 +13,9 @@ const credits = async () =>
   (await (await fetch(`${BASE}/v1/user/subscription`, { headers: H })).json())
     .character_count as number;
 
-const html =
-  "<html><body><div><p>“It worked when I tried it” is not a test. This tutorial shows how to write down what a voice agent should do, record what it did, and compare the two in a way a colleague can re-run.</p></div></body></html>";
+const intro =
+  "“It worked when I tried it” is not a test. This tutorial shows how to write down what a voice agent should do, record what it did, and compare the two in a way a colleague can re-run.";
+const html = `<html><body><div><p>${intro}</p></div></body></html>`;
 const c0 = await credits();
 const form = new FormData();
 form.set("name", "HarborVoice Learn · Testing voice agents (API)");
@@ -59,7 +60,7 @@ const report = {
     status: settings.settings?.status,
     audioUrlPresent: Boolean(settings.settings?.audio_url),
   },
-  characters: html.replace(/<[^>]+>/g, "").length,
+  characters: intro.length,
   credits: (await credits()) - c0,
   note: "API path proven (create + convert + read settings). Listing projects needs the Studio API, which this plan does not allow (403), so the project id is kept here.",
 };
