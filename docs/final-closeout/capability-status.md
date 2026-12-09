@@ -1,19 +1,21 @@
 # ElevenLabs capability status (current)
 
-Checked 24 November 2026; changelog re-checked 25 November; agent rows updated 8 December after the credit reset (see [december](../december/README.md)). This file is the **current** view of the 122 rows in the historical [capability matrix](../final-excellence/capability-matrix.json); older matrices are snapshots. Per-item project status lives in [MASTER-COMPLETION-TRACKER.md](MASTER-COMPLETION-TRACKER.md).
+Checked 24 November 2026; changelog re-checked 25 November; agent rows updated 8 December after the credit reset; counts updated 9 December (see [december](../december/README.md)). This file is the **current** view of the 122 rows in the historical [capability matrix](../final-excellence/capability-matrix.json); older matrices are snapshots. Per-item project status lives in [MASTER-COMPLETION-TRACKER.md](MASTER-COMPLETION-TRACKER.md).
 
 ## Counts
 
-| Status                                                   | Matrix (10 Nov) | Now (24 Nov) |
-| -------------------------------------------------------- | --------------: | -----------: |
-| Verified (existing or live)                              |              59 |       **63** |
-| Configured, delivery not yet proven (post-call webhooks) |               2 |            2 |
-| Reviewed, owner decision (privacy and retention)         |               0 |            1 |
-| Planned / not yet demonstrated                           |              33 |           30 |
-| Plan restricted, permission blocked or blocked           |              18 |           18 |
-| Submitted for external review                            |               2 |            2 |
-| Not applicable, not supported or not verified            |               8 |            6 |
-| **Total**                                                |         **122** |      **122** |
+| Status                                                   | Matrix (10 Nov) |  24 Nov | Now (9 Dec) |
+| -------------------------------------------------------- | --------------: | ------: | ----------: |
+| Verified (existing or live)                              |              59 |      63 |      **74** |
+| Configured, delivery not yet proven (workspace webhooks) |               2 |       2 |           1 |
+| Reviewed, owner decision (privacy and retention)         |               0 |       1 |           1 |
+| Planned / not yet demonstrated                           |              33 |      30 |          20 |
+| Plan restricted, permission blocked or blocked           |              18 |      18 |          18 |
+| Submitted for external review                            |               2 |       2 |           2 |
+| Not applicable, not supported or not verified            |               8 |       6 |           6 |
+| **Total**                                                |         **122** | **122** |     **122** |
+
+Verified since 24 November (11 rows): `postcall`, `tts-ws`, `voice-remix`, `multichannel-stt`, `music-inpaint`, `music-extend`, `flows-agent`, `image-edit`, `audio-native`, `guardrails` and `procedures` (the last two measured on a branch and deliberately not merged). Of the 98 rows this plan allows, 74 are verified (76%). The 20 still planned are listed in [AFSLUITING-DECEMBER-NL.md](AFSLUITING-DECEMBER-NL.md).
 
 Changed rows since the matrix:
 
@@ -51,16 +53,16 @@ Credits: reset on 7 December 2026 to 121,000 (next reset 7 January 2027); 53,472
 
 Results 8 December: [december/README.md](../december/README.md#creative-tools-8-dec).
 
-| Capability                               | Plan                                                             | Cost          | Result 8 Dec                                                      |
-| ---------------------------------------- | ---------------------------------------------------------------- | ------------- | ----------------------------------------------------------------- |
-| Product Launch template retry            | Text-free product photo ([product-launch.md](product-launch.md)) | high (~5,550) | **Run, gate failed** (invented stopper on the lid); not published |
-| TTS and dialogue WebSockets              | Latency script next to the existing HTTP streaming benchmark     | low           | **Verified** (TTS); `eleven_v4_turbo` refused on stream-input     |
-| Multichannel transcription               | Two-speaker stereo recording of a demo call                      | low           | **Verified**; "Quay" heard as "Key"                               |
-| Music inpainting / continuation          | Extend or repair one existing track                              | medium        | **Verified** on attempt 4; listening check open                   |
-| Audio effects, voice remix               | One example each                                                 | low           | **Verified**: 3 SFX v3 sounds; 3 remix previews, none saved       |
-| Image editing, Flows agent               | One edit of an existing still; one flow built by the agent       | low–medium    | **Verified** (1,656 credits)                                      |
-| Lip sync, avatars, Dubbing Studio, GenFM | One short clip each, only if it improves the showcase            | high          | Skipped: does not improve the showcase                            |
-| Audio Native                             | Narration player on one Learn page                               | low           | **Verified** live (1:12 player, 1,059 credits)                    |
+| Capability                               | Plan                                                             | Cost          | Result 8 Dec                                                                                                             |
+| ---------------------------------------- | ---------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Product Launch template retry            | Text-free product photo ([product-launch.md](product-launch.md)) | high (~5,550) | **Run, gate failed** (invented stopper on the lid); not published                                                        |
+| TTS and dialogue WebSockets              | Latency script next to the existing HTTP streaming benchmark     | low           | **Verified** (TTS); `eleven_v4_turbo` refused on stream-input                                                            |
+| Multichannel transcription               | Two-speaker stereo recording of a demo call                      | low           | **Verified**; "Quay" heard as "Key"                                                                                      |
+| Music inpainting / continuation          | Extend or repair one existing track                              | medium        | **Verified** on attempt 4; listening check open                                                                          |
+| Audio effects, voice remix               | One example each                                                 | low           | 3 SFX v3 sounds (`sfx` row); 3 remix previews, none saved, transcripts match the script; speech audio effects not tested |
+| Image editing, Flows agent               | One edit of an existing still; one flow built by the agent       | low–medium    | **Verified** (1,656 credits)                                                                                             |
+| Lip sync, avatars, Dubbing Studio, GenFM | One short clip each, only if it improves the showcase            | high          | Skipped: does not improve the showcase                                                                                   |
+| Audio Native                             | Narration player on one Learn page                               | low           | **Verified** live (1:12 player, 1,059 credits)                                                                           |
 
 ### New since the 10 November matrix (changelog checked 25 November)
 

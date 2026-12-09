@@ -42,22 +42,34 @@
       {
         "generatedVoiceId": "8XnOsEaQcjeJr5CYmJw2",
         "file": "public/december/remix-flemish-preview-1.mp3",
-        "durationS": 14.602417
+        "durationS": 14.602417,
+        "transcript": "Goeiedag, u spreekt met de terminalassistent. Geef mij gerust het exacte referentienummer van uw zending, bijvoorbeeld HV2048. Dan kijk ik de geregistreerde status voor u na.",
+        "wordErrorRatePercent": 13.8
       },
       {
         "generatedVoiceId": "PLvKRihxobTrORAVXUPQ",
         "file": "public/december/remix-flemish-preview-2.mp3",
-        "durationS": 14.210583
+        "durationS": 14.210583,
+        "transcript": "Goedendag, u spreekt met de terminal assistent. Geef mij gerust het exacte referentienummer van uw zending, bijvoorbeeld HV2048. Dan kijk ik de geregistreerde status voor u na.",
+        "wordErrorRatePercent": 24.1
       },
       {
         "generatedVoiceId": "qdUEAEvvYGK8WlwsibK2",
         "file": "public/december/remix-flemish-preview-3.mp3",
-        "durationS": 14.837542
+        "durationS": 14.837542,
+        "transcript": "Goedendag, u spreekt met de terminal assistent. Geef mij gerust het exacte referentienummer van uw zending, bijvoorbeeld HV2048. Dan kijk ik de geregistreerde status voor u na.",
+        "wordErrorRatePercent": 24.1
       }
     ],
     "credits": 2263,
     "saved": false,
-    "note": "Previews only; a preview becomes a voice only after POST /v1/text-to-voice and a listening check."
+    "note": "Previews only; a preview becomes a voice only after POST /v1/text-to-voice and a listening check.",
+    "transcriptCheck": {
+      "checkedAt": "2026-12-09T04:41:45.662Z",
+      "model": "scribe_v3",
+      "credits": 0,
+      "note": "Word error rate against the script. Numbers spoken as words (twintig achtenveertig) may be written as digits, which counts as an error here. Accent and naturalness still need a human listener."
+    }
   },
   "musicAttempt1": {
     "source": "public/recognition/northern-lights.mp3",
