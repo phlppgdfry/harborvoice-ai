@@ -1,6 +1,6 @@
 # Owner actions
 
-Updated 9 December 2026. Dutch close-out with the full list: [AFSLUITING-DECEMBER-NL.md](AFSLUITING-DECEMBER-NL.md).
+Updated 9 December 2026 (evening). Dutch close-out with the full list: [AFSLUITING-DECEMBER-NL.md](AFSLUITING-DECEMBER-NL.md).
 
 ## Still open
 
@@ -20,10 +20,10 @@ Updated 9 December 2026. Dutch close-out with the full list: [AFSLUITING-DECEMBE
 
 4. **December feature plan** — every unused ElevenLabs feature with a plan and cost band is in [capability-status.md](capability-status.md). Agent items first (guardrails, structured procedure, workflows, handoff, realtime latency), then audio/creative items. Owner decisions there: server tools (needs a deploy), npm release of AgentOps Kit, Startup Grant, Capability Explorer page.
 5. **Credits:** 121,000 from 7 December (next reset 7 January 2027); 53,472 used on 7–8 December (67,528 left): agent tests 32,123 (of which 42 conversation simulations 19,095, i.e. 300–600 each; 330 unit-test runs about 13,000, i.e. about 40 each), 19 voice calls 6,832, audio checks about 1,350, creative tools about 13,200 (Product Launch retry 5,549, music 4 attempts about 3,000, voice remix 2,263, Flows agent + image edit 1,656, Audio Native 1,059). Simulations are the cost driver: run unit tests by default and simulations only before a merge. Read the balance before any paid step.
-6. **API key permissions:** add `watermark` (content provenance check) and `audio_native_write` (Audio Native projects through the API) to the ElevenLabs key, or create a key with them. Audio Native was set up in the web app instead.
+6. **Done 9 Dec: API key permissions.** `watermark` and Audio Native write added to the key (nothing else changed). Provenance check 4/4 and an Audio Native project through the API followed ([december](../december/README.md#more-audio-and-api-checks-9-dec)).
 7. **Listening checks:** the repaired _Northern Lights_ and the three Flemish remix previews ([december](../december/README.md#creative-tools-8-dec)). A transcript check on 9 December (`scripts/december/remix-check.ts`, 0 credits) heard the full sentence in all three previews; only the spelling of the reference (HV2048) and "Goedendag" vs "Goeiedag" differ. Accent and naturalness still need your ear. A remix preview becomes a voice only after you pick one.
-8. **Deploy decision:** production deploys are frozen. Production runs `234281a` (24 Nov); main is 96 commits ahead. Server changes: the spoken-reference lookup fix (PR #20), removal of deprecated models (PR #19, needed before 31 January 2027) and rate limits on the webhook and page routes. No database migrations. Say the word and the rollout is preview → smoke test → production, with `vercel rollback` available.
-9. **Dispatches #08:** written and saved as a Beehiiv draft; not scheduled. Schedule it for Tue 9 March 2027 08:00 CET in Beehiiv (Review → Schedule), or give an explicit go to do it for you.
+8. **Done 9 Dec: production deploy.** `production/persistent-runtime` fast-forwarded to main `9880e7d` and deployed with the CLI (`dpl_5VpbG3BwjKRAKoZWL7C1Zf8VbWaJ`) after a branch preview. Checked: health 200 with the database reachable, private routes 401, an unsigned or wrongly signed webhook 401, build-info shows `9880e7d`, live monitor green. Two build fixes were needed first (#28, #29: no `.git` on Vercel CLI builds). Not checked: a signed-in session (needs your operator code). Rollback: `vercel rollback dpl_34QBk15Q1t3y5nXckoY6jedzKnFL`.
+9. **Done 9 Dec: Dispatches #08 scheduled** for Tue 9 March 2027 08:00 CET, and listed on philippegodfroy.com (shown from that date).
 10. **Live monitor:** failed on 8 December because a wrapped heading broke a literal title match; fixed in PR #26 (all checks green again).
 
 ## Done on 20–23 November

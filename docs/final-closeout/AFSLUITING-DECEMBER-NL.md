@@ -4,7 +4,7 @@ Stand op 9 december 2026. Dit is het eindoverzicht na de creditreset van 7 decem
 
 ## In één oogopslag
 
-- **74 van de 122 ElevenLabs-functies zijn aantoonbaar gebruikt** (61%). Van de 98 functies die dit abonnement (Creator) toelaat, is dat **76%**. Op 24 november waren het er 63. De volledige telling staat in [capability-status.md](capability-status.md).
+- **77 van de 122 ElevenLabs-functies zijn aantoonbaar gebruikt** (63%). Van de 98 functies die dit abonnement (Creator) toelaat, is dat **79%**. Op 24 november waren het er 63. De volledige telling staat in [capability-status.md](capability-status.md).
 - **Credits:** 53,472 van 121,000 gebruikt sinds 7 december, dus nog 67,528 over tot de reset op 7 januari 2027.
 - **Alles wat zonder jou kon, is afgewerkt.** Wat overblijft, vraagt jouw akkoord of echte mensen.
 
@@ -28,15 +28,15 @@ Stand op 9 december 2026. Dit is het eindoverzicht na de creditreset van 7 decem
 
 ## Wat nog niet gebruikt is, en waarom
 
-**20 functies zijn nog niet gedemonstreerd.**
+**17 functies zijn nog niet gedemonstreerd** (stand 9 december, avond).
 
-| Groep                             | Functies                                                                                                                                   | Wat nodig is                           |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- |
-| Hebben echte gesprekken nodig     | Analytics, Spotlight, Architect, monitoring, alerts                                                                                        | Een pilot met echte bellers            |
-| Hebben jouw beslissing nodig      | Server-/webhook-tools (een productiedeploy), widget (elke bezoeker kost credits)                                                           | Jouw akkoord                           |
-| Hebben extra infrastructuur nodig | OpenTelemetry                                                                                                                              | Een collector om naar te sturen        |
-| Kunnen nog met de huidige credits | Dialogue-WebSockets, spraakeffecten, Realtime-modellen, Speech Engine, multimodale invoer, workflows (ook als code), handoff tussen agents | Tijd en een concreet testgeval         |
-| Bewust overgeslagen               | Lipsync, avatars, Dubbing Studio, GenFM                                                                                                    | Niets: ze maken de showcase niet beter |
+| Groep                             | Functies                                                                            | Wat nodig is                           |
+| --------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------- |
+| Hebben echte gesprekken nodig     | Analytics, Spotlight, Architect, monitoring, alerts                                 | Een pilot met echte bellers            |
+| Hebben jouw beslissing nodig      | Server-/webhook-tools (nieuw publiek endpoint), widget (elke bezoeker kost credits) | Jouw akkoord                           |
+| Hebben extra infrastructuur nodig | OpenTelemetry                                                                       | Een collector om naar te sturen        |
+| Kunnen nog met de huidige credits | Speech Engine, multimodale invoer, workflows (ook als code), handoff tussen agents  | Een concreet testgeval                 |
+| Bewust overgeslagen               | Lipsync, avatars, Dubbing Studio, GenFM                                             | Niets: ze maken de showcase niet beter |
 
 **18 functies kunnen niet op dit abonnement.** Het gaat om:
 
@@ -71,24 +71,26 @@ Wat dit project onderscheidt, is dat functies eerst **gemeten** zijn. Wat slecht
 **Qua diepte: nog niet helemaal.** Drie dingen ontbreken:
 
 1. **Echte gebruikers.** Er zijn nog geen echte bellers. Alle gesprekken waren synthetisch. Analytics, monitoring en kosten per echt gesprek kunnen pas daarna.
-2. **Productie loopt achter.** De lookup-fix (PR #20) en de verwijdering van verouderde modellen (PR #19) staan nog niet live. Die tweede moet vóór 31 januari 2027 live staan.
+2. **Opgelost op 9 december: productie is bij.** De lookup-fix en de verwijdering van verouderde modellen staan live (`9880e7d`).
 3. **Een menselijk oor.** Niemand heeft de muziek en de stemvarianten al beluisterd.
+
+## Afgewerkt op 9 december (avond)
+
+- **Dispatches #08 ingepland** op dinsdag 9 maart 2027 om 08:00 CET en toegevoegd aan philippegodfroy.com (zichtbaar vanaf die datum).
+- **Rechten van de API-sleutel:** `watermark` en Audio Native-schrijfrechten zijn toegevoegd, verder is niets veranderd.
+  - Herkomstcontrole: 4 van 4 correct. Het watermerk bleef herkenbaar na bewerking met ffmpeg.
+  - Een Audio Native-project is via de API aangemaakt en omgezet.
+- **Productie live op `9880e7d`.** Eerst waren twee buildfixes nodig, omdat er op Vercel geen `.git` is. Daarna eerst een preview, dan productie.
+  - Nagekeken: health, database, privéroutes, de webhookhandtekening en de live-monitor.
+  - Terugdraaien kan met `vercel rollback dpl_34QBk15Q1t3y5nXckoY6jedzKnFL`.
+- **Nieuw gebruikt:** spraakeffecten, Dialogue-WebSocket en de Realtime-modellen (Mini en Max).
+  - Een beller op een slechte lijn met stadslawaai wordt nog steeds goed verstaan.
+  - Realtime Mini is goedkoper en vermijdt trage beurten, maar haalt 54 van de 55 unittests. Daarom is het niet gemerged; Main blijft ongewijzigd.
+- **Correctie:** de trage beurt na een onderbreking komt voor, maar niet altijd: 3 van de 48 antwoorden duurden langer dan 3 s. #08 is daarop aangepast.
 
 ## Wat jij nog moet doen
 
-1. **Dispatches #08 inplannen.** Het concept is klaar. Kies in Beehiiv **Schedule** voor dinsdag 9 maart 2027 om 08:00 CET. Of zeg uitdrukkelijk "plan #08 in" en ik doe het. Mijn poging werd tegengehouden omdat het onder jouw naam verschijnt.
-2. **Productiedeploy (vóór 31 januari).** Main staat 96 commits (inclusief merges) voor op productie. Aan de serverkant gaat het om:
-   - de verwijdering van `music_v1` en `eleven_text_to_sound_v2`;
-   - rate limits op de webhook;
-   - de lookup-fix.
-
-   Er zijn geen databasemigraties nodig. Zeg "deploy productie" en ik doe het in deze volgorde:
-   1. eerst een preview;
-   2. dan een rooktest;
-   3. dan de deploy naar productie;
-   4. de vorige deploy blijft beschikbaar voor `vercel rollback`.
-
-3. **Rechten van de API-sleutel.** Voeg `watermark` en `audio_native_write` toe, of geef mij uitdrukkelijk toestemming om dat te doen. Daarna voer ik de herkomstcontrole uit (een paar credits).
-4. **Luisteren.** Beluister `public/december/northern-lights-repaired.mp3` en de drie `remix-flemish-preview-*.mp3`. Kies eventueel een stem om op te slaan.
-5. **Product Launch.** Mijn advies is de flow privé te houden.
-6. **Optioneel:** een test met een echte microfoon, en een kleine pilot met echte gebruikers. Die pilot is de grootste stap naar "elite".
+1. **Luisteren.** Beluister `public/december/northern-lights-repaired.mp3` en de drie `remix-flemish-preview-*.mp3`. Kies eventueel een stem om op te slaan.
+2. **Een keer inloggen op productie** om te zien dat de werkruimte na de deploy werkt. Ik kan dat niet, omdat het jouw operatorcode vraagt.
+3. **Product Launch.** Mijn advies is de flow privé te houden.
+4. **Optioneel:** een test met een echte microfoon, en een kleine pilot met echte gebruikers. Die pilot is de grootste stap naar "elite".

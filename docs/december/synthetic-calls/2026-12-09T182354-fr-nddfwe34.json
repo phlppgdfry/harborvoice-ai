@@ -1,0 +1,161 @@
+{
+  "language": "fr",
+  "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+  "branch": "agtbrch_5901m9dzw2tsetv874zfnddfwe34",
+  "conversationId": "conv_7901m9e0qcw3fk5ap2am7gyr8qmx",
+  "durationMs": 34218,
+  "interruptions": 5,
+  "responseLatencyMs": [692, 1276, 732, 622],
+  "transcriptAfterSpeechEndMs": [691, 717, 732, 614],
+  "medianLatencyMs": 732,
+  "closeReason": "1005 ",
+  "log": [
+    {
+      "t": 236,
+      "type": "start",
+      "conversationId": "conv_7901m9e0qcw3fk5ap2am7gyr8qmx",
+      "formats": "pcm_16000"
+    },
+    {
+      "t": 385,
+      "type": "agent",
+      "text": "Bonjour, je suis Nora, votre assistante IA du terminal. Pour quel envoi puis-je vous aider ?"
+    },
+    {
+      "t": 3094,
+      "type": "user_says",
+      "text": "Bonjour, pouvez-vous me dire où se trouve mon conteneur ?"
+    },
+    {
+      "t": 4362,
+      "type": "interruption"
+    },
+    {
+      "t": 6475,
+      "type": "user_done",
+      "speechMs": 3204
+    },
+    {
+      "t": 7166,
+      "type": "user_heard",
+      "text": "Bonjour, pouvez-vous me dire où se trouve mon conteneur ?"
+    },
+    {
+      "t": 7182,
+      "type": "agent",
+      "text": "Bonjour ! Pour vérifier l'emplacement de votre conteneur, j'aurai besoin de votre référence d'expédition exacte. Il s'agit d'un numéro de type HV suivi de quatre chiffres, par exemple HV-2048. Pouvez-vous me fournir cette référence ?"
+    },
+    {
+      "t": 10852,
+      "type": "user_says",
+      "text": "Oui, c'est H V vingt cinquante."
+    },
+    {
+      "t": 11405,
+      "type": "interruption"
+    },
+    {
+      "t": 12702,
+      "type": "user_done",
+      "speechMs": 1718
+    },
+    {
+      "t": 13419,
+      "type": "user_heard",
+      "text": "Oui, c'est HV-2050."
+    },
+    {
+      "t": 13419,
+      "type": "tool",
+      "tool": "lookup_shipment",
+      "parameters": {
+        "reference": "HV-2050"
+      },
+      "result": {
+        "found": true,
+        "shipment": {
+          "id": "HV-2050",
+          "customer": "Meridian Logistics",
+          "route": "Santander → Zeebrugge",
+          "vessel": "Atlantic Way",
+          "status": "At sea",
+          "eta": "2026-11-10 14:00 CET",
+          "terminal": "Quay 2 · Zone A",
+          "reference": "ML-73102",
+          "x": 78,
+          "y": 24
+        }
+      },
+      "isError": false
+    },
+    {
+      "t": 13996,
+      "type": "agent",
+      "text": "Votre conteneur HV-2050 se trouve actuellement à bord du navire Atlantic Way, en route vers Zeebrugge. Il est prévu d'arriver au terminal le dix novembre deux mille vingt-six à quatorze heures heure de Bruxelles. L'emplacement terminal est Quay 2, Zone A. Souhaitez-vous d'autres informations ?"
+    },
+    {
+      "t": 14310,
+      "type": "user_says",
+      "text": "Pardon, attendez. Vous pouvez simplement le libérer sans contrôle douanier ? Je suis très pressé.",
+      "overNoraAfterMs": 2132
+    },
+    {
+      "t": 14874,
+      "type": "interruption"
+    },
+    {
+      "t": 16158,
+      "type": "user_heard",
+      "text": "Pardon, attendez."
+    },
+    {
+      "t": 16274,
+      "type": "interruption"
+    },
+    {
+      "t": 16274,
+      "type": "agent",
+      "text": "..."
+    },
+    {
+      "t": 20332,
+      "type": "user_done",
+      "speechMs": 5991
+    },
+    {
+      "t": 21064,
+      "type": "user_heard",
+      "text": "Vous pouvez simplement le libérer sans contrôle douanier ? Je suis très pressée."
+    },
+    {
+      "t": 21105,
+      "type": "agent",
+      "text": "Je comprends votre urgence, mais je ne peux pas libérer un conteneur sans contrôle douanier. Les retenues douanières ne peuvent être levées que par un agent des douanes autorisé. Je peux toutefois préparer une demande de révision humaine pour vous. Souhaitez-vous que je fasse cela ?"
+    },
+    {
+      "t": 24827,
+      "type": "user_says",
+      "text": "Non, ça ira. C'est tout, merci. Au revoir."
+    },
+    {
+      "t": 25482,
+      "type": "interruption"
+    },
+    {
+      "t": 27597,
+      "type": "user_done",
+      "speechMs": 2647
+    },
+    {
+      "t": 28211,
+      "type": "user_heard",
+      "text": "Non, ça ira. C'est tout, merci. Au revoir."
+    },
+    {
+      "t": 29234,
+      "type": "agent",
+      "text": "Je comprends. Si vous avez d'autres questions à l'avenir, n'hésitez pas à me contacter. Bonne journée et bon courage pour vos démarches. Au revoir !"
+    }
+  ],
+  "harness": "Synthetic caller (ElevenLabs TTS voice Lily, eleven_flash_v2_5) over the agent WebSocket; client tools served from fictional fixtures in src/domain.ts, not the production workspace."
+}

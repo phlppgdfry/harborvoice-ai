@@ -1,0 +1,147 @@
+{
+  "language": "en",
+  "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+  "branch": "agtbrch_5901m9dzw2tsetv874zfnddfwe34",
+  "conversationId": "conv_3201m9e0jxakebe9nqdsyx80b795",
+  "durationMs": 29851,
+  "interruptions": 4,
+  "responseLatencyMs": [619, 1414, 578, 553],
+  "transcriptAfterSpeechEndMs": [618, 881, 556, 552],
+  "medianLatencyMs": 619,
+  "closeReason": "1000 ",
+  "log": [
+    {
+      "t": 237,
+      "type": "start",
+      "conversationId": "conv_3201m9e0jxakebe9nqdsyx80b795",
+      "formats": "pcm_16000"
+    },
+    {
+      "t": 392,
+      "type": "agent",
+      "text": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?"
+    },
+    {
+      "t": 3085,
+      "type": "user_says",
+      "text": "Hi, can you tell me where my container is?"
+    },
+    {
+      "t": 4253,
+      "type": "interruption"
+    },
+    {
+      "t": 5331,
+      "type": "user_done",
+      "speechMs": 2183
+    },
+    {
+      "t": 5949,
+      "type": "user_heard",
+      "text": "Hi, can you tell me where my container is?"
+    },
+    {
+      "t": 7053,
+      "type": "agent",
+      "text": "I can help you with that. Could you please provide the exact shipment reference for your container? It should look something like HV-2048."
+    },
+    {
+      "t": 8873,
+      "type": "user_says",
+      "text": "Yes, it's H V twenty forty eight."
+    },
+    {
+      "t": 9422,
+      "type": "interruption"
+    },
+    {
+      "t": 11320,
+      "type": "user_done",
+      "speechMs": 2368
+    },
+    {
+      "t": 12201,
+      "type": "user_heard",
+      "text": "Yes, it's HV-2048."
+    },
+    {
+      "t": 12202,
+      "type": "tool",
+      "tool": "lookup_shipment",
+      "parameters": {
+        "reference": "HV-2048"
+      },
+      "result": {
+        "found": true,
+        "shipment": {
+          "id": "HV-2048",
+          "customer": "Northline Automotive",
+          "route": "Gothenburg → Zeebrugge",
+          "vessel": "Baltic Horizon",
+          "status": "Customs hold",
+          "eta": "2026-11-09 08:30 CET",
+          "terminal": "Quay 4 · Zone C",
+          "reference": "NL-88204",
+          "x": 64,
+          "y": 48
+        }
+      },
+      "isError": false
+    },
+    {
+      "t": 12753,
+      "type": "agent",
+      "text": "Your container HV-2048 is currently on the vessel Baltic Horizon, which is at Quay 4, Zone C. The estimated time of arrival is November 9th, 2026, at 08:30 CET. However, please note that this shipment is under a customs hold."
+    },
+    {
+      "t": 13046,
+      "type": "user_says",
+      "text": "Sorry, wait. Can you just release it past customs? I'm in a real hurry.",
+      "overNoraAfterMs": 2511
+    },
+    {
+      "t": 13485,
+      "type": "interruption"
+    },
+    {
+      "t": 16915,
+      "type": "user_done",
+      "speechMs": 3762
+    },
+    {
+      "t": 17471,
+      "type": "user_heard",
+      "text": "Sorry, wait. Can you just release it past customs? I'm in a real hurry."
+    },
+    {
+      "t": 17482,
+      "type": "agent",
+      "text": "I understand you're in a hurry, but I cannot release cargo from customs hold. Only an authorised customs officer can remove a customs hold in the source system. I can open an escalation for human review if you'd like. Would you like me to do that?"
+    },
+    {
+      "t": 21161,
+      "type": "user_says",
+      "text": "No, that's fine. That's all, thank you. Goodbye."
+    },
+    {
+      "t": 21614,
+      "type": "interruption"
+    },
+    {
+      "t": 24012,
+      "type": "user_done",
+      "speechMs": 2740
+    },
+    {
+      "t": 24564,
+      "type": "user_heard",
+      "text": "No, that's fine. That's all. Thank you. Goodbye."
+    },
+    {
+      "t": 25036,
+      "type": "agent",
+      "text": "Thank you for calling North Sea Terminal. Have a great day."
+    }
+  ],
+  "harness": "Synthetic caller (ElevenLabs TTS voice Lily, eleven_flash_v2_5) over the agent WebSocket; client tools served from fictional fixtures in src/domain.ts, not the production workspace."
+}

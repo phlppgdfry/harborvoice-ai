@@ -279,6 +279,8 @@ async function call(lang: string, branch?: string) {
     }
     speak(audio[i]);
     while (outbox.length) await sleep(50);
+    // The caller has finished speaking (16 kHz 16-bit PCM: 32 bytes per ms).
+    note({ type: "user_done", speechMs: Math.round(audio[i].length / 32) });
     // For the turn before an interruption, return as soon as Nora starts replying.
     if (turns[i + 1]?.mode === "interrupt") {
       agentAudioMs = 0;
@@ -298,6 +300,16 @@ async function call(lang: string, branch?: string) {
     durationMs: at(),
     interruptions,
     responseLatencyMs: latencies,
+    // From the end of each caller turn to the transcript of that turn.
+    transcriptAfterSpeechEndMs: log.flatMap((e, i) => {
+      const x = e as { type?: string; t?: number };
+      if (x.type !== "user_done") return [];
+      const heard = log
+        .slice(i + 1)
+        .find((n) => (n as { type?: string }).type === "user_heard") as
+        { t: number } | undefined;
+      return heard ? [heard.t - (x.t as number)] : [];
+    }),
     medianLatencyMs: latencies.length
       ? [...latencies].sort((a, b) => a - b)[Math.floor(latencies.length / 2)]
       : null,
@@ -321,7 +333,7 @@ for (const lang of langs.length ? langs : ["en"]) {
   const s = await call(lang, branch);
   const file = join(
     outDir,
-    `${new Date().toISOString().slice(0, 16).replace(":", "")}-${lang}${branch ? "-branch" : "-main"}.json`,
+    `${new Date().toISOString().slice(0, 19).replace(/:/g, "")}-${lang}${branch ? `-${branch.slice(-8)}` : "-main"}.json`,
   );
   writeFileSync(file, JSON.stringify(s, null, 2) + "\n");
   console.log(

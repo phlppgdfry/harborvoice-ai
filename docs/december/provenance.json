@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-12-09T17:38:57.546Z",
+  "endpoint": "POST /v1/content-provenance/watermark (beta)",
+  "results": [
+    {
+      "file": "public/december/demo-call-stereo.mp3",
+      "what": "TTS, then panned, concatenated and re-encoded with ffmpeg",
+      "status": 200,
+      "expected": "detected",
+      "detected": true,
+      "pass": true,
+      "details": {
+        "product": "tts",
+        "model": "Eleven Flash v2.5",
+        "generated_at": "2026-12-08T00:19:17.064273+00:00",
+        "unique_id": "31bgO6TZRHaXtgDSA87Q"
+      }
+    },
+    {
+      "file": "public/december/northern-lights-repaired.mp3",
+      "what": "Music v2.5 composition plan",
+      "status": 200,
+      "expected": "detected",
+      "detected": true,
+      "pass": true,
+      "details": {
+        "product": "Music",
+        "model": "Eleven Music v2.5",
+        "generated_at": "2026-12-08T14:35:54.796726+00:00",
+        "unique_id": "yUlfSk7p5LYFD3Xh4cMn"
+      }
+    },
+    {
+      "file": "public/december/sfx-ship-horn.mp3",
+      "what": "Sound Effects v3",
+      "status": 200,
+      "expected": "detected",
+      "detected": true,
+      "pass": true,
+      "details": {
+        "product": "Sound Effects",
+        "model": "Eleven Sound Effects v3",
+        "generated_at": "2026-12-08T14:23:27.015775+00:00",
+        "unique_id": "R9JLZ1giUXGFcYjkAJWL"
+      }
+    },
+    {
+      "file": "control-sine-tone.mp3 (generated locally)",
+      "what": "control: 440 Hz sine made with ffmpeg",
+      "status": 200,
+      "expected": "not detected",
+      "detected": false,
+      "pass": true,
+      "details": null
+    }
+  ],
+  "allPass": true,
+  "credits": 0,
+  "note": "The stereo demo survived panning, concatenation and MP3 re-encoding. Not tested: heavy compression, speed changes, or audio played through a speaker and re-recorded."
+}

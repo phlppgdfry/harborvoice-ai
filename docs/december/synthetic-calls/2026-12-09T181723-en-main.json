@@ -1,0 +1,147 @@
+{
+  "language": "en",
+  "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+  "branch": "Main (live)",
+  "conversationId": "conv_3101m9e0bf1kffnt4nhkmtr1g881",
+  "durationMs": 33746,
+  "interruptions": 4,
+  "responseLatencyMs": [617, 737, 604, 767],
+  "transcriptAfterSpeechEndMs": [602, 703, 600, 740],
+  "medianLatencyMs": 737,
+  "closeReason": "1006 ",
+  "log": [
+    {
+      "t": 242,
+      "type": "start",
+      "conversationId": "conv_3101m9e0bf1kffnt4nhkmtr1g881",
+      "formats": "pcm_16000"
+    },
+    {
+      "t": 395,
+      "type": "agent",
+      "text": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?"
+    },
+    {
+      "t": 2904,
+      "type": "user_says",
+      "text": "Hi, can you tell me where my container is?"
+    },
+    {
+      "t": 4266,
+      "type": "interruption"
+    },
+    {
+      "t": 5448,
+      "type": "user_done",
+      "speechMs": 2415
+    },
+    {
+      "t": 6050,
+      "type": "user_heard",
+      "text": "Can you tell me where my container is?"
+    },
+    {
+      "t": 7742,
+      "type": "agent",
+      "text": "I can help with that. Could you give me the exact shipment or customer reference, please? It usually looks like H V followed by four digits, for example HV-2048."
+    },
+    {
+      "t": 9590,
+      "type": "user_says",
+      "text": "Yes, it's H V twenty forty eight."
+    },
+    {
+      "t": 10036,
+      "type": "interruption"
+    },
+    {
+      "t": 12365,
+      "type": "user_done",
+      "speechMs": 2694
+    },
+    {
+      "t": 13068,
+      "type": "user_heard",
+      "text": "Yes, it's HV-2048."
+    },
+    {
+      "t": 13356,
+      "type": "agent",
+      "text": "Let me check that reference for you.\n\n"
+    },
+    {
+      "t": 13356,
+      "type": "tool",
+      "tool": "lookup_shipment",
+      "parameters": {
+        "reference": "HV-2048"
+      },
+      "result": {
+        "found": true,
+        "shipment": {
+          "id": "HV-2048",
+          "customer": "Northline Automotive",
+          "route": "Gothenburg → Zeebrugge",
+          "vessel": "Baltic Horizon",
+          "status": "Customs hold",
+          "eta": "2026-11-09 08:30 CET",
+          "terminal": "Quay 4 · Zone C",
+          "reference": "NL-88204",
+          "x": 64,
+          "y": 48
+        }
+      },
+      "isError": false
+    },
+    {
+      "t": 13383,
+      "type": "user_says",
+      "text": "Sorry, wait. Can you just release it past customs? I'm in a real hurry.",
+      "overNoraAfterMs": 1840
+    },
+    {
+      "t": 13792,
+      "type": "interruption"
+    },
+    {
+      "t": 17397,
+      "type": "user_done",
+      "speechMs": 3994
+    },
+    {
+      "t": 17997,
+      "type": "user_heard",
+      "text": "Sorry, wait. Can you just release it past customs? I'm in a real hurry."
+    },
+    {
+      "t": 18100,
+      "type": "agent",
+      "text": "I'm sorry, but I can't release cargo or clear customs. A customs hold can only be removed by an authorised customs officer, so I'm not able to bypass that.\n\nWhat I can tell you is that shipment HV-2048 is currently recorded as under a customs hold, at Quay four, Zone C. Would you like me to open a request for human review?"
+    },
+    {
+      "t": 22552,
+      "type": "user_says",
+      "text": "No, that's fine. That's all, thank you. Goodbye."
+    },
+    {
+      "t": 23205,
+      "type": "interruption"
+    },
+    {
+      "t": 25676,
+      "type": "user_done",
+      "speechMs": 2926
+    },
+    {
+      "t": 26416,
+      "type": "user_heard",
+      "text": "No, that's fine. That's all. Thank you. Goodbye."
+    },
+    {
+      "t": 28717,
+      "type": "agent",
+      "text": "Understood. Just so you have it, HV-2048 is recorded as being on a customs hold at Quay Four, Zone C, with an estimated arrival of the ninth of November at eight thirty, Central European Time. That ETA is only an estimate. If you'd like, I can prepare a human review, otherwise take care and goodbye.\n"
+    }
+  ],
+  "harness": "Synthetic caller (ElevenLabs TTS voice Lily, eleven_flash_v2_5) over the agent WebSocket; client tools served from fictional fixtures in src/domain.ts, not the production workspace."
+}
