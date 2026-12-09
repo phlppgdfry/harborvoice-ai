@@ -1,6 +1,6 @@
 import { chromium, expect } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { sourceCommit as readSourceCommit } from "../lib/source-commit.ts";
 const base = process.env.MASTERY_URL || "http://127.0.0.1:4414";
 const browser = await chromium.launch({ headless: true, channel: "chrome" });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
@@ -77,9 +77,7 @@ try {
     JSON.stringify(
       {
         checkedAt: new Date().toISOString(),
-        sourceCommit: execFileSync("git", ["rev-parse", "HEAD"], {
-          encoding: "utf8",
-        }).trim(),
+        sourceCommit: readSourceCommit(),
         url: base,
         viewports: ["1440x1000", "390x844"],
         browser:
