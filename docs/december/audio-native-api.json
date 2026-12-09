@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-09T17:39:45.419Z",
+  "projectId": "9hP6HM9qiVwYnJ7TtuPb",
+  "htmlSnippetReturned": true,
+  "settings": {
+    "enabled": true,
+    "status": "ready",
+    "audioUrlPresent": true
+  },
+  "characters": 183,
+  "credits": 0,
+  "note": "API path proven (create + convert + read settings). Listing projects needs the Studio API, which this plan does not allow (403), so the project id is kept here."
+}
