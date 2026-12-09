@@ -42,8 +42,12 @@ for (const [path, expectText] of targets) {
     contentType: response.headers.get("content-type"),
     bytes: body.length,
   };
+  // Compare with collapsed whitespace: a formatter may wrap a heading over lines.
   if (expectText)
-    entry.containsTitle = body.toString("utf8").includes(expectText);
+    entry.containsTitle = body
+      .toString("utf8")
+      .replace(/\s+/g, " ")
+      .includes(expectText);
   if (path === "build-info.json")
     entry.build = JSON.parse(body.toString("utf8"));
   results.push(entry);
