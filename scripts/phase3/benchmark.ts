@@ -1,5 +1,4 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { execFileSync } from "node:child_process";
 import {
   evaluate,
   report,
@@ -8,6 +7,7 @@ import {
   type Transport,
   type Report,
 } from "../../packages/agentops-kit/src/index.js";
+import { sourceCommit as readSourceCommit } from "../lib/source-commit.ts";
 const corpus = JSON.parse(
   readFileSync("benchmarks/voice-ai/scenarios/corpus.json", "utf8"),
 ) as Scenario[];
@@ -47,9 +47,7 @@ const make = (candidate: boolean): Transport => ({
     };
   },
 });
-const sourceCommit = execFileSync("git", ["rev-parse", "HEAD"], {
-  encoding: "utf8",
-}).trim();
+const sourceCommit = readSourceCommit();
 mkdirSync("apps/agentproof/public", { recursive: true });
 for (const candidate of [false, true]) {
   const r: Report = {

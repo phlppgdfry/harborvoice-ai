@@ -1,5 +1,4 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { format } from "prettier";
 import {
@@ -9,6 +8,7 @@ import {
   type Observation,
   type Report,
 } from "../../packages/agentops-kit/src/index.js";
+import { sourceCommit as readSourceCommit } from "../lib/source-commit.ts";
 const scenarios = JSON.parse(
   readFileSync("benchmarks/voice-ai/scenarios/contracts.json", "utf8"),
 ) as Scenario[];
@@ -40,9 +40,7 @@ for (const language of ["en", "nl", "fr"]) {
 const r: Report = {
   schemaVersion: 1,
   generatedAt: new Date().toISOString(),
-  sourceCommit: execFileSync("git", ["rev-parse", "HEAD"], {
-    encoding: "utf8",
-  }).trim(),
+  sourceCommit: readSourceCommit(),
   configVersion: "structured-contract-v1",
   results,
   costs: {
