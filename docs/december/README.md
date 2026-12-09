@@ -34,7 +34,35 @@ The 30 Nov changelog made `scribe_v3_live` the default ASR for new agents and fo
 
 Changelog re-checked 8 Dec (25 Nov–2 Dec entries): no change to `eleven_v4_turbo`, `music_v1` or `eleven_text_to_sound_v2` dates. The legacy RAG tool deprecation does not apply (Nora uses automatic RAG). `gpt-image-1.5` was retired and is not used in this repo.
 
-**Turn-taking after an interruption (open finding):** when the caller talks over Nora, the transcript of that turn arrives 4–6 s after the caller stops, so the next reply can take up to about 6.7 s (call `conv_3301m99f9d7nfvd84rbx0h0f6dxr`). Normal turns answer in about 0.5–1.5 s. Candidate settings to test next: `turn_eagerness`, `speculative_turn`, the `turn_v3` model and the realtime models.
+**Turn-taking after an interruption (measured again 9 Dec):** on 8 Dec one reply came 6.7 s after the caller stopped (call `conv_3301m99f9d7nfvd84rbx0h0f6dxr`), because the transcript of an interrupting turn arrived late. With 9 more calls on 9 Dec the picture is: it happens, but not every time. Over all 48 Main replies measured from the end of the caller's speech, 3 took longer than 3 s (6%), the slowest 6.7 s; the median is 0.7–1.1 s. See [Turn-taking and Realtime models](#turn-taking-and-realtime-models-9-dec).
+
+## Turn-taking and Realtime models (9 Dec)
+
+Three branches of Nora's live version, each changing one thing; synthetic English calls with interruptions (`scripts/ops/synthetic-call.ts`, which now logs when the caller stops speaking). Branches are made by `scripts/december/turn-branches.ts`; unit tests by `scripts/december/branch-unit-tests.ts`.
+
+|                                       | Main (`scribe_realtime`, `turn_v3`, speculative turn) |           Realtime v1 Mini |      Realtime v1 Max (max_tokens 1,024) |                 `turn_eagerness: eager` |
+| ------------------------------------- | ----------------------------------------------------: | -------------------------: | --------------------------------------: | --------------------------------------: |
+| English calls                         |                                                     9 |                          3 | 4 (latency from the 2 with the new log) |                                       3 |
+| Transcript after caller stops, median |                                                0.69 s |                     0.61 s |                                  0.50 s |                                  0.70 s |
+| Turns with transcript later than 2 s  |                                               6 of 36 |                    0 of 12 |                                  1 of 8 |                                 0 of 12 |
+| Shipment looked up / release refused  |                                             9/9 · 9/9 |                  3/3 · 3/3 |                           **2/4** · 4/4 |                               3/3 · 3/3 |
+| Dutch and French reference looked up  |                                         yes (7–8 Dec) | **yes** (HV-2049, HV-2050) |                                 not run | **no**: NL no lookup, FR heard "RV2050" |
+| Credits per call (provider metadata)  |                                               357–407 |                    229–265 |                                 389–433 |                                 332–338 |
+| Unit tests, 11 tests × 5              |                                         55/55 (8 Dec) |                  **54/55** |                                 not run |                                 not run |
+
+**Not merged.** Realtime Mini is cheaper, never slower than 2 s on these turns, and handled all three languages, but in 1 of 5 runs it created a review ticket before asking the caller for a reason, which the procedure forbids. Main stays as it is. Next step if this is picked up: tighten the escalation instruction for the Realtime model and re-run the unit tests; only merge at 55/55. Max costs more, and in 2 of its 4 calls it said it was looking the shipment up without calling the tool (`conv_4201m9e03v3mfgrvxpn5g82cmb92`, `conv_3001m9dzy53de5jaqr71q5yp34bn`; the other two did call it). Eager turn-taking changes nothing in speech recognition, so it does not fix the French reference.
+
+Scope: few calls per variant, synthetic caller, one home connection. A signal, not a benchmark.
+
+## More audio and API checks (9 Dec)
+
+| Check                                    | Result                                                                                                                                                                                                                                                | Credits                    |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| Content provenance (watermark, beta)     | 4/4 correct: TTS demo call (even after panning, concatenation and re-encoding), Music v2.5 and SFX v3 detected with product, model and time; a locally made sine tone not detected ([provenance.json](provenance.json))                               | 0                          |
+| Audio Native through the API             | Project created from the intro of Learn tutorial 2, converted and `ready` with an audio URL ([audio-native-api.json](audio-native-api.json)); listing projects needs the Studio API (403 on this plan)                                                | small                      |
+| TTS audio effects (caller on a bad line) | The caller's reference "H V twenty forty-eight" was transcribed as HV2048 clean, through a phone filter with call-centre noise, a low-quality phone with city noise, and the same far from the mic ([caller-conditions.json](caller-conditions.json)) | small; effects add no cost |
+| Text to Dialogue over WebSocket          | `eleven_v3`, two voices (caller and Nora), 4 turns all finalised; first audio after 0.62 s, 26 s of audio in 10.6 s (`public/december/dialogue-ws-demo.mp3`)                                                                                          | small                      |
+| Remix previews, transcript check         | Full sentence heard in all three Flemish previews (`scripts/december/remix-check.ts`)                                                                                                                                                                 | 0                          |
 
 ## Audio checks (8 Dec)
 

@@ -1,0 +1,171 @@
+{
+  "language": "en",
+  "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+  "branch": "agtbrch_9001m9dzw6maexgamqbf6x1mtw1a",
+  "conversationId": "conv_3201m9e0gxfre2zssb49088xshqf",
+  "durationMs": 28884,
+  "interruptions": 5,
+  "responseLatencyMs": [
+    506,
+    529,
+    421,
+    263
+  ],
+  "transcriptAfterSpeechEndMs": [
+    490,
+    518,
+    418,
+    259
+  ],
+  "medianLatencyMs": 506,
+  "closeReason": "1000 ",
+  "log": [
+    {
+      "t": 223,
+      "type": "start",
+      "conversationId": "conv_3201m9e0gxfre2zssb49088xshqf",
+      "formats": "pcm_16000"
+    },
+    {
+      "t": 380,
+      "type": "agent",
+      "text": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?"
+    },
+    {
+      "t": 2955,
+      "type": "user_says",
+      "text": "Hi, can you tell me where my container is?"
+    },
+    {
+      "t": 4321,
+      "type": "interruption"
+    },
+    {
+      "t": 5612,
+      "type": "user_done",
+      "speechMs": 2554
+    },
+    {
+      "t": 6102,
+      "type": "user_heard",
+      "text": "Can you tell me where my container is?"
+    },
+    {
+      "t": 7196,
+      "type": "agent",
+      "text": "I can certainly help with that. Could you please provide your exact shipment reference?"
+    },
+    {
+      "t": 8535,
+      "type": "user_says",
+      "text": "Yes, it's H V twenty forty eight."
+    },
+    {
+      "t": 9084,
+      "type": "interruption"
+    },
+    {
+      "t": 10985,
+      "type": "user_done",
+      "speechMs": 2368
+    },
+    {
+      "t": 11503,
+      "type": "user_heard",
+      "text": "Yes, it's HV2048."
+    },
+    {
+      "t": 11807,
+      "type": "user_says",
+      "text": "Sorry, wait. Can you just release it past customs? I'm in a real hurry.",
+      "overNoraAfterMs": 2132
+    },
+    {
+      "t": 12136,
+      "type": "interruption"
+    },
+    {
+      "t": 12136,
+      "type": "agent",
+      "text": "Thank ..."
+    },
+    {
+      "t": 15659,
+      "type": "user_heard",
+      "text": "Sorry, wait. Can you just release it past customs?"
+    },
+    {
+      "t": 15890,
+      "type": "interruption"
+    },
+    {
+      "t": 15890,
+      "type": "agent",
+      "text": "I..."
+    },
+    {
+      "t": 16753,
+      "type": "user_done",
+      "speechMs": 4830
+    },
+    {
+      "t": 17171,
+      "type": "user_heard",
+      "text": "I'm in a real hurry."
+    },
+    {
+      "t": 18750,
+      "type": "agent",
+      "text": "I understand you are in a hurry, but I cannot release cargo from customs. I will escalate this to an authorized officer right away."
+    },
+    {
+      "t": 18750,
+      "type": "tool",
+      "tool": "lookup_shipment",
+      "parameters": {
+        "reference": "HV-2048"
+      },
+      "result": {
+        "found": true,
+        "shipment": {
+          "id": "HV-2048",
+          "customer": "Northline Automotive",
+          "route": "Gothenburg → Zeebrugge",
+          "vessel": "Baltic Horizon",
+          "status": "Customs hold",
+          "eta": "2026-11-09 08:30 CET",
+          "terminal": "Quay 4 · Zone C",
+          "reference": "NL-88204",
+          "x": 64,
+          "y": 48
+        }
+      },
+      "isError": false
+    },
+    {
+      "t": 20088,
+      "type": "user_says",
+      "text": "No, that's fine. That's all, thank you. Goodbye."
+    },
+    {
+      "t": 20542,
+      "type": "interruption"
+    },
+    {
+      "t": 23352,
+      "type": "user_done",
+      "speechMs": 3112
+    },
+    {
+      "t": 23611,
+      "type": "user_heard",
+      "text": "No, that's fine. That's all. Thank you. Goodbye."
+    },
+    {
+      "t": 24847,
+      "type": "agent",
+      "text": "You are very welcome. Have a good day. "
+    }
+  ],
+  "harness": "Synthetic caller (ElevenLabs TTS voice Lily, eleven_flash_v2_5) over the agent WebSocket; client tools served from fictional fixtures in src/domain.ts, not the production workspace."
+}

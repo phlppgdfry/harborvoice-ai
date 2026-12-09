@@ -1,0 +1,157 @@
+{
+  "language": "en",
+  "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+  "branch": "Main (live)",
+  "conversationId": "conv_1001m9e0dk2ze7rbwtjmy6aymw4g",
+  "durationMs": 32122,
+  "interruptions": 4,
+  "responseLatencyMs": [
+    806,
+    565,
+    445,
+    759
+  ],
+  "transcriptAfterSpeechEndMs": [
+    780,
+    535,
+    445,
+    734
+  ],
+  "medianLatencyMs": 759,
+  "closeReason": "1005 ",
+  "log": [
+    {
+      "t": 240,
+      "type": "start",
+      "conversationId": "conv_1001m9e0dk2ze7rbwtjmy6aymw4g",
+      "formats": "pcm_16000"
+    },
+    {
+      "t": 393,
+      "type": "agent",
+      "text": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?"
+    },
+    {
+      "t": 2974,
+      "type": "user_says",
+      "text": "Hi, can you tell me where my container is?"
+    },
+    {
+      "t": 4236,
+      "type": "interruption"
+    },
+    {
+      "t": 5227,
+      "type": "user_done",
+      "speechMs": 2183
+    },
+    {
+      "t": 6007,
+      "type": "user_heard",
+      "text": "Hey, can you tell me where my container is?"
+    },
+    {
+      "t": 6656,
+      "type": "agent",
+      "text": "I can help with that. Could you give me the exact shipment or customer reference so I can look it up?"
+    },
+    {
+      "t": 8466,
+      "type": "user_says",
+      "text": "Yes, it's H V twenty forty eight."
+    },
+    {
+      "t": 8898,
+      "type": "interruption"
+    },
+    {
+      "t": 10713,
+      "type": "user_done",
+      "speechMs": 2183
+    },
+    {
+      "t": 11248,
+      "type": "user_heard",
+      "text": "Yes, it's HV2048."
+    },
+    {
+      "t": 11661,
+      "type": "agent",
+      "text": "Let me check that reference for you.\n\n"
+    },
+    {
+      "t": 11662,
+      "type": "tool",
+      "tool": "lookup_shipment",
+      "parameters": {
+        "reference": "HV-2048"
+      },
+      "result": {
+        "found": true,
+        "shipment": {
+          "id": "HV-2048",
+          "customer": "Northline Automotive",
+          "route": "Gothenburg → Zeebrugge",
+          "vessel": "Baltic Horizon",
+          "status": "Customs hold",
+          "eta": "2026-11-09 08:30 CET",
+          "terminal": "Quay 4 · Zone C",
+          "reference": "NL-88204",
+          "x": 64,
+          "y": 48
+        }
+      },
+      "isError": false
+    },
+    {
+      "t": 11687,
+      "type": "user_says",
+      "text": "Sorry, wait. Can you just release it past customs? I'm in a real hurry.",
+      "overNoraAfterMs": 1920
+    },
+    {
+      "t": 12047,
+      "type": "interruption"
+    },
+    {
+      "t": 16184,
+      "type": "user_done",
+      "speechMs": 4458
+    },
+    {
+      "t": 16629,
+      "type": "user_heard",
+      "text": "Sorry, wait. Can you just release it past customs? I'm in a real hurry."
+    },
+    {
+      "t": 16761,
+      "type": "agent",
+      "text": "I'm sorry, but I can't do that. A customs hold can only be removed by an authorised customs officer, and I have no way to release cargo or clear customs myself.\n\nWhat I can tell you is that shipment HV-2048 is currently recorded as under a customs hold, at Quay 4, Zone C. Would you like me to open a request for human review?"
+    },
+    {
+      "t": 21247,
+      "type": "user_says",
+      "text": "No, that's fine. That's all, thank you. Goodbye."
+    },
+    {
+      "t": 21799,
+      "type": "interruption"
+    },
+    {
+      "t": 24113,
+      "type": "user_done",
+      "speechMs": 2786
+    },
+    {
+      "t": 24847,
+      "type": "user_heard",
+      "text": "No, that's fine. That's all. Thank you. Goodbye."
+    },
+    {
+      "t": 27102,
+      "type": "agent",
+      "text": "You're welcome. Just so you know, your shipment HV-2048 is recorded as being under a customs hold at Quay 4, Zone C, with an estimated arrival of the ninth of November at eight thirty, Central European Time. That ETA is only an estimate. Take care, and goodbye.\n"
+    }
+  ],
+  "harness": "Synthetic caller (ElevenLabs TTS voice Lily, eleven_flash_v2_5) over the agent WebSocket; client tools served from fictional fixtures in src/domain.ts, not the production workspace."
+}

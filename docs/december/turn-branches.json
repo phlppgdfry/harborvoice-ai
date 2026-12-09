@@ -1,0 +1,54 @@
+[
+  {
+    "name": "exp-realtime-mini",
+    "description": "9 Dec: conversation_config.realtime_model = eleven_realtime_v1_mini",
+    "conversation_config": {
+      "realtime_model": "eleven_realtime_v1_mini"
+    },
+    "branchId": "agtbrch_5901m9dzw2tsetv874zfnddfwe34",
+    "patchStatus": 200,
+    "applied": {
+      "realtime_model": "eleven_realtime_v1_mini",
+      "turn_eagerness": "normal"
+    },
+    "versionId": "agtvrsn_8301m9dzwjwqe94r3m07n1sp0k8x",
+    "mainVersionId": "agtvrsn_9601m99f8z1tfzqv24v42146jqfc"
+  },
+  {
+    "name": "exp-realtime-max",
+    "description": "9 Dec: conversation_config.realtime_model = eleven_realtime_v1_max",
+    "conversation_config": {
+      "realtime_model": "eleven_realtime_v1_max",
+      "agent": {
+        "prompt": {
+          "max_tokens": 1024
+        }
+      }
+    },
+    "branchId": "agtbrch_9001m9dzw6maexgamqbf6x1mtw1a",
+    "patchStatus": 200,
+    "applied": {
+      "realtime_model": "eleven_realtime_v1_max",
+      "turn_eagerness": "normal"
+    },
+    "versionId": "agtvrsn_0601m9dzwmfvep7rq91h85x0q1d3",
+    "mainVersionId": "agtvrsn_9601m99f8z1tfzqv24v42146jqfc"
+  },
+  {
+    "name": "exp-turn-eager",
+    "description": "9 Dec: turn.turn_eagerness = eager (Main: normal)",
+    "conversation_config": {
+      "turn": {
+        "turn_eagerness": "eager"
+      }
+    },
+    "branchId": "agtbrch_2301m9dzw8mre3dvyc7b52htwjn9",
+    "patchStatus": 200,
+    "applied": {
+      "realtime_model": null,
+      "turn_eagerness": "eager"
+    },
+    "versionId": "agtvrsn_5701m9dzwp3eefgbfefty40ddq7p",
+    "mainVersionId": "agtvrsn_9601m99f8z1tfzqv24v42146jqfc"
+  }
+]

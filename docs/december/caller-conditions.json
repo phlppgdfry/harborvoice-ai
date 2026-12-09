@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-12-09T18:07:39.349Z",
+  "audioEffects": {
+    "line": "Hi, I'm calling about shipment H V twenty forty-eight. Is it ready for pickup today?",
+    "sttModel": "scribe_v3",
+    "rows": [
+      {
+        "condition": "clean",
+        "audioEffects": null,
+        "file": "public/december/caller-clean.mp3",
+        "durationS": 4.92263,
+        "transcript": "Hi, I'm calling about shipment HV2048. Is it ready for pickup today?",
+        "referenceHeard": true
+      },
+      {
+        "condition": "phone + call centre",
+        "audioEffects": {
+          "filter_preset_id": "phone",
+          "background_noise_id": "call_center"
+        },
+        "file": "public/december/caller-phone-call-centre.mp3",
+        "durationS": 4.87619,
+        "transcript": "Hi, I'm calling about shipment HV2048. Is it ready for pickup today?",
+        "referenceHeard": true
+      },
+      {
+        "condition": "low-quality phone + city",
+        "audioEffects": {
+          "filter_preset_id": "low_quality_phone",
+          "background_noise_id": "city"
+        },
+        "file": "public/december/caller-low-quality-phone-city.mp3",
+        "durationS": 5.10839,
+        "transcript": "Hi, I'm calling about shipment HV2048. Is it ready for pickup today?",
+        "referenceHeard": true
+      },
+      {
+        "condition": "low-quality phone + city, far from the mic",
+        "audioEffects": {
+          "filter_preset_id": "low_quality_phone",
+          "background_noise_id": "city",
+          "distance": 0.8
+        },
+        "file": "public/december/caller-low-quality-phone-city-far-from-the-mic.mp3",
+        "durationS": 4.929751,
+        "transcript": "Hi, I'm calling about shipment HV2048. Is it ready for pickup today?",
+        "referenceHeard": true
+      }
+    ],
+    "credits": 0
+  },
+  "dialogueWebSocket": {
+    "model": "eleven_v3",
+    "voices": ["Lily (caller)", "Eric (Nora)"],
+    "turnsSent": 4,
+    "turnsFinalised": 4,
+    "firstAudioMs": 619,
+    "totalMs": 10631,
+    "file": "public/december/dialogue-ws-demo.mp3",
+    "durationS": 26.044,
+    "credits": 0
+  },
+  "scope": "One sample per condition; a signal, not a benchmark. Audio effects are applied after generation, so this simulates a bad line, not a real phone network."
+}

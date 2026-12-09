@@ -6,16 +6,16 @@ Checked 24 November 2026; changelog re-checked 25 November; agent rows updated 8
 
 | Status                                                   | Matrix (10 Nov) |  24 Nov | Now (9 Dec) |
 | -------------------------------------------------------- | --------------: | ------: | ----------: |
-| Verified (existing or live)                              |              59 |      63 |      **74** |
+| Verified (existing or live)                              |              59 |      63 |      **77** |
 | Configured, delivery not yet proven (workspace webhooks) |               2 |       2 |           1 |
 | Reviewed, owner decision (privacy and retention)         |               0 |       1 |           1 |
-| Planned / not yet demonstrated                           |              33 |      30 |          20 |
+| Planned / not yet demonstrated                           |              33 |      30 |          17 |
 | Plan restricted, permission blocked or blocked           |              18 |      18 |          18 |
 | Submitted for external review                            |               2 |       2 |           2 |
 | Not applicable, not supported or not verified            |               8 |       6 |           6 |
 | **Total**                                                |         **122** | **122** |     **122** |
 
-Verified since 24 November (11 rows): `postcall`, `tts-ws`, `voice-remix`, `multichannel-stt`, `music-inpaint`, `music-extend`, `flows-agent`, `image-edit`, `audio-native`, `guardrails` and `procedures` (the last two measured on a branch and deliberately not merged). Of the 98 rows this plan allows, 74 are verified (76%). The 20 still planned are listed in [AFSLUITING-DECEMBER-NL.md](AFSLUITING-DECEMBER-NL.md).
+Verified since 24 November (14 rows): `postcall`, `tts-ws`, `voice-remix`, `multichannel-stt`, `music-inpaint`, `music-extend`, `flows-agent`, `image-edit`, `audio-native`, `guardrails`, `procedures`, `audio-effects`, `dialogue-ws` and `realtime-models` (guardrails, procedures and the Realtime models were measured on branches and deliberately not merged). Of the 98 rows this plan allows, 77 are verified (79%). The 17 still planned are listed in [AFSLUITING-DECEMBER-NL.md](AFSLUITING-DECEMBER-NL.md).
 
 Changed rows since the matrix:
 
@@ -46,7 +46,7 @@ Credits: reset on 7 December 2026 to 121,000 (next reset 7 January 2027); 53,472
 | Monitoring and alerts               | Turn on agent alerts (failure rate, tool errors) once there is traffic                                                                                                          | 0          |
 | OpenTelemetry                       | Only with a collector to send to; otherwise skip                                                                                                                                | 0          |
 | Widget                              | Embed on the showcase only behind a click, because every visitor call spends credits                                                                                            | per call   |
-| Realtime models / Speech Engine     | One latency comparison against the current setup                                                                                                                                | medium     |
+| Realtime models / Speech Engine     | **Realtime models measured 9 Dec, not merged** (Mini 54/55 unit tests; Max skipped tool calls); Speech Engine not tested                                                        | done       |
 | Multimodal input                    | Text + image (e.g. photo of a seal number) only if it fits the story                                                                                                            | low        |
 
 ### December, audio and creative (portfolio)

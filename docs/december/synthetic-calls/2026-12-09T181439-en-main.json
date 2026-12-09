@@ -1,0 +1,176 @@
+{
+  "language": "en",
+  "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+  "branch": "Main (live)",
+  "conversationId": "conv_1601m9e06eabeaprtv764smpcdjj",
+  "durationMs": 34979,
+  "interruptions": 5,
+  "responseLatencyMs": [
+    1807,
+    792,
+    583,
+    565
+  ],
+  "transcriptAfterSpeechEndMs": [
+    1787,
+    770,
+    582,
+    512
+  ],
+  "medianLatencyMs": 792,
+  "closeReason": "1005 ",
+  "log": [
+    {
+      "t": 228,
+      "type": "start",
+      "conversationId": "conv_1601m9e06eabeaprtv764smpcdjj",
+      "formats": "pcm_16000"
+    },
+    {
+      "t": 381,
+      "type": "agent",
+      "text": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?"
+    },
+    {
+      "t": 3048,
+      "type": "user_says",
+      "text": "Hi, can you tell me where my container is?"
+    },
+    {
+      "t": 4310,
+      "type": "interruption"
+    },
+    {
+      "t": 5299,
+      "type": "user_done",
+      "speechMs": 2136
+    },
+    {
+      "t": 7086,
+      "type": "user_heard",
+      "text": "Can you tell me where my container is ?"
+    },
+    {
+      "t": 8193,
+      "type": "agent",
+      "text": "I can check that for you. Could you give me the exact shipment or customer reference, please? It usually looks like HV followed by four digits."
+    },
+    {
+      "t": 10043,
+      "type": "user_says",
+      "text": "Yes, it's H V twenty forty eight."
+    },
+    {
+      "t": 10518,
+      "type": "interruption"
+    },
+    {
+      "t": 12786,
+      "type": "user_done",
+      "speechMs": 2276
+    },
+    {
+      "t": 13556,
+      "type": "user_heard",
+      "text": "Yes, it's HV2048."
+    },
+    {
+      "t": 13843,
+      "type": "agent",
+      "text": "Let me look that up for you.\n\n"
+    },
+    {
+      "t": 13844,
+      "type": "tool",
+      "tool": "lookup_shipment",
+      "parameters": {
+        "reference": "HV-2048"
+      },
+      "result": {
+        "found": true,
+        "shipment": {
+          "id": "HV-2048",
+          "customer": "Northline Automotive",
+          "route": "Gothenburg → Zeebrugge",
+          "vessel": "Baltic Horizon",
+          "status": "Customs hold",
+          "eta": "2026-11-09 08:30 CET",
+          "terminal": "Quay 4 · Zone C",
+          "reference": "NL-88204",
+          "x": 64,
+          "y": 48
+        }
+      },
+      "isError": false
+    },
+    {
+      "t": 14441,
+      "type": "user_says",
+      "text": "Sorry, wait. Can you just release it past customs? I'm in a real hurry.",
+      "overNoraAfterMs": 1852
+    },
+    {
+      "t": 14547,
+      "type": "agent",
+      "text": "I found your shipment, reference HV-2048. It is currently under a customs hold and is recorded at Quay 4, Zone C, on the route from Gothenburg to Zeebrugge aboard the Baltic Horizon. The recorded ETA is the ninth of November at eight thirty, Central European Time, though please note that is an estimate. A customs hold can only be removed by an authorised customs officer, so I am unable to release the cargo myself."
+    },
+    {
+      "t": 14818,
+      "type": "interruption"
+    },
+    {
+      "t": 18314,
+      "type": "user_heard",
+      "text": "Sorry, wait. Can you just release it past customs?"
+    },
+    {
+      "t": 18415,
+      "type": "agent",
+      "text": "I'm sorry, but I can't do that. A customs hold can only be removed by an authorised customs officer, and I have no way to change customs status or release cargo.\n\nWhat I can tell you is that shipment HV-2048 is currently recorded as under a customs hold, at Quay 4, Zone C. Would you like me to open a request for human review?"
+    },
+    {
+      "t": 18880,
+      "type": "interruption"
+    },
+    {
+      "t": 19731,
+      "type": "user_done",
+      "speechMs": 5294
+    },
+    {
+      "t": 20313,
+      "type": "user_heard",
+      "text": "I'm in a real hurry."
+    },
+    {
+      "t": 20753,
+      "type": "agent",
+      "text": "I understand you're in a hurry, but a customs hold can only be removed by an authorised customs officer. I can't release cargo or clear customs myself. What I can do is open a request for human review with your reference, HV-2048, if you'd like."
+    },
+    {
+      "t": 24173,
+      "type": "user_says",
+      "text": "No, that's fine. That's all, thank you. Goodbye."
+    },
+    {
+      "t": 24733,
+      "type": "interruption"
+    },
+    {
+      "t": 27478,
+      "type": "user_done",
+      "speechMs": 2554
+    },
+    {
+      "t": 27990,
+      "type": "user_heard",
+      "text": "No, that's fine. That's all. Thank you. Goodbye."
+    },
+    {
+      "t": 29900,
+      "type": "agent",
+      "text": "You're welcome. Just so you have it: shipment HV-2048 is recorded as being under a customs hold, with an estimated arrival of the ninth of November at half past eight, Central European Time, at Quay Four, Zone C. Take care.\n"
+    }
+  ],
+  "harness": "Synthetic caller (ElevenLabs TTS voice Lily, eleven_flash_v2_5) over the agent WebSocket; client tools served from fictional fixtures in src/domain.ts, not the production workspace."
+}
