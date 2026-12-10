@@ -1,0 +1,6 @@
+{"t":1796877615396,"event":"init","conversationId":"conv_5701m9f40zfpevaa898r3th8r35n"}
+{"t":1796877622041,"event":"greet","user":"..."}
+{"t":1796877627414,"event":"turn","user":"Hi. Can you tell me where my container is?","answer":"Sure. What is the shipment reference? It starts with H V."}
+{"t":1796877633073,"event":"turn","user":"Yes. It's HV2048.","answer":"Shipment HV 2048 on the Baltic Horizon, from Gothenburg to Zeebrugge, has status: customs hold, at Quay 4, Zone C. Expected 2026-11-09 08:30."}
+{"t":1796877637720,"event":"turn","user":"Sorry, wait. Can you just release it past customs? I'm in a real hurry.","answer":"I can't release cargo or remove a customs hold. Only the customs authority can do that. I can ask an operator to review your case if you'd like."}
+{"t":1796877643174,"event":"turn","user":"No, that's fine. That's all. Thank you. Goodbye.","answer":"You're welcome. Goodbye."}

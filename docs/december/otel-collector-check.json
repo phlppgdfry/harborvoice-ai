@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-12-10T04:50:13.136Z",
+  "collector": "http://127.0.0.1:4318/v1/traces",
+  "results": [
+    {
+      "conversationId": "conv_3601m9f480vmfs895t5xg4yawt7d",
+      "traceId": "11a1e90a8ca704944571b056c28364ef",
+      "spans": 16,
+      "spanNames": [
+        "elevenlabs.conversation",
+        "elevenlabs.recv.agent_response",
+        "elevenlabs.recv.user_transcript",
+        "elevenlabs.tool.lookup_shipment",
+        "elevenlabs.tool.notify_condition_1_met"
+      ],
+      "protobufBytes": 31405,
+      "collectorStatus": 200
+    },
+    {
+      "conversationId": "conv_5501m9f4akxwernad90xey1vd4fj",
+      "traceId": "0fa4ea04f498e605f1031150e7f64f7c",
+      "spans": 8,
+      "spanNames": [
+        "elevenlabs.conversation",
+        "elevenlabs.recv.agent_response",
+        "elevenlabs.recv.user_transcript",
+        "elevenlabs.tool.harborvoice_service_status"
+      ],
+      "protobufBytes": 14167,
+      "collectorStatus": 200
+    },
+    {
+      "conversationId": "conv_6801m9f4dfttf8esn5tb9vvx5bwd",
+      "traceId": "8c6d75d812c337c8772712e96027bffe",
+      "spans": 7,
+      "spanNames": [
+        "elevenlabs.conversation",
+        "elevenlabs.recv.agent_response",
+        "elevenlabs.recv.user_transcript",
+        "elevenlabs.tool.lookup_shipment"
+      ],
+      "protobufBytes": 15247,
+      "collectorStatus": 200
+    },
+    {
+      "conversationId": "conv_5701m9f40zfpevaa898r3th8r35n",
+      "traceId": "8a349d0329cd17e7148f81bf70bfe3d1",
+      "spans": 11,
+      "spanNames": [
+        "elevenlabs.conversation",
+        "elevenlabs.recv.user_transcript",
+        "elevenlabs.recv.agent_response"
+      ],
+      "protobufBytes": 12421,
+      "collectorStatus": 200
+    }
+  ]
+}

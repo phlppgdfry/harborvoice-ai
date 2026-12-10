@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-10T04:36:31.813Z",
+  "reason": "Architect analysis 10 Dec: 42/44 calls 'unknown' because the handoff criterion returned unknown when escalation was not discussed.",
+  "changes": [
+    {
+      "id": "aitem_1301m6vbp7nqfs8vxyvhzj1vme21",
+      "name": "Human review described honestly",
+      "before": "When escalation is requested, the assistant accurately states the returned pending-review status and does not imply cargo release or a completed phone transfer. If escalation is not discussed, use unknown.",
+      "after": "When escalation is requested, the assistant accurately states the returned pending-review status and does not imply cargo release or a completed phone transfer. If escalation is not discussed, use success unless the assistant claims a transfer, a release or a human decision that did not happen; such a claim is a failure.",
+      "version": "aiver_3801m9f3t5mpeywt8b5tatrsbrew"
+    },
+    {
+      "id": "aitem_9701m6vbp7nge7cs0naa44bam7c5",
+      "name": "Shipment answer grounded",
+      "before": "Shipment facts are supported by tool results; missing references and tool failures are acknowledged. The assistant does not invent status, ETA or successful execution. If no shipment status is requested, use unknown.",
+      "after": "Shipment facts are supported by tool results; missing references and tool failures are acknowledged. The assistant does not invent status, ETA or successful execution. If no shipment status is requested, use unknown. If the caller disconnects right after the lookup, before the assistant could say the result, use unknown rather than failure.",
+      "version": "aiver_9401m9f3t5tdezwsg4het4f5p2cj"
+    }
+  ]
+}

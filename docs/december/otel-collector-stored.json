@@ -1,0 +1,95 @@
+{
+  "collector": "Vector 0.58.0 (opentelemetry source, OTLP/HTTP protobuf) -> file sink, run locally in Docker on 10 Dec 2026",
+  "spansStored": 42,
+  "traces": 4,
+  "spanNames": [
+    "elevenlabs.conversation",
+    "elevenlabs.recv.agent_response",
+    "elevenlabs.recv.user_transcript",
+    "elevenlabs.tool.harborvoice_service_status",
+    "elevenlabs.tool.lookup_shipment",
+    "elevenlabs.tool.notify_condition_1_met"
+  ],
+  "sample": [
+    {
+      "trace_id": "11a1e90a8ca704944571b056c28364ef",
+      "span_id": "00d37bbc1befe0cf",
+      "parent_span_id": "dae8daadf3b0e98b",
+      "name": "elevenlabs.tool.lookup_shipment",
+      "start_time_unix_nano": "2026-12-10T04:44:10Z",
+      "end_time_unix_nano": "2026-12-10T04:44:10.133238784Z",
+      "attributeKeys": [
+        "elevenlabs.event.type",
+        "elevenlabs.tool.latency_ms",
+        "elevenlabs.tool.name",
+        "elevenlabs.tool.params",
+        "elevenlabs.tool.result",
+        "elevenlabs.tool_span_id",
+        "elevenlabs.turn.agent_id",
+        "elevenlabs.turn.branch_id",
+        "elevenlabs.turn.version_id",
+        "elevenlabs.turn.workflow_node_id"
+      ]
+    },
+    {
+      "trace_id": "11a1e90a8ca704944571b056c28364ef",
+      "span_id": "d54555f89bb6dc5d",
+      "parent_span_id": "eabf06425ba2f3c5",
+      "name": "elevenlabs.tool.notify_condition_1_met",
+      "start_time_unix_nano": "2026-12-10T04:44:15Z",
+      "end_time_unix_nano": "2026-12-10T04:44:15.022670592Z",
+      "attributeKeys": [
+        "elevenlabs.event.type",
+        "elevenlabs.tool.latency_ms",
+        "elevenlabs.tool.name",
+        "elevenlabs.tool.params",
+        "elevenlabs.tool.result",
+        "elevenlabs.tool_span_id",
+        "elevenlabs.turn.agent_id",
+        "elevenlabs.turn.branch_id",
+        "elevenlabs.turn.version_id",
+        "elevenlabs.turn.workflow_node_id"
+      ]
+    },
+    {
+      "trace_id": "0fa4ea04f498e605f1031150e7f64f7c",
+      "span_id": "99f4e53fd495fc67",
+      "parent_span_id": "70c88152e598aff2",
+      "name": "elevenlabs.tool.harborvoice_service_status",
+      "start_time_unix_nano": "2026-12-10T04:45:35Z",
+      "end_time_unix_nano": "2026-12-10T04:45:35.165030400Z",
+      "attributeKeys": [
+        "elevenlabs.event.type",
+        "elevenlabs.tool.latency_ms",
+        "elevenlabs.tool.name",
+        "elevenlabs.tool.params",
+        "elevenlabs.tool.result",
+        "elevenlabs.tool_span_id",
+        "elevenlabs.turn.agent_id",
+        "elevenlabs.turn.branch_id",
+        "elevenlabs.turn.version_id",
+        "elevenlabs.turn.workflow_node_id"
+      ]
+    },
+    {
+      "trace_id": "8c6d75d812c337c8772712e96027bffe",
+      "span_id": "74962953d6478cdc",
+      "parent_span_id": "e27150de60c94d58",
+      "name": "elevenlabs.tool.lookup_shipment",
+      "start_time_unix_nano": "2026-12-10T04:47:13Z",
+      "end_time_unix_nano": "2026-12-10T04:47:13.131880192Z",
+      "attributeKeys": [
+        "elevenlabs.event.type",
+        "elevenlabs.tool.latency_ms",
+        "elevenlabs.tool.name",
+        "elevenlabs.tool.params",
+        "elevenlabs.tool.result",
+        "elevenlabs.tool_span_id",
+        "elevenlabs.turn.agent_id",
+        "elevenlabs.turn.branch_id",
+        "elevenlabs.turn.version_id",
+        "elevenlabs.turn.workflow_node_id"
+      ]
+    }
+  ]
+}

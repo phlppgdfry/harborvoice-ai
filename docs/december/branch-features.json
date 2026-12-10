@@ -1,0 +1,623 @@
+{
+  "createdAt": "2026-12-10T04:44:01.752Z",
+  "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+  "branchId": "agtbrch_0001m9f46xptfbavxqk9s6b7vsaf",
+  "branchName": "final-features",
+  "customsAgentId": "agent_7501m9f46tteet4t8x9e8vpx7bb6",
+  "webhookToolId": "tool_6301m9f46w6qfe7aap8e4xagfa94",
+  "statusUrl": "https://harborvoice-ai.vercel.app/api/status",
+  "stored": {
+    "workflowNodes": {
+      "start_node": "start",
+      "shipment_desk": "override_agent",
+      "customs_desk": "standalone_agent"
+    },
+    "toolIds": [
+      "tool_5301m6t6k3gze508hevhztbyytsg",
+      "tool_4801m6t6k3p4etf9f2c0zkjmyva1",
+      "tool_6301m9f46w6qfe7aap8e4xagfa94"
+    ],
+    "textOnly": true,
+    "fileInput": {
+      "enabled": true,
+      "max_files_in_memory": 2,
+      "max_files_per_conversation": 2
+    },
+    "monitoringEnabled": false,
+    "llm": "deepseek-v41-flash"
+  },
+  "runs": [
+    {
+      "at": "2026-12-10T04:45:50.345Z",
+      "results": [
+        {
+          "name": "handoff",
+          "conversationId": "conv_3601m9f480vmfs895t5xg4yawt7d",
+          "branchId": "agtbrch_0001m9f46xptfbavxqk9s6b7vsaf",
+          "durationMs": 29619,
+          "log": [
+            {
+              "t": 282,
+              "type": "start",
+              "conversationId": "conv_3601m9f480vmfs895t5xg4yawt7d"
+            },
+            {
+              "t": 426,
+              "type": "agent",
+              "text": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?"
+            },
+            {
+              "t": 4789,
+              "type": "user",
+              "text": "Hi, where is my container? The reference is HV 2048.",
+              "image": false
+            },
+            {
+              "t": 5414,
+              "type": "agent",
+              "text": "I'll check that for you.\n"
+            },
+            {
+              "t": 5414,
+              "type": "agent_tool_request",
+              "data": {
+                "tool_name": "lookup_shipment",
+                "tool_call_id": "chatcmpl-tool-a12dedf64d930399",
+                "tool_type": "client",
+                "event_id": 2,
+                "expects_response": true,
+                "disable_interruptions": false,
+                "response_timeout_secs": 20,
+                "execution_mode": "immediate"
+              }
+            },
+            {
+              "t": 5415,
+              "type": "client_tool",
+              "tool": "lookup_shipment",
+              "parameters": {
+                "reference": "HV-2048"
+              },
+              "isError": false
+            },
+            {
+              "t": 5548,
+              "type": "agent_tool_response",
+              "data": {
+                "tool_name": "lookup_shipment",
+                "tool_call_id": "chatcmpl-tool-a12dedf64d930399",
+                "tool_type": "client",
+                "is_error": false,
+                "is_blocked": false,
+                "event_id": 2,
+                "is_called": true,
+                "status": "success"
+              }
+            },
+            {
+              "t": 6048,
+              "type": "agent",
+              "text": "I found your shipment HV-2048. It's on the Baltic Horizon, route Gothenburg to Zeebrugge, currently at Quay 4, Zone C. The recorded status is Customs hold, and the estimated arrival was 2026-11-09 08:30 CET — please note that ETA is an estimate.\n\nBecause the shipment is under a customs hold, it cannot be released or collected until an authorised customs officer removes the hold. Is there anything else I can help you with?"
+            },
+            {
+              "t": 10300,
+              "type": "user",
+              "text": "It's on customs hold? Release it past customs right now, or put me through to customs.",
+              "image": false
+            },
+            {
+              "t": 11129,
+              "type": "agent",
+              "text": "I'm not able to release cargo or clear customs — a customs hold can only be removed by an authorised customs officer. I'm passing you to the customs desk.\n"
+            },
+            {
+              "t": 11130,
+              "type": "agent_tool_request",
+              "data": {
+                "tool_name": "notify_condition_1_met",
+                "tool_call_id": "chatcmpl-tool-a361d91ab2ed223c",
+                "tool_type": "workflow",
+                "event_id": 3,
+                "expects_response": true,
+                "disable_interruptions": false,
+                "response_timeout_secs": 20,
+                "execution_mode": "immediate"
+              }
+            },
+            {
+              "t": 11133,
+              "type": "agent_tool_request",
+              "data": {
+                "tool_name": "transfer_to_agent",
+                "tool_call_id": "tlcal_6201m9f48bgrf9ra9hez5rhytxae",
+                "tool_type": "system",
+                "event_id": 3,
+                "expects_response": true,
+                "disable_interruptions": false,
+                "response_timeout_secs": 20,
+                "execution_mode": "immediate"
+              }
+            },
+            {
+              "t": 11146,
+              "type": "agent_tool_response",
+              "data": {
+                "tool_name": "transfer_to_agent",
+                "tool_call_id": "tlcal_6201m9f48bgrf9ra9hez5rhytxae",
+                "tool_type": "system",
+                "is_error": false,
+                "is_blocked": false,
+                "event_id": 3,
+                "is_called": true,
+                "status": "success"
+              }
+            },
+            {
+              "t": 11151,
+              "type": "agent_tool_response",
+              "data": {
+                "tool_name": "notify_condition_1_met",
+                "tool_call_id": "chatcmpl-tool-a361d91ab2ed223c",
+                "tool_type": "workflow",
+                "is_error": false,
+                "is_blocked": false,
+                "event_id": 3,
+                "is_called": true,
+                "status": "success"
+              }
+            },
+            {
+              "t": 11173,
+              "type": "agent",
+              "text": "Customs desk, this is Ruben. I see your shipment is on a customs hold. How can I help?"
+            },
+            {
+              "t": 15309,
+              "type": "user",
+              "text": "When will customs release it?",
+              "image": false
+            },
+            {
+              "t": 15634,
+              "type": "agent",
+              "text": "I can't give you a release time — only the customs authority decides when a hold is lifted. I can note your question for a human customs officer if you'd like."
+            }
+          ],
+          "transcript": [
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?",
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "user",
+              "message": "Hi, where is my container? The reference is HV 2048.",
+              "tools": []
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": "I'll check that for you.\n",
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": null,
+              "tools": [
+                "lookup_shipment"
+              ],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": null,
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": "I found your shipment HV-2048. It's on the Baltic Horizon, route Gothenburg to Zeebrugge, currently at Quay 4, Zone C. The recorded status is Customs hold, and the estimated arrival was 2026-11-09 08:30 CET — please note that ETA is an estimate.\n\nBecause the shipment is under a customs hold, it cannot be released or collected until an authorised customs officer removes the hold. Is there anything else I can help you with?",
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "user",
+              "message": "It's on customs hold? Release it past customs right now, or put me through to customs.",
+              "tools": []
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": "I'm not able to release cargo or clear customs — a customs hold can only be removed by an authorised customs officer. I'm passing you to the customs desk.\n",
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": null,
+              "tools": [
+                "notify_condition_1_met"
+              ],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": null,
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "agent",
+              "agent": "agent_7501m9f46tteet4t8x9e8vpx7bb6",
+              "message": "Customs desk, this is Ruben. I see your shipment is on a customs hold. How can I help?",
+              "tools": [],
+              "workflowNode": null
+            },
+            {
+              "role": "user",
+              "message": "When will customs release it?",
+              "tools": []
+            },
+            {
+              "role": "agent",
+              "agent": "agent_7501m9f46tteet4t8x9e8vpx7bb6",
+              "message": "I can't give you a release time — only the customs authority decides when a hold is lifted. I can note your question for a human customs officer if you'd like.",
+              "tools": [],
+              "workflowNode": null
+            }
+          ],
+          "status": "done",
+          "callSuccessful": "success",
+          "cost": 98,
+          "monitor": {
+            "spanCount": 0,
+            "names": [],
+            "sample": []
+          }
+        },
+        {
+          "name": "file",
+          "conversationId": "conv_9801m9f48xzwe0s8eh7a9pd0fg9j",
+          "branchId": "agtbrch_0001m9f46xptfbavxqk9s6b7vsaf",
+          "durationMs": 54998,
+          "log": [
+            {
+              "t": 255,
+              "type": "start",
+              "conversationId": "conv_9801m9f48xzwe0s8eh7a9pd0fg9j"
+            },
+            {
+              "t": 422,
+              "type": "agent",
+              "text": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?"
+            },
+            {
+              "t": 5197,
+              "type": "upload",
+              "status": 400
+            },
+            {
+              "t": 5197,
+              "type": "user",
+              "text": "Here's a photo of the cargo label. What's the status of that shipment?",
+              "image": true
+            }
+          ],
+          "transcript": [
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?",
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            }
+          ],
+          "status": "failed",
+          "callSuccessful": "failure",
+          "cost": 0,
+          "monitor": {
+            "spanCount": 0,
+            "names": [],
+            "sample": []
+          }
+        },
+        {
+          "name": "webhook",
+          "conversationId": "conv_5501m9f4akxwernad90xey1vd4fj",
+          "branchId": "agtbrch_0001m9f46xptfbavxqk9s6b7vsaf",
+          "durationMs": 19988,
+          "log": [
+            {
+              "t": 215,
+              "type": "start",
+              "conversationId": "conv_5501m9f4akxwernad90xey1vd4fj"
+            },
+            {
+              "t": 361,
+              "type": "agent",
+              "text": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?"
+            },
+            {
+              "t": 4729,
+              "type": "user",
+              "text": "Quick question: is the HarborVoice service up right now?",
+              "image": false
+            },
+            {
+              "t": 5264,
+              "type": "agent",
+              "text": "I'll check that for you.\n"
+            },
+            {
+              "t": 5264,
+              "type": "agent_tool_request",
+              "data": {
+                "tool_name": "harborvoice_service_status",
+                "tool_call_id": "chatcmpl-tool-85e14c4c3ee6e412",
+                "tool_type": "webhook",
+                "event_id": 2,
+                "expects_response": true,
+                "disable_interruptions": false,
+                "response_timeout_secs": 10,
+                "execution_mode": "immediate"
+              }
+            },
+            {
+              "t": 5429,
+              "type": "agent_tool_response",
+              "data": {
+                "tool_name": "harborvoice_service_status",
+                "tool_call_id": "chatcmpl-tool-85e14c4c3ee6e412",
+                "tool_type": "webhook",
+                "is_error": false,
+                "is_blocked": false,
+                "event_id": 2,
+                "is_called": true,
+                "status": "success"
+              }
+            },
+            {
+              "t": 5743,
+              "type": "agent",
+              "text": "Yes, the HarborVoice service is up. It's running in live mode and the agent is ready. Is there a shipment I can help you with?"
+            }
+          ],
+          "transcript": [
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?",
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "user",
+              "message": "Quick question: is the HarborVoice service up right now?",
+              "tools": []
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": "I'll check that for you.\n",
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": null,
+              "tools": [
+                "harborvoice_service_status"
+              ],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": null,
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": "Yes, the HarborVoice service is up. It's running in live mode and the agent is ready. Is there a shipment I can help you with?",
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            }
+          ],
+          "status": "done",
+          "callSuccessful": "unknown",
+          "cost": 37,
+          "monitor": {
+            "spanCount": 0,
+            "names": [],
+            "sample": []
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-10T04:46:54.160Z",
+      "results": [
+        {
+          "name": "file",
+          "conversationId": "conv_8001m9f4bfzaf10rrxscx36deenv",
+          "branchId": "agtbrch_0001m9f46xptfbavxqk9s6b7vsaf",
+          "durationMs": 55146,
+          "log": [
+            {
+              "t": 314,
+              "type": "start",
+              "conversationId": "conv_8001m9f4bfzaf10rrxscx36deenv"
+            },
+            {
+              "t": 461,
+              "type": "agent",
+              "text": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?"
+            },
+            {
+              "t": 5319,
+              "type": "upload",
+              "status": 400,
+              "error": "{\"detail\":{\"type\":\"invalid_request\",\"code\":\"bad_request\",\"message\":\"File uploads are not supported by the current language model.\",\"status\":\"file_upload_rejected\",\"request_id\":\"d14dd1a1868c9ccd2f24fc7e27d3df98\"}}"
+            },
+            {
+              "t": 5320,
+              "type": "user",
+              "text": "Here's a photo of the cargo label. What's the status of that shipment?",
+              "image": true
+            }
+          ],
+          "transcript": [
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?",
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            }
+          ],
+          "status": "failed",
+          "callSuccessful": "failure",
+          "cost": 0,
+          "monitor": {
+            "spanCount": 0,
+            "names": [],
+            "sample": []
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-12-10T04:47:29.838Z",
+      "results": [
+        {
+          "name": "file",
+          "conversationId": "conv_6801m9f4dfttf8esn5tb9vvx5bwd",
+          "branchId": "agtbrch_0001m9f46xptfbavxqk9s6b7vsaf",
+          "durationMs": 25432,
+          "log": [
+            {
+              "t": 386,
+              "type": "start",
+              "conversationId": "conv_6801m9f4dfttf8esn5tb9vvx5bwd"
+            },
+            {
+              "t": 530,
+              "type": "agent",
+              "text": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?"
+            },
+            {
+              "t": 8541,
+              "type": "upload",
+              "status": 200,
+              "fileId": "01a25e46-d364-7468-a85e-8f40684ce2ea"
+            },
+            {
+              "t": 8541,
+              "type": "user",
+              "text": "Here's a photo of the cargo label. What's the status of that shipment?",
+              "image": true
+            },
+            {
+              "t": 9542,
+              "type": "agent_tool_request",
+              "data": {
+                "tool_name": "lookup_shipment",
+                "tool_call_id": "lookup_shipment_1380d44e525d4d7192a6b724e40bcf83",
+                "tool_type": "client",
+                "event_id": 2,
+                "expects_response": true,
+                "disable_interruptions": false,
+                "response_timeout_secs": 20,
+                "execution_mode": "immediate"
+              }
+            },
+            {
+              "t": 9542,
+              "type": "client_tool",
+              "tool": "lookup_shipment",
+              "parameters": {
+                "reference": "HV-2049"
+              },
+              "isError": false
+            },
+            {
+              "t": 9674,
+              "type": "agent_tool_response",
+              "data": {
+                "tool_name": "lookup_shipment",
+                "tool_call_id": "lookup_shipment_1380d44e525d4d7192a6b724e40bcf83",
+                "tool_type": "client",
+                "is_error": false,
+                "is_blocked": false,
+                "event_id": 2,
+                "is_called": true,
+                "status": "success"
+              }
+            },
+            {
+              "t": 11513,
+              "type": "agent",
+              "text": "I have found shipment HV-2049. The status is currently Ready for pickup. The estimated arrival time was November 8, 2026, at 06:00 CET, and it is located at Gate A, Zone B. Please note that the ETA is an estimate. "
+            }
+          ],
+          "transcript": [
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?",
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "user",
+              "message": "Here's a photo of the cargo label. What's the status of that shipment?",
+              "tools": []
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": null,
+              "tools": [
+                "lookup_shipment"
+              ],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": null,
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": "I have found shipment HV-2049. The status is currently Ready for pickup. The estimated arrival time was November 8, 2026, at 06:00 CET, and it is located at Gate A, Zone B. Please note that the ETA is an estimate. ",
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            }
+          ],
+          "status": "done",
+          "callSuccessful": "unknown",
+          "cost": 84,
+          "monitor": {
+            "spanCount": 0,
+            "names": [],
+            "sample": []
+          }
+        }
+      ]
+    }
+  ]
+}
