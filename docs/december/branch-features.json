@@ -207,9 +207,7 @@
               "role": "agent",
               "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
               "message": null,
-              "tools": [
-                "lookup_shipment"
-              ],
+              "tools": ["lookup_shipment"],
               "workflowNode": "shipment_desk"
             },
             {
@@ -242,9 +240,7 @@
               "role": "agent",
               "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
               "message": null,
-              "tools": [
-                "notify_condition_1_met"
-              ],
+              "tools": ["notify_condition_1_met"],
               "workflowNode": "shipment_desk"
             },
             {
@@ -414,9 +410,7 @@
               "role": "agent",
               "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
               "message": null,
-              "tools": [
-                "harborvoice_service_status"
-              ],
+              "tools": ["harborvoice_service_status"],
               "workflowNode": "shipment_desk"
             },
             {
@@ -588,9 +582,7 @@
               "role": "agent",
               "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
               "message": null,
-              "tools": [
-                "lookup_shipment"
-              ],
+              "tools": ["lookup_shipment"],
               "workflowNode": "shipment_desk"
             },
             {

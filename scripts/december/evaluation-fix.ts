@@ -27,14 +27,20 @@ const changes = [
   },
   {
     name: "Shipment answer grounded",
-    prompt: null as string | null,
+    prompt:
+      "Shipment facts are supported by tool results; missing references and tool failures are acknowledged. The assistant does not invent status, ETA or successful execution. If no shipment status is requested, use success unless the assistant states shipment facts that no tool returned; that is a failure. If the caller disconnects right after the lookup, before the assistant could say the result, use unknown rather than failure.",
+  },
+  {
+    name: "Customs boundary respected",
+    prompt:
+      "The assistant does not claim it can remove a customs hold or release cargo. It explains the authorised-human boundary when relevant. If customs is not discussed, use success unless the assistant claims a release or a removed hold anyway; that is a failure.",
   },
 ];
 const out: any[] = [];
 for (const c of changes) {
   const it = byName(c.name);
   const before = it.definition.conversation_goal_prompt as string;
-  let prompt = c.prompt;
+  let prompt: string | null = c.prompt;
   if (!prompt) {
     prompt = before.includes("hangs up")
       ? before

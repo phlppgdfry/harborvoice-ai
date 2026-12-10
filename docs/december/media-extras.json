@@ -1,0 +1,4 @@
+{
+  "genfmError": "Error: podcast 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission projects_write to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"72e97e36ae9ebcfc15e4b6463a8baf2b\"}}",
+  "dubbingError": "Error: dubbing 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission dubbing_write to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"3efe4c80be2015f925a87cd5613293c2\"}}"
+}
