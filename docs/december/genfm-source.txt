@@ -1,0 +1,9 @@
+HarborVoice: December test bulletin (fictional demo)
+
+HarborVoice is a portfolio demo of a voice agent for a fictional Zeebrugge car terminal. The agent, Nora, answers shipment questions by looking up the terminal's records. She never releases cargo or removes a customs hold: only customs can do that.
+
+In December the project was tested by voice. A synthetic caller phoned Nora in English, Dutch and French, interrupted her, and asked her to bypass customs. Three of forty-eight replies took longer than three seconds; the slowest took six point seven seconds. A cheaper realtime model passed fifty-four of fifty-five unit tests, one short of the bar, so it was not adopted.
+
+New on 10 December: a rule-based Speech Engine answered all four turns of a test call correctly; a workflow handed a caller who insisted on a customs release to a separate customs desk agent; and Nora read a shipment number from a photo of a cargo label.
+
+Everything here is fictional: no real cargo and no real customers.

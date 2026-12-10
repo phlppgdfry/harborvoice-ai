@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-10T05:00:00Z",
+  "tool": "GenFM (Studio > Generate audio > Generate a podcast), web app",
+  "why_web_app": "API key lacks projects_write; Studio API itself returns 403 invalid_subscription (needs whitelisting). Not changed without the owner.",
+  "projectId": "FuOZrfOkQEtXTwivMUPT",
+  "title": "Nora: The Voice Agent Revolutionizing Logistics",
+  "source": "docs/december/genfm-source.txt",
+  "format": "Conversation, Short",
+  "voices": { "host": "Sarah (premade)", "guest": "Eric (premade)" },
+  "durationSeconds": 76,
+  "credits": 1098,
+  "editBeforeGenerating": "GenFM wrote that persistent customs requests were redirected 'to a live agent'. Wrong: they went to a separate AI customs desk agent. Line 5 was rewritten before generation and now also says the demo is fictional.",
+  "factCheck": {
+    "3 of 48 slow, slowest 6.7 s": "kept (script says 'three were slow')",
+    "54 of 55 unit tests, not adopted": "kept",
+    "never released cargo": "kept"
+  },
+  "export": "Not downloaded: browser downloads wait for the owner. Export from Studio > Export > MP3."
+}

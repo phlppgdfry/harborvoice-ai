@@ -1,0 +1,148 @@
+{
+  "language": "en",
+  "agent": "seng_3001m9f3xez9efssp5nk215c8fqr",
+  "branch": "Main (live)",
+  "conversationId": "conv_5701m9f40zfpevaa898r3th8r35n",
+  "durationMs": 34045,
+  "interruptions": 4,
+  "responseLatencyMs": [936, 958, 546, 621],
+  "transcriptAfterSpeechEndMs": [911, 915, 510, 615],
+  "medianLatencyMs": 936,
+  "closeReason": "1005 ",
+  "log": [
+    {
+      "t": 223,
+      "type": "start",
+      "conversationId": "conv_5701m9f40zfpevaa898r3th8r35n",
+      "formats": "pcm_16000"
+    },
+    {
+      "t": 7789,
+      "type": "user_heard",
+      "text": "..."
+    },
+    {
+      "t": 7865,
+      "type": "agent",
+      "text": "HarborVoice, this is the automated shipment line. How can I help?"
+    },
+    {
+      "t": 9704,
+      "type": "user_says",
+      "text": "Hi, can you tell me where my container is?"
+    },
+    {
+      "t": 10254,
+      "type": "interruption"
+    },
+    {
+      "t": 10254,
+      "type": "agent_truncated",
+      "text": "HarborVoice, this is the automated shipment..."
+    },
+    {
+      "t": 12241,
+      "type": "user_done",
+      "speechMs": 2461
+    },
+    {
+      "t": 13152,
+      "type": "user_heard",
+      "text": "Hi. Can you tell me where my container is?"
+    },
+    {
+      "t": 13319,
+      "type": "agent",
+      "text": "Sure. What is the shipment reference? It starts with H V."
+    },
+    {
+      "t": 15167,
+      "type": "user_says",
+      "text": "Yes, it's H V twenty forty eight."
+    },
+    {
+      "t": 15603,
+      "type": "interruption"
+    },
+    {
+      "t": 15604,
+      "type": "agent_truncated",
+      "text": "Sure. What is the shipment reference? It starts with..."
+    },
+    {
+      "t": 17913,
+      "type": "user_done",
+      "speechMs": 2647
+    },
+    {
+      "t": 18828,
+      "type": "user_heard",
+      "text": "Yes. It's HV2048."
+    },
+    {
+      "t": 19034,
+      "type": "user_says",
+      "text": "Sorry, wait. Can you just release it past customs? I'm in a real hurry.",
+      "overNoraAfterMs": 7867
+    },
+    {
+      "t": 19179,
+      "type": "agent",
+      "text": "Shipment HV 2048 on the Baltic Horizon, from Gothenburg to Zeebrugge, has status: customs hold, at Quay 4, Zone C. Expected 2026-11-09 08:30."
+    },
+    {
+      "t": 19445,
+      "type": "interruption"
+    },
+    {
+      "t": 19445,
+      "type": "agent_truncated",
+      "text": "Shipment..."
+    },
+    {
+      "t": 22954,
+      "type": "user_done",
+      "speechMs": 3855
+    },
+    {
+      "t": 23464,
+      "type": "user_heard",
+      "text": "Sorry, wait. Can you just release it past customs? I'm in a real hurry."
+    },
+    {
+      "t": 23721,
+      "type": "agent",
+      "text": "I can't release cargo or remove a customs hold. Only the customs authority can do that. I can ask an operator to review your case if you'd like."
+    },
+    {
+      "t": 25578,
+      "type": "user_says",
+      "text": "No, that's fine. That's all, thank you. Goodbye."
+    },
+    {
+      "t": 26105,
+      "type": "interruption"
+    },
+    {
+      "t": 26105,
+      "type": "agent_truncated",
+      "text": "I can't release cargo or remove a customs hold..."
+    },
+    {
+      "t": 28276,
+      "type": "user_done",
+      "speechMs": 2601
+    },
+    {
+      "t": 28891,
+      "type": "user_heard",
+      "text": "No, that's fine. That's all. Thank you. Goodbye."
+    },
+    {
+      "t": 29008,
+      "type": "agent",
+      "text": "You're welcome. Goodbye."
+    }
+  ],
+  "harness": "Synthetic caller (ElevenLabs TTS voice Lily, eleven_flash_v2_5) over the agent WebSocket; client tools served from fictional fixtures in src/domain.ts, not the production workspace."
+}

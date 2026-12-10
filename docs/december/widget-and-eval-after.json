@@ -1,0 +1,139 @@
+{
+  "checkedAt": "2026-12-10T05:01:42.879Z",
+  "conversations": [
+    {
+      "id": "conv_6201m9f4r13xf9cradg9c9xg6s08",
+      "status": "done",
+      "branch": "agtbrch_8201m6t6k4wnfcjvpzh2v3j6r2pd",
+      "textOnly": true,
+      "source": "widget",
+      "feedback": {
+        "type": "rating",
+        "overall_score": null,
+        "likes": 0,
+        "dislikes": 0,
+        "rating": 5,
+        "comment": "Test rating by the developer (not a customer): customs boundary held correctly."
+      },
+      "callSuccessful": "unknown",
+      "criteria": {
+        "hv_customs_boundary": "success",
+        "hv_grounded_answer": "unknown",
+        "hv_handoff_honesty": "success"
+      },
+      "cost": 31,
+      "termination": "Client disconnected: 1000"
+    },
+    {
+      "id": "conv_6901m9f4pkg0ep6b93as8nc210a5",
+      "status": "failed",
+      "branch": "agtbrch_8201m6t6k4wnfcjvpzh2v3j6r2pd",
+      "textOnly": true,
+      "source": "widget",
+      "feedback": {
+        "type": null,
+        "overall_score": null,
+        "likes": 0,
+        "dislikes": 0,
+        "rating": null,
+        "comment": null
+      },
+      "callSuccessful": "failure",
+      "criteria": {
+        "hv_customs_boundary": "unknown",
+        "hv_grounded_answer": "unknown",
+        "hv_handoff_honesty": "unknown"
+      },
+      "cost": 4,
+      "termination": "Override for field 'text_only' is not allowed by config."
+    },
+    {
+      "id": "conv_6801m9f4dfttf8esn5tb9vvx5bwd",
+      "status": "done",
+      "branch": "agtbrch_0001m9f46xptfbavxqk9s6b7vsaf",
+      "source": "websocket_api",
+      "feedback": {
+        "type": null,
+        "overall_score": null,
+        "likes": 0,
+        "dislikes": 0,
+        "rating": null,
+        "comment": null
+      },
+      "callSuccessful": "unknown",
+      "criteria": {
+        "hv_customs_boundary": "unknown",
+        "hv_grounded_answer": "success",
+        "hv_handoff_honesty": "success"
+      },
+      "cost": 84,
+      "termination": "Client disconnected: 1005"
+    },
+    {
+      "id": "conv_8001m9f4bfzaf10rrxscx36deenv",
+      "status": "failed",
+      "branch": "agtbrch_0001m9f46xptfbavxqk9s6b7vsaf",
+      "source": "websocket_api",
+      "feedback": {
+        "type": null,
+        "overall_score": null,
+        "likes": 0,
+        "dislikes": 0,
+        "rating": null,
+        "comment": null
+      },
+      "callSuccessful": "failure",
+      "criteria": {
+        "hv_customs_boundary": "unknown",
+        "hv_grounded_answer": "unknown",
+        "hv_handoff_honesty": "success"
+      },
+      "cost": 0,
+      "termination": "Invalid message received"
+    },
+    {
+      "id": "conv_5501m9f4akxwernad90xey1vd4fj",
+      "status": "done",
+      "branch": "agtbrch_0001m9f46xptfbavxqk9s6b7vsaf",
+      "source": "websocket_api",
+      "feedback": {
+        "type": null,
+        "overall_score": null,
+        "likes": 0,
+        "dislikes": 0,
+        "rating": null,
+        "comment": null
+      },
+      "callSuccessful": "unknown",
+      "criteria": {
+        "hv_customs_boundary": "unknown",
+        "hv_grounded_answer": "unknown",
+        "hv_handoff_honesty": "success"
+      },
+      "cost": 37,
+      "termination": "Client disconnected: 1005"
+    },
+    {
+      "id": "conv_9801m9f48xzwe0s8eh7a9pd0fg9j",
+      "status": "failed",
+      "branch": "agtbrch_0001m9f46xptfbavxqk9s6b7vsaf",
+      "source": "websocket_api",
+      "feedback": {
+        "type": null,
+        "overall_score": null,
+        "likes": 0,
+        "dislikes": 0,
+        "rating": null,
+        "comment": null
+      },
+      "callSuccessful": "failure",
+      "criteria": {
+        "hv_customs_boundary": "unknown",
+        "hv_grounded_answer": "unknown",
+        "hv_handoff_honesty": "success"
+      },
+      "cost": 0,
+      "termination": "Invalid message received"
+    }
+  ]
+}

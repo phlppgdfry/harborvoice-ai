@@ -333,7 +333,7 @@ for (const lang of langs.length ? langs : ["en"]) {
   const s = await call(lang, branch);
   const file = join(
     outDir,
-    `${new Date().toISOString().slice(0, 19).replace(/:/g, "")}-${lang}${branch ? `-${branch.slice(-8)}` : "-main"}.json`,
+    `${new Date().toISOString().slice(0, 19).replace(/:/g, "")}-${lang}${branch ? `-${branch.slice(-8)}` : AGENT.startsWith("seng_") ? "-speech-engine" : "-main"}.json`,
   );
   writeFileSync(file, JSON.stringify(s, null, 2) + "\n");
   console.log(

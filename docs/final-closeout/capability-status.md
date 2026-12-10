@@ -1,21 +1,25 @@
 # ElevenLabs capability status (current)
 
-Checked 24 November 2026; changelog re-checked 25 November; agent rows updated 8 December after the credit reset; counts updated 9 December (see [december](../december/README.md)). This file is the **current** view of the 122 rows in the historical [capability matrix](../final-excellence/capability-matrix.json); older matrices are snapshots. Per-item project status lives in [MASTER-COMPLETION-TRACKER.md](MASTER-COMPLETION-TRACKER.md).
+Checked 24 November 2026; changelog re-checked 25 November; agent rows updated 8 December after the credit reset; counts updated 9 December and again 10 December (see [december](../december/README.md)). This file is the **current** view of the 122 rows in the historical [capability matrix](../final-excellence/capability-matrix.json); older matrices are snapshots. Per-item project status lives in [MASTER-COMPLETION-TRACKER.md](MASTER-COMPLETION-TRACKER.md).
 
 ## Counts
 
-| Status                                                   | Matrix (10 Nov) |  24 Nov | Now (9 Dec) |
-| -------------------------------------------------------- | --------------: | ------: | ----------: |
-| Verified (existing or live)                              |              59 |      63 |      **77** |
-| Configured, delivery not yet proven (workspace webhooks) |               2 |       2 |           1 |
-| Reviewed, owner decision (privacy and retention)         |               0 |       1 |           1 |
-| Planned / not yet demonstrated                           |              33 |      30 |          17 |
-| Plan restricted, permission blocked or blocked           |              18 |      18 |          18 |
-| Submitted for external review                            |               2 |       2 |           2 |
-| Not applicable, not supported or not verified            |               8 |       6 |           6 |
-| **Total**                                                |         **122** | **122** |     **122** |
+| Status                                                 | Matrix (10 Nov) |  24 Nov |   9 Dec | Now (10 Dec) |
+| ------------------------------------------------------ | --------------: | ------: | ------: | -----------: |
+| Verified (existing or live)                            |              59 |      63 |      77 |       **91** |
+| Configured, delivery not yet proven (webhooks, alerts) |               2 |       2 |       1 |            2 |
+| Reviewed, owner decision (privacy and retention)       |               0 |       1 |       1 |            1 |
+| Planned / not yet demonstrated                         |              33 |      30 |      17 |            1 |
+| Plan restricted, permission blocked or blocked         |              18 |      18 |      18 |           19 |
+| Submitted for external review                          |               2 |       2 |       2 |            2 |
+| Not applicable, not supported or not verified          |               8 |       6 |       6 |            6 |
+| **Total**                                              |         **122** | **122** | **122** |      **122** |
 
-Verified since 24 November (14 rows): `postcall`, `tts-ws`, `voice-remix`, `multichannel-stt`, `music-inpaint`, `music-extend`, `flows-agent`, `image-edit`, `audio-native`, `guardrails`, `procedures`, `audio-effects`, `dialogue-ws` and `realtime-models` (guardrails, procedures and the Realtime models were measured on branches and deliberately not merged). Of the 98 rows this plan allows, 77 are verified (79%). The 17 still planned are listed in [AFSLUITING-DECEMBER-NL.md](AFSLUITING-DECEMBER-NL.md).
+Verified since 24 November (14 rows): `postcall`, `tts-ws`, `voice-remix`, `multichannel-stt`, `music-inpaint`, `music-extend`, `flows-agent`, `image-edit`, `audio-native`, `guardrails`, `procedures`, `audio-effects`, `dialogue-ws` and `realtime-models` (guardrails, procedures and the Realtime models were measured on branches and deliberately not merged). On 9 December, of the 98 rows this plan allows, 77 are verified (79%). The 17 still planned are listed in [AFSLUITING-DECEMBER-NL.md](AFSLUITING-DECEMBER-NL.md).
+
+Verified on 10 December (14 rows): `spotlight`, `analytics`, `architect`, `otel`, `speech-engine`, `agent-workflows`, `workflow-code`, `handoff-agent`, `webhook-tools`, `multimodal`, `widget`, `genfm`, `lipsync` and `avatar` ([10 Dec section](../december/README.md#the-last-unused-features-10-dec)). `alerts` is configured but no alert has fired, so it sits with the webhooks under "configured". `monitoring` moved to plan restricted: the API answers `monitoring_enterprise_only`. The one row still planned is `dubbing-studio` (no editor for the existing dubs; a new Dubbing v2 dub of 27 s costs 6,088 credits). Of the 97 rows this plan allows, **91 are verified (94%)**.
+
+Honest limits of the 10 December rows: all traffic is synthetic or a developer test; the widget was tested in the dashboard preview, not embedded; the workflow is pushed with the API from versioned code, not with `elevenlabs agents push`; OpenTelemetry went to a local collector, not a hosted backend; image input needs a different LLM than Main uses; GenFM and the lipsync clip have not been listened to by a person.
 
 Changed rows since the matrix:
 
@@ -34,20 +38,20 @@ Credits: reset on 7 December 2026 to 121,000 (next reset 7 January 2027); 53,472
 
 ### December, agent engineering (highest value)
 
-| Capability                          | Plan                                                                                                                                                                            | Cost       |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Microphone test EN/NL/FR            | **Done as synthetic calls** (EN/NL/FR, interruption, latency); a human test is optional                                                                                         | done       |
-| Post-call webhook delivery          | **Done** — 200 for every call                                                                                                                                                   | done       |
-| Native guardrails                   | **Measured, not merged**: prompt-injection guardrail ended calls of callers claiming authority (0/5); custom no-promise guardrail never triggered but added ~1 s median latency | done       |
-| Structured procedure                | **Measured, not merged**: escalation unit tests 8/10 vs 10/10 without it                                                                                                        | done       |
-| Agent workflows / workflows as code | Split "shipment lookup" and "procedures/knowledge" nodes only if tests show a need                                                                                              | low–medium |
-| Agent-to-agent handoff              | Specialist sub-agent for customs questions; only with a concrete test case                                                                                                      | low–medium |
-| Analytics, Spotlight, Architect     | Useful once real calls exist (pilot); triage tickets from failed calls                                                                                                          | 0          |
-| Monitoring and alerts               | Turn on agent alerts (failure rate, tool errors) once there is traffic                                                                                                          | 0          |
-| OpenTelemetry                       | Only with a collector to send to; otherwise skip                                                                                                                                | 0          |
-| Widget                              | Embed on the showcase only behind a click, because every visitor call spends credits                                                                                            | per call   |
-| Realtime models / Speech Engine     | **Realtime models measured 9 Dec, not merged** (Mini 54/55 unit tests; Max skipped tool calls); Speech Engine not tested                                                        | done       |
-| Multimodal input                    | Text + image (e.g. photo of a seal number) only if it fits the story                                                                                                            | low        |
+| Capability                          | Plan                                                                                                                                                                            | Cost                   |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| Microphone test EN/NL/FR            | **Done as synthetic calls** (EN/NL/FR, interruption, latency); a human test is optional                                                                                         | done                   |
+| Post-call webhook delivery          | **Done** — 200 for every call                                                                                                                                                   | done                   |
+| Native guardrails                   | **Measured, not merged**: prompt-injection guardrail ended calls of callers claiming authority (0/5); custom no-promise guardrail never triggered but added ~1 s median latency | done                   |
+| Structured procedure                | **Measured, not merged**: escalation unit tests 8/10 vs 10/10 without it                                                                                                        | done                   |
+| Agent workflows / workflows as code | **Done 10 Dec** on branch `final-features`: shipment desk → customs desk, defined in code                                                                                       | done                   |
+| Agent-to-agent handoff              | **Done 10 Dec**: workflow hands an insisting caller to the customs desk agent                                                                                                   | done                   |
+| Analytics, Spotlight, Architect     | **Done 10 Dec**: Architect explained the 2.3% success rate; evaluation fixed                                                                                                    | done                   |
+| Monitoring and alerts               | **Alerts set 10 Dec** (not fired yet); live monitoring is Enterprise only                                                                                                       | done / plan restricted |
+| OpenTelemetry                       | **Done 10 Dec**: 42 spans into a local Vector OTLP collector                                                                                                                    | done                   |
+| Widget                              | **Done 10 Dec** in the dashboard preview (text chat, 5-star test rating); not embedded publicly                                                                                 | done                   |
+| Realtime models / Speech Engine     | Realtime models measured 9 Dec, not merged; **Speech Engine done 10 Dec** (own rule-based server, 4/4 replies right)                                                            | done                   |
+| Multimodal input                    | **Done 10 Dec** on the branch with Gemini; Main's LLM refuses images                                                                                                            | done                   |
 
 ### December, audio and creative (portfolio)
 
@@ -61,7 +65,7 @@ Results 8 December: [december/README.md](../december/README.md#creative-tools-8-
 | Music inpainting / continuation          | Extend or repair one existing track                              | medium        | **Verified** on attempt 4; listening check open                                                                          |
 | Audio effects, voice remix               | One example each                                                 | low           | 3 SFX v3 sounds (`sfx` row); 3 remix previews, none saved, transcripts match the script; speech audio effects not tested |
 | Image editing, Flows agent               | One edit of an existing still; one flow built by the agent       | low–medium    | **Verified** (1,656 credits)                                                                                             |
-| Lip sync, avatars, Dubbing Studio, GenFM | One short clip each, only if it improves the showcase            | high          | Skipped: does not improve the showcase                                                                                   |
+| Lip sync, avatars, Dubbing Studio, GenFM | One short clip each                                              | high          | **10 Dec:** GenFM (1,098) and lipsync with a stock avatar (2,424) done; Dubbing Studio not done (6,088 for a new dub)    |
 | Audio Native                             | Narration player on one Learn page                               | low           | **Verified** live (1:12 player, 1,059 credits)                                                                           |
 
 ### New since the 10 November matrix (changelog checked 25 November)
@@ -80,7 +84,7 @@ Results 8 December: [december/README.md](../december/README.md#creative-tools-8-
 
 | Item                              | Why it waits                                                                                                                          |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Server/webhook tools              | Needs a new public endpoint; production deploys are frozen (`git.deploymentEnabled=false`)                                            |
+| Server/webhook tools              | **Done 10 Dec**: read-only tool on the public `/api/status`; no new endpoint was needed                                               |
 | Publish AgentOps Kit to npm       | Public release under your name                                                                                                        |
 | ElevenLabs Startup Grant          | For startups under 25 employees; requires applying as a company and accepting the [grant terms](https://elevenlabs.io/startup-grants) |
 | Pilot, workshop, paying customers | Needs real people                                                                                                                     |
