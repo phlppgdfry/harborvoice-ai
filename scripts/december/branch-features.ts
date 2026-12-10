@@ -6,9 +6,9 @@
 //            "final-features" with: a workflow (shipment desk -> customs desk
 //            handoff), the webhook tool, text-only mode and file input. Live
 //            monitoring is Enterprise-only (PATCH -> 403), so it is not set.
-//   --run    three text conversations on that branch, each watched through the
-//            monitoring WebSocket in OpenTelemetry format (Enterprise only:
-//            on this plan the connection is refused and 0 spans are recorded):
+//   --run    three text conversations on that branch (OpenTelemetry traces are
+//            read afterwards with otel-collector-check.ts; the live monitor
+//            socket is Enterprise-only):
 //              handoff   caller insists on a customs release -> workflow hands off
 //              file      caller sends a photo of a cargo label (image input)
 //              webhook   caller asks whether the HarborVoice service is up
@@ -35,8 +35,19 @@ const CUSTOMS_NAME = "HarborVoice · Customs desk";
 const TOOL_NAME = "harborvoice_service_status";
 const STATUS_URL = "https://harborvoice-ai.vercel.app/api/status";
 
+// Ids come from API responses and a local state file; only ElevenLabs-shaped
+// ids are put into a URL, and every request goes to api.elevenlabs.io.
+function safeId(value: unknown, prefix: string): string {
+  const v = String(value ?? "");
+  if (!new RegExp(`^${prefix}_[a-z0-9]{20,40}$`).test(v))
+    throw new Error(`Unexpected ${prefix} id: ${v.slice(0, 60)}`);
+  return v;
+}
+
 async function api(path: string, init: RequestInit = {}) {
-  const r = await fetch(path.startsWith("http") ? path : API + path, {
+  const url = new URL(path.startsWith("http") ? path : API + path);
+  if (url.origin !== API) throw new Error(`Refusing request to ${url.origin}`);
+  const r = await fetch(url, {
     ...init,
     headers: { ...H, ...(init.headers || {}) },
   });
@@ -259,13 +270,11 @@ async function conversation(
   const state = structuredClone(initialState);
   const t0 = Date.now();
   const log: Ev[] = [];
-  const spans: { name: string; attributes: Record<string, unknown> }[] = [];
   const note = (e: Omit<Ev, "t">) =>
     log.push({ t: Date.now() - t0, ...e } as Ev);
   let conversationId = "";
   let lastAgentAt = 0;
   let agentTurns = 0;
-  let monitor: WebSocket | undefined;
 
   const ws = new WebSocket(signed_url);
   const send = (m: unknown) => ws.send(JSON.stringify(m));
@@ -273,33 +282,12 @@ async function conversation(
     const e = JSON.parse(String(msg.data));
     switch (e.type) {
       case "conversation_initiation_metadata":
-        conversationId =
-          e.conversation_initiation_metadata_event.conversation_id;
-        note({ type: "start", conversationId });
-        monitor = new WebSocket(
-          `wss://api.elevenlabs.io/v1/convai/conversations/${conversationId}/monitor?events_format=opentelemetry`,
-          { headers: { "xi-api-key": KEY } } as unknown as string[],
+        conversationId = safeId(
+          e.conversation_initiation_metadata_event.conversation_id,
+          "conv",
         );
-        monitor.onerror = () =>
-          spans.push({ name: "control:refused", attributes: {} });
-        monitor.onmessage = (m) => {
-          const j = JSON.parse(String(m.data));
-          for (const rs of j.resourceSpans || [])
-            for (const ss of rs.scopeSpans || [])
-              for (const sp of ss.spans || [])
-                spans.push({
-                  name: sp.name,
-                  attributes: Object.fromEntries(
-                    (sp.attributes || []).map(
-                      (a: { key: string; value: Record<string, unknown> }) => [
-                        a.key,
-                        Object.values(a.value)[0],
-                      ],
-                    ),
-                  ),
-                });
-          if (j.type) spans.push({ name: `control:${j.type}`, attributes: {} });
-        };
+        note({ type: "start", conversationId });
+        // Live monitoring (monitor socket) is Enterprise-only: not used.
         break;
       case "ping":
         send({ type: "pong", event_id: e.ping_event.event_id });
@@ -376,7 +364,7 @@ async function conversation(
         "cargo-label.png",
       );
       const r = await fetch(
-        `${API}/v1/convai/conversations/${conversationId}/files`,
+        `${API}/v1/convai/conversations/${safeId(conversationId, "conv")}/files`,
         { method: "POST", headers: { "xi-api-key": KEY }, body: form },
       );
       const up = await r.json();
@@ -400,7 +388,6 @@ async function conversation(
   }
   ws.close();
   await new Promise((r) => setTimeout(r, 1500));
-  monitor?.close();
 
   // What the platform recorded afterwards.
   await new Promise((r) => setTimeout(r, 8000));
@@ -426,17 +413,13 @@ async function conversation(
     status: d.status,
     callSuccessful: d.analysis?.call_successful,
     cost: d.metadata?.cost,
-    monitor: {
-      spanCount: spans.length,
-      names: [...new Set(spans.map((s) => s.name))],
-      sample: spans.slice(0, 6),
-    },
   };
 }
 
 async function run() {
   if (!existsSync(STATE_FILE)) throw new Error("Run --setup first.");
   const st = JSON.parse(readFileSync(STATE_FILE, "utf8"));
+  st.branchId = safeId(st.branchId, "agtbrch");
   const which = process.argv.filter((a) =>
     ["handoff", "file", "webhook"].includes(a),
   );
@@ -467,9 +450,6 @@ async function run() {
       console.log(
         `  ${m.role}${m.agent && m.agent !== AGENT ? `(${m.agent.slice(-6)})` : ""}${m.workflowNode ? `[${m.workflowNode}]` : ""}${m.tools.length ? ` tools=${m.tools}` : ""}: ${String(m.message ?? "").slice(0, 160)}`,
       );
-    console.log(
-      `  monitor spans ${r.monitor.spanCount}: ${r.monitor.names.join(", ")}`,
-    );
   }
   st.runs = [...(st.runs || []), { at: new Date().toISOString(), results }];
   writeFileSync(STATE_FILE, JSON.stringify(st, null, 2) + "\n");

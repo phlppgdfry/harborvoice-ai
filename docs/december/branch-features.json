@@ -610,6 +610,106 @@
           }
         }
       ]
+    },
+    {
+      "at": "2026-12-10T05:09:02.823Z",
+      "results": [
+        {
+          "name": "webhook",
+          "conversationId": "conv_0601m9f5myahe43vq5kfp68xn9jz",
+          "branchId": "agtbrch_0001m9f46xptfbavxqk9s6b7vsaf",
+          "durationMs": 25627,
+          "log": [
+            {
+              "t": 282,
+              "type": "start",
+              "conversationId": "conv_0601m9f5myahe43vq5kfp68xn9jz"
+            },
+            {
+              "t": 433,
+              "type": "agent",
+              "text": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?"
+            },
+            {
+              "t": 4791,
+              "type": "user",
+              "text": "Quick question: is the HarborVoice service up right now?",
+              "image": false
+            },
+            {
+              "t": 5813,
+              "type": "agent_tool_request",
+              "data": {
+                "tool_name": "harborvoice_service_status",
+                "tool_call_id": "harborvoice_service_status_77c24684d2d64e7e85e8f51101142f24",
+                "tool_type": "webhook",
+                "event_id": 2,
+                "expects_response": true,
+                "disable_interruptions": false,
+                "response_timeout_secs": 10,
+                "execution_mode": "immediate"
+              }
+            },
+            {
+              "t": 10235,
+              "type": "agent_tool_response",
+              "data": {
+                "tool_name": "harborvoice_service_status",
+                "tool_call_id": "harborvoice_service_status_77c24684d2d64e7e85e8f51101142f24",
+                "tool_type": "webhook",
+                "is_error": false,
+                "is_blocked": false,
+                "event_id": 2,
+                "is_called": true,
+                "status": "success"
+              }
+            },
+            {
+              "t": 11420,
+              "type": "agent",
+              "text": "Yes, the HarborVoice service is up and running, and the agent is ready. How can I help you with your shipment today?"
+            }
+          ],
+          "transcript": [
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": "Hello, I'm Nora, your AI terminal assistant. Which shipment can I help you with?",
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "user",
+              "message": "Quick question: is the HarborVoice service up right now?",
+              "tools": []
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": null,
+              "tools": ["harborvoice_service_status"],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": null,
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            },
+            {
+              "role": "agent",
+              "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+              "message": "Yes, the HarborVoice service is up and running, and the agent is ready. How can I help you with your shipment today?",
+              "tools": [],
+              "workflowNode": "shipment_desk"
+            }
+          ],
+          "status": "done",
+          "callSuccessful": "success",
+          "cost": 80
+        }
+      ]
     }
   ]
 }
