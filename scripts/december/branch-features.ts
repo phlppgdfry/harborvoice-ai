@@ -27,7 +27,7 @@ const KEY = process.env.ELEVENLABS_API_KEY!;
 const AGENT =
   process.env.ELEVENLABS_AGENT_ID || "agent_6901m6t6k3tpfnk9n2z3q2h1et7a";
 const API = "https://api.elevenlabs.io";
-const BASE = `${API}/v1/convai/agents/${AGENT}`;
+const BASE = `${API}/v1/convai/agents/${encodeURIComponent(AGENT)}`;
 const H = { "xi-api-key": KEY, "content-type": "application/json" };
 const STATE_FILE = "docs/december/branch-features.json";
 const BRANCH_NAME = "final-features";
@@ -143,7 +143,7 @@ async function setup() {
 
   const prompt = main.conversation_config.agent.prompt;
   const conversation = main.conversation_config.conversation;
-  await api(`${BASE}?branch_id=${branchId}`, {
+  await api(`${BASE}?branch_id=${encodeURIComponent(branchId!)}`, {
     method: "PATCH",
     body: JSON.stringify({
       conversation_config: {
@@ -207,7 +207,9 @@ async function setup() {
       },
     }),
   });
-  const branch = await api(`${BASE}?branch_id=${branchId}`);
+  const branch = await api(
+    `${BASE}?branch_id=${encodeURIComponent(branchId!)}`,
+  );
   const state = {
     createdAt: new Date().toISOString(),
     agent: AGENT,
@@ -265,7 +267,7 @@ async function conversation(
   turns: { text?: string; image?: boolean }[],
 ) {
   const { signed_url } = await api(
-    `/v1/convai/conversation/get-signed-url?agent_id=${AGENT}&branch_id=${branchId}`,
+    `/v1/convai/conversation/get-signed-url?agent_id=${encodeURIComponent(AGENT)}&branch_id=${encodeURIComponent(branchId)}`,
   );
   const state = structuredClone(initialState);
   const t0 = Date.now();
@@ -364,7 +366,7 @@ async function conversation(
         "cargo-label.png",
       );
       const r = await fetch(
-        `${API}/v1/convai/conversations/${safeId(conversationId, "conv")}/files`,
+        `${API}/v1/convai/conversations/${encodeURIComponent(safeId(conversationId, "conv"))}/files`,
         { method: "POST", headers: { "xi-api-key": KEY }, body: form },
       );
       const up = await r.json();
@@ -391,7 +393,11 @@ async function conversation(
 
   // What the platform recorded afterwards.
   await new Promise((r) => setTimeout(r, 8000));
-  const d = await api(`/v1/convai/conversations/${conversationId}`);
+  if (!/^conv_[a-z0-9]+$/.test(conversationId))
+    throw new Error("bad conversation id");
+  const d = await api(
+    `/v1/convai/conversations/${encodeURIComponent(conversationId)}`,
+  );
   const transcript = (d.transcript || []).map((m: Record<string, unknown>) => ({
     role: m.role,
     agent: (m.agent_metadata as { agent_id?: string } | undefined)?.agent_id,
