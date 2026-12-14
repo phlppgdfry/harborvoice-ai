@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-12-14T19:25:00Z",
+  "problem": "Owner noticed the 10 Dec clip shows a woman speaking with a man's voice. Cause: the line used Nora's phone voice, 'Eric - Smooth, Trustworthy' (premade, male), on the stock avatar 'Eva'.",
+  "generations": [
+    {
+      "date": "2026-12-10",
+      "avatar": "Eva (stock)",
+      "audio": "public/december/nora-avatar-line.mp3",
+      "voice": "Eric (male, Nora's phone voice)",
+      "model": "HeyGen Avatar 6 Turbo",
+      "resolution": "1088x1456",
+      "durationS": 7.24,
+      "credits": 2424,
+      "status": "superseded: voice does not match the face"
+    },
+    {
+      "date": "2026-12-14",
+      "avatar": "Eva (stock)",
+      "audio": "public/december/nora-avatar-line-matilda.mp3",
+      "voice": "Matilda - Knowledgable, Professional (premade, female), eleven_v4_turbo",
+      "scribeHeard": "Hi, I am Nora, the Harbor Voice terminal assistant. I can check your shipment, but only customs can release a hold",
+      "model": "HeyGen Avatar 6 Turbo",
+      "resolution": "1088x1456",
+      "durationS": 7.89,
+      "credits": 2424,
+      "status": "current; duration matches the 8.0 s female line"
+    }
+  ],
+  "onSite": false,
+  "notes": [
+    "Neither clip is on the public site; neither was downloaded.",
+    "Nora's phone agent still uses the male voice Eric. Changing it is an owner decision (affects every call)."
+  ]
+}

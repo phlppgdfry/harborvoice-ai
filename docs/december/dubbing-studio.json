@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-12-14T19:30:00Z",
+  "apiKeyPermissions": {
+    "change": "Dubbing: Read -> Write, Projects: Read -> Write",
+    "approvedBy": "owner in chat, 14 Dec",
+    "result": "saved ('API key updated successfully')"
+  },
+  "studioApiAfterPermission": {
+    "GET /v1/studio/projects": 403,
+    "POST /v1/studio/projects": 403,
+    "message": "Access to the Studio API requires your account to be explicitly whitelisted to use it. Please contact our sales team.",
+    "conclusion": "plan/sales restricted, not a key-permission problem"
+  },
+  "dubbingProjectApi": {
+    "project": "proj_7001m9tz2rz6fq79ykcbgbac9bd0",
+    "language": "lang_9801m9tz2rz7e3zvs70s8h1bdm6h",
+    "model": "dubbing_v1",
+    "source": "public/december/nora-avatar-line.mp3 (7.3 s, EN)",
+    "target": "nl",
+    "status": "completed",
+    "sourceTranscript": "Hi, I am Nora, the HarborVoice terminal assistant. I can check your shipment, but only customs can release a hold.",
+    "machineTranslation": "Hoi, ik ben Nora, de HarborVoice terminal-assistent. Ik kan je zending controleren, maar alleen de douane kan een blokkade opheffen.",
+    "output": "public/december/dubbing-project-nl-auto.mp3",
+    "scribeHeard": "Hi, ik ben Nora, de Harbour Voice Terminal Assistant. Ik kan je zending controleren, maar alleen de douane kan een blokkade opheffen",
+    "editSegment": {
+      "status": 403,
+      "code": "feature_not_available",
+      "message": "Dubbing project editing is not enabled for your workspace."
+    },
+    "regenerate": {
+      "status": 403,
+      "code": "feature_not_available"
+    }
+  },
+  "legacyResourceApi": {
+    "dubbing_id": "J13hm0AetOvytFBMkc00",
+    "created": "POST /v1/dubbing with dubbing_studio=true -> 200, editable true",
+    "GET /v1/dubbing/resource/{id}": 401,
+    "message": "This API is in closed-beta and is only available to workspaces that are granted access."
+  },
+  "dubbingStudioWebEditor": {
+    "dubbing_id": "J13hm0AetOvytFBMkc00",
+    "steps": [
+      "opened in the Dubbing Studio editor (timeline: original, background, foreground, speaker tracks)",
+      "Dutch translation edited from informal to formal: 'Goeiedag, ik ben Nora, de terminalassistent van HarborVoice. Ik kan uw zending opzoeken, maar alleen de douane kan een blokkering opheffen.'",
+      "clip marked stale, 'Generate Stale Audio' -> stale mark cleared (editor credits 334 -> 273)",
+      "Export -> Dutch AAC render finished (View / Download offered)"
+    ],
+    "notDone": "render not downloaded (needs owner permission); not listened to",
+    "apiAudio": "GET /v1/dubbing/{id}/audio/nl -> 404 for an editor dub"
+  }
+}

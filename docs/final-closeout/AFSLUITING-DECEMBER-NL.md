@@ -1,11 +1,11 @@
 # Afsluiting HarborVoice: december 2026
 
-Stand op 10 december 2026. Dit is het eindoverzicht na de creditreset van 7 december. Het vat het werk samen dat nog openstond, wat het opleverde en wat nog niet gebruikt is.
+Stand op 14 december 2026. Dit is het eindoverzicht na de creditreset van 7 december. Het vat het werk samen dat nog openstond, wat het opleverde en wat nog niet gebruikt is.
 
 ## In één oogopslag
 
-- **91 van de 122 ElevenLabs-functies zijn aantoonbaar gebruikt** (75%). Van de 97 functies die dit abonnement (Creator) toelaat, is dat **94%**. Op 24 november waren het er 63, op 9 december 77. De volledige telling staat in [capability-status.md](capability-status.md).
-- **Credits:** 71,224 van 121,000 gebruikt sinds 7 december, dus nog 49,776 over tot de reset op 7 januari 2027. Op 10 december ging er 6,770 naar de laatste functies, waarvan 3,522 naar GenFM en de lipsync-video.
+- **92 van de 122 ElevenLabs-functies zijn aantoonbaar gebruikt** (75%). Van de 97 functies die dit abonnement (Creator) toelaat, is dat **95%**. Op 24 november waren het er 63, op 9 december 77, op 10 december 91. Er staat niets meer op "gepland". De volledige telling staat in [capability-status.md](capability-status.md).
+- **Credits:** 74,768 van 121,000 gebruikt sinds 7 december, dus nog 46,232 over tot de reset op 7 januari 2027. Op 14 december ging er ongeveer 3,500 naar de nieuwe lipsync-video (2,424), de dubbing-test en de alerttest.
 - **Alles wat zonder jou kon, is afgewerkt.** Wat overblijft, vraagt jouw akkoord of echte mensen.
 
 ## Wat in december is afgewerkt
@@ -28,13 +28,12 @@ Stand op 10 december 2026. Dit is het eindoverzicht na de creditreset van 7 dece
 
 ## Wat nog niet gebruikt is, en waarom
 
-Op 10 december zijn 14 van de 17 openstaande functies gebruikt (zie hieronder). Er blijven er drie over:
+Op 10 december zijn 14 van de 17 openstaande functies gebruikt, op 14 december ook Dubbing Studio. Er blijven er twee over:
 
-| Functie         | Stand                                                                                                                    |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Alerts          | Ingesteld en teruggelezen, maar er is nog geen alert afgegaan. Dat gebeurt pas bij echte fouten.                         |
-| Live monitoring | Kan niet: ElevenLabs geeft dit alleen aan Enterprise-klanten (de API antwoordt `monitoring_enterprise_only`).            |
-| Dubbing Studio  | Niet gedaan. Dubbing zelf is in november gebruikt. Een nieuwe dub van 27 seconden kost 6,088 credits, voor weinig extra. |
+| Functie         | Stand                                                                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Alerts          | Ingesteld. Op 14 december zijn met opzet 6 toolfouten veroorzaakt, maar er is nog geen alert gezien. Alerting is bij ElevenLabs nog Alpha. |
+| Live monitoring | Kan niet: ElevenLabs geeft dit alleen aan Enterprise-klanten (de API antwoordt `monitoring_enterprise_only`).                              |
 
 **19 functies kunnen niet op dit abonnement.** Het gaat om:
 
@@ -52,7 +51,7 @@ Daarvoor is een hoger abonnement of goedkeuring van ElevenLabs nodig. **6 functi
 
 ## Zijn we nu een elite-gebruiker?
 
-**Qua breedte: ja, bijna volledig.** 91 van de 97 functies die dit abonnement toelaat, zijn aantoonbaar gebruikt (94%). Elk resultaat heeft een script, een rapport of een live pagina als bewijs. Deze kanalen zijn allemaal gebruikt:
+**Qua breedte: ja, bijna volledig.** 92 van de 97 functies die dit abonnement toelaat, zijn aantoonbaar gebruikt (95%). Elk resultaat heeft een script, een rapport of een live pagina als bewijs. Deze kanalen zijn allemaal gebruikt:
 
 - API en WebSockets
 - CLI
@@ -69,7 +68,7 @@ Wat dit project onderscheidt, is dat functies eerst **gemeten** zijn. Wat slecht
 **Qua diepte: nog niet helemaal.** Twee dingen ontbreken nog:
 
 1. **Echte gebruikers.** Alle gesprekken waren synthetisch of een test van de ontwikkelaar. Analytics, alerts en kosten per echt gesprek zeggen pas iets na een pilot.
-2. **Een menselijk oor.** Niemand heeft de muziek, de stemvarianten, de GenFM-podcast en de lipsync-video al beluisterd.
+2. **Een menselijk oor.** Jij zag dat de eerste lipsync-video een vrouw met een mannenstem toonde; die is opnieuw gemaakt. De muziek, de stemvarianten, de GenFM-podcast en de nieuwe video zijn nog door niemand beluisterd.
 
 ## Afgewerkt op 9 december (avond)
 
@@ -111,16 +110,31 @@ Alles staat met cijfers in [december/README.md](../december/README.md#the-last-u
 - **Doorsturen naar je Grafana Cloud-lab:** werd tegengehouden, omdat het token bij een ander project hoort. Dat beslis jij.
 - **API-sleutelrechten voor Studio en Dubbing:** niet uitgebreid. Ik heb de web-app gebruikt.
 
+## Afgewerkt op 14 december
+
+- **API-sleutel:** Dubbing en Projects staan nu op schrijven (met jouw akkoord).
+  - De Studio-API blijft toch dicht. ElevenLabs zegt dat je daarvoor door hun verkoopteam moet worden vrijgegeven.
+- **Dubbing Studio gebruikt.** Een zin van Nora werd in het Nederlands gedubd. In de editor is de vertaling van "je" naar "u" gezet, de zin opnieuw gegenereerd en de Nederlandse versie gerenderd.
+  - Bewerken via de API kan niet op dit abonnement.
+- **Lipsync-video opnieuw gemaakt.** Jij had gelijk: de eerste video toonde een vrouw met de stem "Eric", de mannenstem die Nora aan de telefoon gebruikt. De nieuwe video heeft dezelfde avatar met een vrouwenstem ("Matilda").
+  - Geen van beide video's staat op de site, en ze zijn niet gedownload.
+- **Beeldinvoer op Main uitgezet.** Nora's taalmodel weigert afbeeldingen, dus een upload kon alleen mislukken.
+- **Alerttest.** In 3 testgesprekken liet ik de zoekfunctie met opzet falen. Nora bleef eerlijk ("de opzoeking lukt nu niet"), maar er is nog geen alert binnengekomen.
+
 ## Wat jij nog moet doen
 
-1. **Luisteren en kijken.**
+1. **Kijken en luisteren:**
+   - de nieuwe lipsync-video (Image & Video → History, 14 december)
+   - de Nederlandse render in Dubbing ("HarborVoice Dubbing Studio check")
+   - de GenFM-podcast
    - `public/december/northern-lights-repaired.mp3`
    - de opgeslagen Vlaamse stem
-   - de GenFM-podcast in Studio (project "Nora: The Voice Agent Revolutionizing Logistics")
-   - de lipsync-video bij Image & Video → History
-2. **Eén keer inloggen op productie** om te zien dat de werkruimte na de deploy werkt. Ik kan dat niet, omdat het jouw operatorcode vraagt.
-3. **Beslissen over je Grafana Cloud-lab:** wil je dat de traces van Nora daar ook naartoe gaan? Dan gebruik ik het token van dat lab.
-4. **Product Launch.** Mijn advies is de flow privé te houden.
-5. **Optioneel:**
+2. **Beslissen over Nora's telefoonstem.** Die is sinds het begin "Eric", een mannenstem, terwijl de naam Nora vrouwelijk klinkt. Een andere stem verandert elk gesprek, dus dat beslis jij. Daarna test ik ze opnieuw.
+3. **Eén keer inloggen op productie.** Dat vraagt jouw operatorcode, dus dat kan ik niet.
+4. **Grafana Cloud-lab:** zeg letterlijk dat ik het token van dat lab mag gebruiken. Pas dan stuur ik de traces daarheen.
+5. **Downloaden:** wil je de video, de podcast of de dub op de site? Zeg welke, dan download ik ze.
+6. **Studio-API:** kan alleen via het verkoopteam van ElevenLabs.
+7. **Product Launch:** mijn advies is de flow privé te houden.
+8. **Optioneel:**
    - een test met een echte microfoon
-   - een kleine pilot met echte bellers; die maakt analytics en alerts pas echt zinvol
+   - een kleine pilot met echte bellers; pas dan zeggen analytics en alerts echt iets
