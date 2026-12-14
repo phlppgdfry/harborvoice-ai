@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-14T19:30:00Z",
+  "purpose": "Prove alert delivery: deliberately fail the lookup tool on Main",
+  "conversations": [
+    "conv_4801m9tzbv8gf1d8m99wj5nr8h0n",
+    "conv_4701m9tzcga0e4ttftfxvcb0ht8j",
+    "conv_7201m9tzd5vqe5gsjpvfv52s2cfk"
+  ],
+  "toolResults": 9,
+  "toolErrors": 6,
+  "nora": "all three calls evaluated success: she said the lookup was unavailable and invented no status",
+  "webhook": {
+    "id": "b1d6ce07b4c847cb9b90a7f20840f9ad",
+    "usage": ["ConvAI Agent Settings", "ConvAI Alerting"],
+    "most_recent_failure": null
+  },
+  "alertSeen": "none by 19:40 UTC (about 30 min after the failures); agent Issues page empty"
+}

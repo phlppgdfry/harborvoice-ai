@@ -1,0 +1,7 @@
+{
+  "changedAt": "2026-12-14T19:09:00Z",
+  "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+  "change": "conversation.file_input.enabled true -> false",
+  "why": "Main's LLM deepseek-v41-flash refuses images, so the upload option in the widget could only fail. Image input works on branch final-features with gemini-3.5-flash.",
+  "llmUnchanged": "deepseek-v41-flash"
+}

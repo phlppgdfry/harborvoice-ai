@@ -1,23 +1,23 @@
 # ElevenLabs capability status (current)
 
-Checked 24 November 2026; changelog re-checked 25 November; agent rows updated 8 December after the credit reset; counts updated 9 December and again 10 December (see [december](../december/README.md)). This file is the **current** view of the 122 rows in the historical [capability matrix](../final-excellence/capability-matrix.json); older matrices are snapshots. Per-item project status lives in [MASTER-COMPLETION-TRACKER.md](MASTER-COMPLETION-TRACKER.md).
+Checked 24 November 2026; changelog re-checked 25 November; agent rows updated 8 December after the credit reset; counts updated 9, 10 and 14 December (see [december](../december/README.md)). This file is the **current** view of the 122 rows in the historical [capability matrix](../final-excellence/capability-matrix.json); older matrices are snapshots. Per-item project status lives in [MASTER-COMPLETION-TRACKER.md](MASTER-COMPLETION-TRACKER.md).
 
 ## Counts
 
-| Status                                                 | Matrix (10 Nov) |  24 Nov |   9 Dec | Now (10 Dec) |
-| ------------------------------------------------------ | --------------: | ------: | ------: | -----------: |
-| Verified (existing or live)                            |              59 |      63 |      77 |       **91** |
-| Configured, delivery not yet proven (webhooks, alerts) |               2 |       2 |       1 |            2 |
-| Reviewed, owner decision (privacy and retention)       |               0 |       1 |       1 |            1 |
-| Planned / not yet demonstrated                         |              33 |      30 |      17 |            1 |
-| Plan restricted, permission blocked or blocked         |              18 |      18 |      18 |           19 |
-| Submitted for external review                          |               2 |       2 |       2 |            2 |
-| Not applicable, not supported or not verified          |               8 |       6 |       6 |            6 |
-| **Total**                                              |         **122** | **122** | **122** |      **122** |
+| Status                                                 | Matrix (10 Nov) |  24 Nov |   9 Dec |  10 Dec | Now (14 Dec) |
+| ------------------------------------------------------ | --------------: | ------: | ------: | ------: | -----------: |
+| Verified (existing or live)                            |              59 |      63 |      77 |      91 |       **92** |
+| Configured, delivery not yet proven (webhooks, alerts) |               2 |       2 |       1 |       2 |            2 |
+| Reviewed, owner decision (privacy and retention)       |               0 |       1 |       1 |       1 |            1 |
+| Planned / not yet demonstrated                         |              33 |      30 |      17 |       1 |            0 |
+| Plan restricted, permission blocked or blocked         |              18 |      18 |      18 |      19 |           19 |
+| Submitted for external review                          |               2 |       2 |       2 |       2 |            2 |
+| Not applicable, not supported or not verified          |               8 |       6 |       6 |       6 |            6 |
+| **Total**                                              |         **122** | **122** | **122** | **122** |      **122** |
 
 Verified since 24 November (14 rows): `postcall`, `tts-ws`, `voice-remix`, `multichannel-stt`, `music-inpaint`, `music-extend`, `flows-agent`, `image-edit`, `audio-native`, `guardrails`, `procedures`, `audio-effects`, `dialogue-ws` and `realtime-models` (guardrails, procedures and the Realtime models were measured on branches and deliberately not merged). On 9 December, of the 98 rows this plan allows, 77 are verified (79%). The 17 still planned are listed in [AFSLUITING-DECEMBER-NL.md](AFSLUITING-DECEMBER-NL.md).
 
-Verified on 10 December (14 rows): `spotlight`, `analytics`, `architect`, `otel`, `speech-engine`, `agent-workflows`, `workflow-code`, `handoff-agent`, `webhook-tools`, `multimodal`, `widget`, `genfm`, `lipsync` and `avatar` ([10 Dec section](../december/README.md#the-last-unused-features-10-dec)). `alerts` is configured but no alert has fired, so it sits with the webhooks under "configured". `monitoring` moved to plan restricted: the API answers `monitoring_enterprise_only`. The one row still planned is `dubbing-studio` (no editor for the existing dubs; a new Dubbing v2 dub of 27 s costs 6,088 credits). Of the 97 rows this plan allows, **91 are verified (94%)**.
+Verified on 10 December (14 rows): `spotlight`, `analytics`, `architect`, `otel`, `speech-engine`, `agent-workflows`, `workflow-code`, `handoff-agent`, `webhook-tools`, `multimodal`, `widget`, `genfm`, `lipsync` and `avatar` ([10 Dec section](../december/README.md#the-last-unused-features-10-dec)). `alerts` is configured but no alert has fired, so it sits with the webhooks under "configured". `monitoring` moved to plan restricted: the API answers `monitoring_enterprise_only`. On 10 December the one row still planned was `dubbing-studio` (no editor for the existing dubs; a new Dubbing v2 dub of 27 s costs 6,088 credits). Of the 97 rows this plan allows, **91 are verified (94%)**.
 
 Honest limits of the 10 December rows: all traffic is synthetic or a developer test; the widget was tested in the dashboard preview, not embedded; the workflow is pushed with the API from versioned code, not with `elevenlabs agents push`; OpenTelemetry went to a local collector, not a hosted backend; image input needs a different LLM than Main uses; GenFM and the lipsync clip have not been listened to by a person.
 
@@ -93,3 +93,5 @@ Results 8 December: [december/README.md](../december/README.md#creative-tools-8-
 ### Not possible on this account
 
 Plan restricted or permission blocked: instant and professional voice cloning (own recording and verification), Studio/Templates/Image-Video/Ads APIs, code tools, MCP tools inside agents, telephony, WhatsApp/Slack channels, human transfer, zero retention, redaction, private deployments, service accounts, SSO. These need a higher plan or provider approval; none is pursued without your decision.
+
+Verified on 14 December: `dubbing-studio` (edit, regenerate and render in the web editor; the editing APIs are closed to this workspace). Of the 97 rows this plan allows, **92 are verified (95%)**; nothing is left in "planned". The Studio API stays sales-restricted even with the Projects write permission.
