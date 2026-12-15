@@ -121,20 +121,53 @@ Alles staat met cijfers in [december/README.md](../december/README.md#the-last-u
 - **Beeldinvoer op Main uitgezet.** Nora's taalmodel weigert afbeeldingen, dus een upload kon alleen mislukken.
 - **Alerttest.** In 3 testgesprekken liet ik de zoekfunctie met opzet falen. Nora bleef eerlijk ("de opzoeking lukt nu niet"), maar er is nog geen alert binnengekomen.
 
+## Afgewerkt op 16 december
+
+- **Nora praat nu met een vrouwenstem.** Ze heette al overal Nora ("assistante", "Assistentin"), maar sprak met Eric, een mannenstem. Nu is het Matilda, dezelfde stem als in de lipsync-video. Dit geldt voor de hoofdagent en de (verlopen) bezoekersversie. Ruben aan de douanebalie is een man en houdt Eric. Script: `scripts/december/nora-voice.ts`.
+  - Vooraf heeft Matilda de vier openingszinnen (EN, NL, FR, DE) uitgesproken, en Scribe heeft ze teruggeschreven. Alles klopte woord voor woord, op de schrijfwijze "terminaal" na.
+  - Daarna drie echte testgesprekken (EN, NL, FR):
+    - zending opgezocht, onderbreking gestopt, douaneverzoek correct geweigerd
+    - mediane reactietijd 613 tot 964 ms, ongeveer 350 credits per gesprek
+    - alle drie de gesprekken "success", en de post-call webhook is volgens ElevenLabs zelf afgeleverd (HTTP 200)
+  - Bewijs: `docs/december/nora-voice.json`.
+- **Productie, ingelogd getest:** inloggen 200, gegevens lezen 200, uitloggen 200. De oude cookie werd daarna geweigerd (401).
+- **Luistercontroles, technisch:** _Northern Lights_ zit op -15,7 LUFS met een piek van -1,5 dBFS, niets geclipt, geen klik op de knip bij 56 s. De Vlaamse stem is opgeslagen. Wat overblijft is smaak: zie het luisterpakket op je bureaublad.
+- **Capability Explorer gebouwd:** `public/learn/capabilities.html` en `capability-status.json`.
+  - Alle 122 rijen staan erin, met status, datum en bewijslink, en je kunt filteren.
+  - Het script faalt in CI zodra pagina, JSON en `capability-status.md` niet meer overeenkomen.
+- **Nieuwe telling: 94 van 122 aangetoond.** Dat is 94 van de 100 rijen die dit plan toelaat.
+  - `webhooks-general` telt nu mee: ElevenLabs bevestigt de aflevering.
+  - `dubbing-key` telt nu mee: de sleutel heeft schrijfrechten en dubben via de API werkte.
+  - Stemklonen (`ivc`, `pvc`) staat niet meer bij "geblokkeerd" maar bij "wacht op jou". Het plan laat het toe; alleen jouw opname ontbreekt.
+- **Stemklonen voorbereid:** een voorleestekst (`docs/december/own-voice-reading-script.md`) en een script dat jouw opname controleert, kloont, laat spreken en terug laat uitschrijven (`scripts/december/own-voice-clone.ts`).
+- **Pilot en workshop voorbereid:** `PILOT-EN-WORKSHOP-NL.md` (uitnodiging, opdrachten, toestemming) en `scripts/december/pilot-report.ts`. Dat script scheidt echte bellers van testgesprekken, rapporteert per gesprek, en wist na afloop alleen de pilotgesprekken.
+- **AgentOps Kit klaar voor npm.** Metadata, installatie-instructies en changelog staan erin. `npm pack` geeft 13 bestanden (13 kB). Uit de tarball geïnstalleerd werkt `npx agentops`. Alleen het publiceren zelf wacht nog op jouw npm-login.
+- **Opgeruimd:**
+  - zes afgeronde experiment-branches van Nora gearchiveerd (herstelbaar); actief blijven `Main` en `final-features`
+  - twee nooit geopende PR-branches (ElevenLabs skills en examples) bijgewerkt naar upstream, tests 14/14 elk
+  - oude lokale worktrees en gemergede branches weg; het herstelbestand van de oude worktree staat nu in `~/harborvoice-private-recovery/2026-11-24-closure-leftovers/`
+
+### Startup Grant: mijn advies is niet aanvragen (nu)
+
+De grant geeft 12 maanden en 33 miljoen tekens. De voorwaarden (gelezen op 16 december):
+
+- een bedrijf met minder dan 25 mensen
+- een product met een verdienmodel dat op de markt komt; eenmalige projecten tellen niet, en bureaus en consultants zijn uitgesloten
+- een zakelijk e-mailadres
+- één aanvraag per bedrijf
+
+HarborVoice is een portfolioproject, dus dat zou niet eerlijk zijn. Het kan wel als een echt product van jou (bijvoorbeeld Reviewell) ElevenLabs gaat gebruiken. Let op twee dingen:
+
+- de credits komen op het account dat de aanvraag doet, en dat account gaat over naar het grant-plan
+- na afloop zakt het terug naar Free
+
 ## Wat jij nog moet doen
 
-1. **Kijken en luisteren:**
-   - de nieuwe lipsync-video (Image & Video → History, 14 december)
-   - de Nederlandse render in Dubbing ("HarborVoice Dubbing Studio check")
-   - de GenFM-podcast
-   - `public/december/northern-lights-repaired.mp3`
-   - de opgeslagen Vlaamse stem
-2. **Beslissen over Nora's telefoonstem.** Die is sinds het begin "Eric", een mannenstem, terwijl de naam Nora vrouwelijk klinkt. Een andere stem verandert elk gesprek, dus dat beslis jij. Daarna test ik ze opnieuw.
-3. **Eén keer inloggen op productie.** Dat vraagt jouw operatorcode, dus dat kan ik niet.
-4. **Grafana Cloud-lab:** zeg letterlijk dat ik het token van dat lab mag gebruiken. Pas dan stuur ik de traces daarheen.
-5. **Downloaden:** wil je de video, de podcast of de dub op de site? Zeg welke, dan download ik ze.
-6. **Studio-API:** kan alleen via het verkoopteam van ElevenLabs.
-7. **Product Launch:** mijn advies is de flow privé te houden.
-8. **Optioneel:**
-   - een test met een echte microfoon
-   - een kleine pilot met echte bellers; pas dan zeggen analytics en alerts echt iets
+1. **Luisteren** (map `HarborVoice-luisteren` op je bureaublad, met LEES-MIJ): klinkt Nora als Matilda goed in EN, NL en FR? Zijn _Northern Lights_ en de Vlaamse stem goed? Een "ja" of "nee" per bestand is genoeg.
+2. **Je eigen stem inspreken** (10 minuten): lees de tekst in `HarborVoice-jouw-stem` op je bureaublad voor en zet de opname in die map. Dan maak ik de kloon en test ik ze. Voor de professionele kloon (PVC): 30 minuten of meer opnemen en de live verificatie in de app doen (zie de voorleestekst).
+3. **npm-login** voor de AgentOps Kit: typ `! npm login` in deze sessie (wachtwoord en 2FA doe jij). Daarna publiceer ik versie 0.2.0.
+4. **Grafana Cloud-lab:** de automatische veiligheidscontrole houdt het gebruik van dat token nog altijd tegen, ook na je "doe 3 ook". Het token is volgens het aanmaakscript bovendien op 22 september verlopen. Twee mogelijkheden: keur de geblokkeerde stap goed als Claude Code erom vraagt, of maak in Grafana Cloud een nieuw token met `traces:write` voor stack 1820535 en zet het in `~/grafana-observability-lab/.local/cloud-token`.
+5. **Pilot:** nodig 5 tot 8 mensen uit (tekst in `PILOT-EN-WORKSHOP-NL.md`) en geef me het tijdstip van het eerste gesprek.
+6. **Workshop:** kies een publiek en een datum.
+7. **Operatorcode:** die is op 16 december per ongeluk in mijn sessielog verschenen (alleen lokaal en in deze sessie, nergens naartoe gestuurd). Wil je zeker zijn, roteer hem dan.
+8. **Product Launch-flow:** blijft privé (jouw keuze bevestigd).

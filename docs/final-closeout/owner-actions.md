@@ -4,6 +4,8 @@ Updated 9 December 2026 (evening). Dutch close-out with the full list: [AFSLUITI
 
 ## Still open
 
+**Current list (16 December):** see "Wat jij nog moet doen" in [AFSLUITING-DECEMBER-NL.md](AFSLUITING-DECEMBER-NL.md): listening checks, own-voice recording, `npm login`, Grafana token, pilot and workshop. Nora now speaks with Matilda (female), matching her name. Pilot and workshop kit: [PILOT-EN-WORKSHOP-NL.md](PILOT-EN-WORKSHOP-NL.md).
+
 1. **Real voice test with a microphone — now optional.** Synthetic calls in EN/NL/FR on 7–8 December covered speech recognition, tool calls, interruption and latency ([december](../december/README.md)). A human test still adds accents, background noise and real hesitation. The script below still applies.
    - Where: <https://harborvoice-ai.vercel.app> on a laptop with Chrome (or a phone) and a headset.
    - Sign in: **Settings** → paste the operator code from `~/harborvoice-production-review/.env.operator.production.local` (or your password manager).

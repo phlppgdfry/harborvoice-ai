@@ -1,0 +1,1234 @@
+{
+  "source": "docs/final-excellence/capability-matrix.json + dated changes in scripts/december/capability-explorer.mjs",
+  "rows": 122,
+  "allowedOnThisPlan": 100,
+  "counts": {
+    "verified": 94,
+    "configured": 1,
+    "owner": 3,
+    "planned": 0,
+    "restricted": 16,
+    "submitted": 2,
+    "na": 6
+  },
+  "capabilities": [
+    {
+      "id": "tts",
+      "name": "Text to Speech",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Five completed release narrations; original lessons preserved",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech"
+    },
+    {
+      "id": "models",
+      "name": "Voice model selection: Eleven v4, v3, Flash, Multilingual",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/academy-audio-evidence.json",
+      "docs": "https://elevenlabs.io/docs/overview/models"
+    },
+    {
+      "id": "multilingual-tts",
+      "name": "Multilingual synthesis",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Completed authored EN/NL/FR product narration",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech"
+    },
+    {
+      "id": "tts-http-stream",
+      "name": "HTTP streaming synthesis",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "One bounded real HTTP streaming request; measured first byte, n=1",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-api/concepts/audio-streaming"
+    },
+    {
+      "id": "tts-ws",
+      "name": "Text to Speech WebSockets",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-12-08",
+      "note": "TTS WebSocket latency; eleven_v4_turbo refused on stream-input",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-api/guides/how-to/websockets/tts-vs-ttd-websockets"
+    },
+    {
+      "id": "dialogue",
+      "name": "Text to Dialogue",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/academy-dialogue-evidence.json",
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/text-to-dialogue"
+    },
+    {
+      "id": "dialogue-ws",
+      "name": "Text to Dialogue WebSockets",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-12-09",
+      "note": "Dialogue over WebSocket",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-api/guides/how-to/websockets/tts-vs-ttd-websockets"
+    },
+    {
+      "id": "expressive",
+      "name": "Expressive and emotional speech",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/academy-audio-evidence.json",
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4"
+    },
+    {
+      "id": "voice-settings",
+      "name": "Voice settings and speed",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "src/AudioStudio.tsx",
+      "docs": "https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech"
+    },
+    {
+      "id": "audio-effects",
+      "name": "Speech audio effects and environment",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-12-09",
+      "note": "Audio effects example",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/voice/audio-environment"
+    },
+    {
+      "id": "voice-library",
+      "name": "Voice Library discovery and use",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/live-verification.json",
+      "docs": "https://elevenlabs.io/docs/eleven-creative/voices/voice-library"
+    },
+    {
+      "id": "voice-design",
+      "name": "Voice Design previews",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/academy-creative-evidence.json",
+      "docs": "https://elevenlabs.io/docs/eleven-creative/voices/voice-design"
+    },
+    {
+      "id": "voice-save",
+      "name": "Save and organize designed voices",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "All three existing fictional previews saved privately; no public Voice Library claim",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-api/guides/how-to/voices/voice-design"
+    },
+    {
+      "id": "voice-remix",
+      "name": "Voice Remixing",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-12-08",
+      "note": "3 Flemish previews; one saved as a voice on 10 Dec",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/voice-remixing"
+    },
+    {
+      "id": "ivc",
+      "name": "Instant Voice Cloning",
+      "family": "Voice",
+      "status": "owner",
+      "since": "2026-12-16",
+      "note": "Allowed on Creator; waits for the owner's own recording (script and tooling ready)",
+      "evidence": "docs/december/own-voice-reading-script.md",
+      "docs": "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/instant-voice-cloning"
+    },
+    {
+      "id": "pvc",
+      "name": "Professional Voice Cloning",
+      "family": "Voice",
+      "status": "owner",
+      "since": "2026-12-16",
+      "note": "Allowed on Creator (1 slot); needs the owner's recording and live verification",
+      "evidence": "docs/december/own-voice-reading-script.md",
+      "docs": "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/professional-voice-cloning"
+    },
+    {
+      "id": "synthetic-library-publication",
+      "name": "Public Voice Library publication of synthetic Voice Design voices",
+      "family": "Voice",
+      "status": "na",
+      "since": "2026-11-10",
+      "note": "Designed voices are synthetic",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/help-center/product/voices/voice-library/can-i-share-an-ai-generated-voice-in-the-voice-library"
+    },
+    {
+      "id": "pronunciation",
+      "name": "Pronunciation dictionaries",
+      "family": "Voice",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/academy-pronunciation-evidence.json",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/voice/pronunciation-dictionary"
+    },
+    {
+      "id": "scribe-batch",
+      "name": "Scribe batch transcription",
+      "family": "Audio processing",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/audio-live-evidence.json",
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/speech-to-text"
+    },
+    {
+      "id": "scribe-realtime",
+      "name": "Scribe v2 Realtime",
+      "family": "Audio processing",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Real six-second PCM session; partial and committed events",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/realtime/client-side-streaming"
+    },
+    {
+      "id": "diarization",
+      "name": "Speaker diarization",
+      "family": "Audio processing",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Real Scribe v2 transcription of synthetic dialogue; two speaker clusters",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/speech-to-text"
+    },
+    {
+      "id": "word-timestamps",
+      "name": "Word-level transcription timestamps",
+      "family": "Audio processing",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Word timings returned by real Scribe v2 and Forced Alignment",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/speech-to-text"
+    },
+    {
+      "id": "transcript-edit",
+      "name": "Transcript editing",
+      "family": "Audio processing",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Native Studio caption text corrected to HarborVoice and exported as SRT.",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/realtime/transcript-editing"
+    },
+    {
+      "id": "multichannel-stt",
+      "name": "Multichannel transcription",
+      "family": "Audio processing",
+      "status": "verified",
+      "since": "2026-12-08",
+      "note": "Two-speaker stereo demo call; \"Quay\" heard as \"Key\"",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/batch/multichannel-transcription"
+    },
+    {
+      "id": "voice-change",
+      "name": "Voice Changer",
+      "family": "Audio processing",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/audio-live-evidence.json",
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/voice-changer"
+    },
+    {
+      "id": "isolate",
+      "name": "Voice Isolator",
+      "family": "Audio processing",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/audio-live-evidence.json",
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/voice-isolator"
+    },
+    {
+      "id": "alignment",
+      "name": "Forced Alignment",
+      "family": "Audio processing",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/audio-live-evidence.json",
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/forced-alignment"
+    },
+    {
+      "id": "sfx",
+      "name": "Sound Effects",
+      "family": "Audio processing",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/audio-live-evidence.json",
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/sound-effects"
+    },
+    {
+      "id": "music",
+      "name": "Eleven Music generation",
+      "family": "Audio processing",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Original completed 90-second Music v2.5 soundtrack",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-creative/products/music"
+    },
+    {
+      "id": "music-inpaint",
+      "name": "Music inpainting and section editing",
+      "family": "Audio processing",
+      "status": "verified",
+      "since": "2026-12-08",
+      "note": "Repair passed on attempt 4",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-api/guides/how-to/music/inpainting"
+    },
+    {
+      "id": "music-extend",
+      "name": "Music continuation and composition plans",
+      "family": "Audio processing",
+      "status": "verified",
+      "since": "2026-12-08",
+      "note": "Continuation of an existing track",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-api/guides/cookbooks/music"
+    },
+    {
+      "id": "music-finetune",
+      "name": "Music Finetunes",
+      "family": "Audio processing",
+      "status": "na",
+      "since": "2026-11-10",
+      "note": "No eligible original musical dataset supplied",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-creative/products/music/finetunes"
+    },
+    {
+      "id": "music-marketplace",
+      "name": "Music Marketplace licensing/publishing",
+      "family": "Audio processing",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "No publishing or licensing transaction authorized",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/music/marketplace"
+    },
+    {
+      "id": "flows",
+      "name": "ElevenCreative Flows",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Four native editable workflows with actual executions; hybrid delivery boundaries documented",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-creative/products/flows"
+    },
+    {
+      "id": "brand",
+      "name": "Brand Kits",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/academy-creative-evidence.json",
+      "docs": "https://elevenlabs.io/docs/overview/administration/assets"
+    },
+    {
+      "id": "image-gen",
+      "name": "Image generation",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/academy-creative-evidence.json",
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/image-video"
+    },
+    {
+      "id": "video-gen",
+      "name": "Video generation",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Three genuine eight-second LTX 2 Fast takes, plus preserved earlier footage",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/image-video"
+    },
+    {
+      "id": "flows-agent",
+      "name": "Flows Agent",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-12-08",
+      "note": "Flow built by the Flows agent",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-creative/products/flows"
+    },
+    {
+      "id": "image-edit",
+      "name": "Image editing",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-12-08",
+      "note": "Edit of an existing still",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-creative/playground/image-video"
+    },
+    {
+      "id": "background-removal",
+      "name": "Background removal",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing owned Academy illustration processed natively: transparent1280x720 PNG and2x2560x1440 print-size copy. Dimensions and alpha channel verified.",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-creative/playground/image-video"
+    },
+    {
+      "id": "upscale",
+      "name": "Image/video upscaling",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing owned Academy illustration processed natively: transparent1280x720 PNG and2x2560x1440 print-size copy. Dimensions and alpha channel verified.",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/image-video"
+    },
+    {
+      "id": "video-edit",
+      "name": "Video editing models",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Native Studio timeline inspection and caption/title revision; primary full edit is local.",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-creative/playground/image-video"
+    },
+    {
+      "id": "lipsync",
+      "name": "Lip-sync",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-12-10",
+      "note": "Redone with a matching female voice on 14 Dec",
+      "evidence": "docs/december/avatar-lipsync.json",
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/image-video"
+    },
+    {
+      "id": "avatar",
+      "name": "Persistent Avatars",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-12-10",
+      "note": "Stock avatar",
+      "evidence": "docs/december/avatar-lipsync.json",
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/image-video/avatars"
+    },
+    {
+      "id": "composition",
+      "name": "Native Studio video composition",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Local reproducible film edit completed. Native composition-operation automation was not exposed by available MCP helpers; no native composition execution claimed.",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-creative/products/studio"
+    },
+    {
+      "id": "templates-ui",
+      "name": "Creative Templates",
+      "family": "Creative",
+      "status": "submitted",
+      "since": "2026-11-10",
+      "note": "Not executed in this release. Prioritized bounded agent, media, educational and synchronization work within the reserved50k allowance; documentation alone is not live proof.",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-creative/products/templates"
+    },
+    {
+      "id": "templates-api",
+      "name": "Templates API execution",
+      "family": "Creative",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "Creator tier verified 7 November 2026",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-api/guides/cookbooks/templates"
+    },
+    {
+      "id": "imagevideo-api",
+      "name": "Image & Video API",
+      "family": "Creative",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "Creator tier verified 7 November 2026",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-api/guides/cookbooks/image-and-video"
+    },
+    {
+      "id": "ads-engine",
+      "name": "Ads Engine",
+      "family": "Creative",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "Creator tier; no authorized ad-account connection",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/ads-engine"
+    },
+    {
+      "id": "dubbing",
+      "name": "Dubbing and localization",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Native French Dubbing v2 plus earlier genuine Dutch dubbing",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/dubbing"
+    },
+    {
+      "id": "dubbing-key",
+      "name": "Website dubbing creation permission",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-12-14",
+      "note": "Key scoped with Dubbing write by the owner; API dub created (edits stay closed to the workspace)",
+      "evidence": "docs/december/dubbing-studio.json",
+      "docs": "https://elevenlabs.io/docs/eleven-api/guides/cookbooks/dubbing"
+    },
+    {
+      "id": "dubbing-studio",
+      "name": "Dubbing Studio edits and render",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-12-14",
+      "note": "Edited, regenerated and rendered in the web editor",
+      "evidence": "docs/december/dubbing-studio.json",
+      "docs": "https://elevenlabs.io/docs/eleven-creative/products/dubbing/dubbing-studio"
+    },
+    {
+      "id": "studio-ui",
+      "name": "Studio 4.0",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Native imported timeline, title revision, caption text edit and downloaded SRT",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-creative/products/studio"
+    },
+    {
+      "id": "studio-agent",
+      "name": "Studio Agent",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Real Studio Agent inspection and caption request; UI reported541 credits",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-creative/products/studio"
+    },
+    {
+      "id": "studio-api",
+      "name": "ElevenCreative Studio API",
+      "family": "Creative",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/academy-native-evidence.json",
+      "docs": "https://elevenlabs.io/docs/api-reference/studio-api-information"
+    },
+    {
+      "id": "audiobooks",
+      "name": "Audiobooks",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/academy-native-evidence.json",
+      "docs": "https://elevenlabs.io/docs/eleven-creative/products/audiobooks"
+    },
+    {
+      "id": "podcast-dialogue",
+      "name": "Scripted multi-speaker podcast",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/academy-dialogue-evidence.json",
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/text-to-dialogue"
+    },
+    {
+      "id": "genfm",
+      "name": "GenFM podcast generation",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-12-10",
+      "note": "1:16 podcast; invented \"live agent\" fixed",
+      "evidence": "docs/december/genfm.json",
+      "docs": "https://elevenlabs.io/docs/help-center/product/distribution-publishing/gen-fm/how-do-i-use-gen-fm"
+    },
+    {
+      "id": "audio-native",
+      "name": "Audio Native",
+      "family": "Creative",
+      "status": "verified",
+      "since": "2026-12-08",
+      "note": "Narration player live on a Learn page; API project on 9 Dec",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-creative/audio-tools/audio-native"
+    },
+    {
+      "id": "reader-publishing",
+      "name": "ElevenReader publishing",
+      "family": "Creative",
+      "status": "submitted",
+      "since": "2026-11-10",
+      "note": "No book publication authorized outside existing project",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/help-center/product/distribution-publishing/elevenreader-publishing"
+    },
+    {
+      "id": "agent-create",
+      "name": "Agent creation and configuration",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing agent retained and updated through isolated branch; no duplicate created",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/overview"
+    },
+    {
+      "id": "agent-language",
+      "name": "Multilingual agents",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Four-language simulations and targeted correction of first French refusal",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/voice/customization/language"
+    },
+    {
+      "id": "knowledge",
+      "name": "Knowledge bases",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Actual text comparison of all four remote documents matches source",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/knowledge-base"
+    },
+    {
+      "id": "rag",
+      "name": "Retrieval-Augmented Generation",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing indexed knowledge plus RAG used in real simulations",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/knowledge-base/rag"
+    },
+    {
+      "id": "client-tools",
+      "name": "Client tools",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/visitor-voice-verification.json",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/tools/client-tools"
+    },
+    {
+      "id": "auth",
+      "name": "Agent authentication and signed URLs",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/live-verification.json",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/authentication"
+    },
+    {
+      "id": "react",
+      "name": "React agent SDK",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/visitor-voice-verification.json",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/libraries/react"
+    },
+    {
+      "id": "agent-ws",
+      "name": "Agent WebSockets",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/visitor-voice-verification.json",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/api-reference/eleven-agents/websocket"
+    },
+    {
+      "id": "simulation",
+      "name": "Simulation tests",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "52 initial cases50passes; separate corrected10/10 regression",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/agent-testing"
+    },
+    {
+      "id": "agent-workflows",
+      "name": "Agent workflows",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-12-10",
+      "note": "Shipment desk to customs desk, on branch final-features",
+      "evidence": "docs/december/branch-features.json",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/agent-workflows"
+    },
+    {
+      "id": "workflow-code",
+      "name": "Agent workflows as code",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-12-10",
+      "note": "Workflow defined in versioned code",
+      "evidence": "scripts/december/branch-features.ts",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/agent-workflows-as-code"
+    },
+    {
+      "id": "dynamic-vars",
+      "name": "Dynamic variables",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Descriptive project context configured and exercised in52+10 simulations",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/personalization/dynamic-variables"
+    },
+    {
+      "id": "webhook-tools",
+      "name": "Server/webhook tools",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-12-10",
+      "note": "Read-only tool on the public /api/status",
+      "evidence": "docs/december/branch-features.json",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/tools/webhook-tools"
+    },
+    {
+      "id": "code-tools",
+      "name": "Code tools",
+      "family": "Agents",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "Creator tier verified",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/tools/code-tools"
+    },
+    {
+      "id": "agent-mcp",
+      "name": "MCP tools inside an agent",
+      "family": "Agents",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "Assistant hosted MCP connection does not attach third-party MCP to Nora",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/tools/mcp"
+    },
+    {
+      "id": "system-tools",
+      "name": "System tools",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Language detection and end-call configured; provider simulations executed",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/tools/system-tools"
+    },
+    {
+      "id": "handoff-agent",
+      "name": "Agent-to-agent handoff",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-12-10",
+      "note": "Insisting caller handed to the customs desk agent",
+      "evidence": "docs/december/branch-features.json",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/tools/system-tools/agent-transfer"
+    },
+    {
+      "id": "handoff-human",
+      "name": "Telephone human handoff",
+      "family": "Agents",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "No paid telephone infrastructure authorized",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/tools/system-tools/transfer-to-number"
+    },
+    {
+      "id": "widget",
+      "name": "Embeddable agent widget",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-12-10",
+      "note": "Dashboard preview, text chat with rating; not embedded publicly",
+      "evidence": "docs/december/widget-and-eval-after.json",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/widget"
+    },
+    {
+      "id": "speech-engine",
+      "name": "Speech Engine",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-12-10",
+      "note": "Own rule-based server, 4/4 replies right",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/speech-engine"
+    },
+    {
+      "id": "realtime-models",
+      "name": "Eleven Realtime v1 Mini / Max",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-12-09",
+      "note": "Measured on branches, not merged (54/55 unit tests)",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/realtime-models"
+    },
+    {
+      "id": "branches",
+      "name": "Agent branches and versions",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Native Enterprise branch, no-conflict merge preview and merge; source preserved",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/operate/versioning"
+    },
+    {
+      "id": "deployments",
+      "name": "Agent traffic deployments",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Reviewed Enterprise branch merged into existing100-percent main deployment; no traffic-split experiment",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/operate/versioning"
+    },
+    {
+      "id": "test-nextreply",
+      "name": "Next Reply tests",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-24",
+      "note": "3 Next Reply unit tests",
+      "evidence": "docs/final-closeout/agent-unit-tests.md",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/agent-testing"
+    },
+    {
+      "id": "test-toolcall",
+      "name": "Tool Call tests",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-24",
+      "note": "5 Tool Call tests with exact parameter checks",
+      "evidence": "docs/final-closeout/agent-unit-tests.md",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/agent-testing"
+    },
+    {
+      "id": "analysis",
+      "name": "Conversation analysis and evaluation criteria",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing prompt-based evaluation/data collection configuration read; no production analytics claimed",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/agent-analysis/analysis-library"
+    },
+    {
+      "id": "analytics",
+      "name": "Agent analytics",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-12-10",
+      "note": "Synthetic traffic",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/dashboard"
+    },
+    {
+      "id": "ab",
+      "name": "A/B experiments",
+      "family": "Agents",
+      "status": "na",
+      "since": "2026-11-10",
+      "note": "No adequate legitimate production sample",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/operate/experiments"
+    },
+    {
+      "id": "cost",
+      "name": "LLM cost optimization",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Locked reservations, actual provider costs and account-wide observed delta",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/llm/optimizing-costs"
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy and retention",
+      "family": "Agents",
+      "status": "owner",
+      "since": "2026-11-24",
+      "note": "Recording on, unlimited retention kept by owner decision; pilot consent text matches",
+      "evidence": "docs/phase3/pilot-kit.md",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/privacy/retention"
+    },
+    {
+      "id": "zero-retention",
+      "name": "Zero Retention Mode",
+      "family": "Agents",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "Creator tier verified",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/privacy/zrm"
+    },
+    {
+      "id": "redaction",
+      "name": "Conversation history entity redaction",
+      "family": "Agents",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "Creator tier verified",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/privacy/conversation-history-redaction"
+    },
+    {
+      "id": "postcall",
+      "name": "Post-call webhooks",
+      "family": "Agents",
+      "status": "verified",
+      "since": "2026-12-07",
+      "note": "Real calls delivered and accepted (200) by the production endpoint",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/workflows/post-call-webhooks"
+    },
+    {
+      "id": "telephony",
+      "name": "Telephony provisioning and integration",
+      "family": "Agents",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "No paid telephone infrastructure authorization",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/phone-numbers/twilio-integration/native-integration"
+    },
+    {
+      "id": "cli",
+      "name": "Official ElevenLabs CLI",
+      "family": "Developer",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Official installedCLI1.9 OAuth, isolated pull and dry-run",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/operate/cli"
+    },
+    {
+      "id": "cli-auth",
+      "name": "CLI authentication",
+      "family": "Developer",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "macOS Keychain OAuth verified outside sandbox",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/operate/cli"
+    },
+    {
+      "id": "agents-code",
+      "name": "Agents-as-code pull/push",
+      "family": "Developer",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Official isolated agent pull and reviewed push dry-run; no-change push omitted",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/operate/cli"
+    },
+    {
+      "id": "cli-skills",
+      "name": "generate-skills",
+      "family": "Developer",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "OfficialCLI1.9 generated34 local skill files in ignored var/elite/cli-skills; no global installation or automatic adoption.",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/operate/cli"
+    },
+    {
+      "id": "js-sdk",
+      "name": "Official JavaScript/TypeScript SDK",
+      "family": "Developer",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "package.json",
+      "docs": "https://elevenlabs.io/docs/eleven-api/resources/libraries"
+    },
+    {
+      "id": "python-sdk",
+      "name": "Official Python SDK",
+      "family": "Developer",
+      "status": "verified",
+      "since": "2026-11-24",
+      "note": "Read-only Python SDK example",
+      "evidence": "examples/python/agent_test_report.py",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/libraries/python"
+    },
+    {
+      "id": "hosted-mcp",
+      "name": "Official hosted MCP",
+      "family": "Developer",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/academy-creative-evidence.json",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp"
+    },
+    {
+      "id": "auth-key",
+      "name": "API authentication and scopes",
+      "family": "Developer",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Existing implementation (10 Nov matrix)",
+      "evidence": "docs/live-verification.json",
+      "docs": "https://elevenlabs.io/docs/overview/administration/workspaces/api-keys"
+    },
+    {
+      "id": "usage",
+      "name": "Usage analytics and account counters",
+      "family": "Developer",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Live subscription counter reconciled with independent50k release allowance",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/administration/usage-analytics"
+    },
+    {
+      "id": "webhooks-general",
+      "name": "Workspace API webhooks",
+      "family": "Developer",
+      "status": "verified",
+      "since": "2026-12-16",
+      "note": "ElevenLabs reports the workspace webhook delivered (HTTP 200) for 3 of 3 calls",
+      "evidence": "docs/december/nora-voice.json",
+      "docs": "https://elevenlabs.io/docs/eleven-api/resources/webhooks"
+    },
+    {
+      "id": "sync",
+      "name": "Resource synchronization and CI/CD",
+      "family": "Developer",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Actual managed remote content compared and reviewed matching baseline accepted",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/operate/cli"
+    },
+    {
+      "id": "assets",
+      "name": "Workspace asset management",
+      "family": "Developer",
+      "status": "verified",
+      "since": "2026-11-10",
+      "note": "Reproducible SHA256 media registry and validation",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/administration/assets"
+    },
+    {
+      "id": "procedures",
+      "name": "Free-form and structured procedures",
+      "family": "Additional platform surface",
+      "status": "verified",
+      "since": "2026-12-08",
+      "note": "Measured on a branch (8/10 vs 10/10), not merged",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/procedures"
+    },
+    {
+      "id": "architect",
+      "name": "ElevenAgents Architect",
+      "family": "Additional platform surface",
+      "status": "verified",
+      "since": "2026-12-10",
+      "note": "Explained the 2.3% success rate; evaluation fixed",
+      "evidence": "docs/december/evaluation-fix.json",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/operate/architect"
+    },
+    {
+      "id": "multimodal",
+      "name": "Multimodal file and keypad input",
+      "family": "Additional platform surface",
+      "status": "verified",
+      "since": "2026-12-10",
+      "note": "Image input with Gemini on the branch; off on Main",
+      "evidence": "docs/december/branch-features.json",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/multimodal-input"
+    },
+    {
+      "id": "guardrails",
+      "name": "Agent guardrails",
+      "family": "Additional platform surface",
+      "status": "verified",
+      "since": "2026-12-08",
+      "note": "Measured on a branch, deliberately not merged",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/best-practices/guardrails"
+    },
+    {
+      "id": "spotlight",
+      "name": "Spotlight conversation insights",
+      "family": "Additional platform surface",
+      "status": "verified",
+      "since": "2026-12-10",
+      "note": "Synthetic traffic",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/dashboard/spotlight"
+    },
+    {
+      "id": "monitoring",
+      "name": "Real-time agent monitoring",
+      "family": "Additional platform surface",
+      "status": "restricted",
+      "since": "2026-12-10",
+      "note": "API answers monitoring_enterprise_only",
+      "evidence": "docs/december/README.md",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/guides/realtime-monitoring"
+    },
+    {
+      "id": "otel",
+      "name": "OpenTelemetry traces",
+      "family": "Additional platform surface",
+      "status": "verified",
+      "since": "2026-12-10",
+      "note": "42 spans into a local Vector OTLP collector",
+      "evidence": "docs/december/otel-collector-stored.json",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/opentelemetry-traces"
+    },
+    {
+      "id": "alerts",
+      "name": "Agent alerts",
+      "family": "Additional platform surface",
+      "status": "configured",
+      "since": "2026-12-10",
+      "note": "Set on Main; no alert fired in a 6-error test (alerting is Alpha)",
+      "evidence": "docs/december/alert-test.json",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/operate/alerts"
+    },
+    {
+      "id": "private-deploy",
+      "name": "Private deployments",
+      "family": "Additional platform surface",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "Creator tier verified",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/private-deployment"
+    },
+    {
+      "id": "reception",
+      "name": "Reception.ai",
+      "family": "Additional platform surface",
+      "status": "na",
+      "since": "2026-11-10",
+      "note": "Separate receptionist product, outside fictional logistics workbench",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/reception-ai/overview"
+    },
+    {
+      "id": "external-channels",
+      "name": "WhatsApp, Slack and external messaging integrations",
+      "family": "Additional platform surface",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "No external messaging connection authorized",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/integrations/custom_channel"
+    },
+    {
+      "id": "service-accounts",
+      "name": "Service accounts and workspace enterprise administration",
+      "family": "Additional platform surface",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "Creator personal project; no multi-seat setup verified",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/administration/workspaces/service-accounts"
+    },
+    {
+      "id": "sso",
+      "name": "Enterprise SSO / SCIM",
+      "family": "Additional platform surface",
+      "status": "restricted",
+      "since": "2026-11-10",
+      "note": "No enterprise identity provider configured",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/administration/workspaces/sso"
+    },
+    {
+      "id": "probabilistic-testing",
+      "name": "Repeated probabilistic native testing",
+      "family": "Current platform review",
+      "status": "verified",
+      "since": "2026-11-24",
+      "note": "5 repeats, 40/40",
+      "evidence": "docs/final-closeout/agent-unit-tests.md",
+      "docs": "https://elevenlabs.io/docs/eleven-agents/customization/agent-testing"
+    },
+    {
+      "id": "scribe-medical",
+      "name": "Scribe v2 Medical",
+      "family": "Current platform review",
+      "status": "na",
+      "since": "2026-11-10",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/models"
+    },
+    {
+      "id": "realtime-translation",
+      "name": "Realtime Translation",
+      "family": "Current platform review",
+      "status": "na",
+      "since": "2026-11-10",
+      "evidence": null,
+      "docs": "https://elevenlabs.io/docs/overview/capabilities/realtime-translation"
+    }
+  ]
+}
