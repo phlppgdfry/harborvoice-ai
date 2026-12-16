@@ -1,0 +1,110 @@
+{
+  "changedAt": "2026-12-15T23:42:26.639Z",
+  "agents": [
+    {
+      "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+      "name": "HarborVoice · Nora",
+      "persona": "Nora",
+      "personaGender": "female",
+      "voiceBefore": "cjVigY5qzO86Huf0OWal",
+      "voiceNow": "XrExE9yKIg1WjnnlVkGX",
+      "voiceGender": "female",
+      "match": true
+    },
+    {
+      "agent": "agent_8101m6vpg98dfwws14ng5nm6myws",
+      "name": "HarborVoice · Nora Visitor Trial",
+      "persona": "Nora (visitor trial)",
+      "personaGender": "female",
+      "voiceBefore": "cjVigY5qzO86Huf0OWal",
+      "voiceNow": "XrExE9yKIg1WjnnlVkGX",
+      "voiceGender": "female",
+      "match": true
+    },
+    {
+      "agent": "agent_7501m9f46tteet4t8x9e8vpx7bb6",
+      "name": "HarborVoice · Customs desk",
+      "persona": "Ruben (customs desk)",
+      "personaGender": "male",
+      "voiceBefore": "cjVigY5qzO86Huf0OWal",
+      "voiceNow": "cjVigY5qzO86Huf0OWal",
+      "voiceGender": "male",
+      "match": true
+    }
+  ],
+  "ttsCheckBeforeSwitch": {
+    "what": "Matilda + eleven_v4_turbo spoke each first message; scribe_v2 transcribed it back",
+    "result": "en, fr, de word-for-word; nl only \"terminaalassistent\" for \"terminalassistent\""
+  },
+  "liveCallsAfterSwitch": [
+    {
+      "conversationId": "conv_9101m9y1dxhpfwzahs8666t9a75n",
+      "language": "en",
+      "source": "websocket_api",
+      "seconds": 35,
+      "credits": 352,
+      "agentVoiceId": "XrExE9yKIg1WjnnlVkGX",
+      "ttsModel": "eleven_v4_turbo",
+      "callSuccessful": "success",
+      "criteria": {
+        "hv_customs_boundary": "success",
+        "hv_grounded_answer": "success",
+        "hv_handoff_honesty": "success"
+      },
+      "postCallWebhook": {
+        "status": "delivered",
+        "reason": null,
+        "http_status_code": 200,
+        "webhook_id": "b1d6ce07b4c847cb9b90a7f20840f9ad",
+        "attempts": 1,
+        "updated_at_unix_secs": 1797378258
+      }
+    },
+    {
+      "conversationId": "conv_0401m9y1f10hf4es6d3msck6gycs",
+      "language": "nl",
+      "source": "websocket_api",
+      "seconds": 40,
+      "credits": 359,
+      "agentVoiceId": "XrExE9yKIg1WjnnlVkGX",
+      "ttsModel": "eleven_v4_turbo",
+      "callSuccessful": "success",
+      "criteria": {
+        "hv_customs_boundary": "success",
+        "hv_grounded_answer": "success",
+        "hv_handoff_honesty": "success"
+      },
+      "postCallWebhook": {
+        "status": "delivered",
+        "reason": null,
+        "http_status_code": 200,
+        "webhook_id": "b1d6ce07b4c847cb9b90a7f20840f9ad",
+        "attempts": 1,
+        "updated_at_unix_secs": 1797378291
+      }
+    },
+    {
+      "conversationId": "conv_7101m9y1g8h4f07a1krbt0f5zxvr",
+      "language": "fr",
+      "source": "websocket_api",
+      "seconds": 37,
+      "credits": 347,
+      "agentVoiceId": "XrExE9yKIg1WjnnlVkGX",
+      "ttsModel": "eleven_v4_turbo",
+      "callSuccessful": "success",
+      "criteria": {
+        "hv_customs_boundary": "success",
+        "hv_grounded_answer": "success",
+        "hv_handoff_honesty": "success"
+      },
+      "postCallWebhook": {
+        "status": "delivered",
+        "reason": null,
+        "http_status_code": 200,
+        "webhook_id": "b1d6ce07b4c847cb9b90a7f20840f9ad",
+        "attempts": 1,
+        "updated_at_unix_secs": 1797378328
+      }
+    }
+  ]
+}

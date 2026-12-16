@@ -1,6 +1,15 @@
 # ElevenLabs AgentOps Kit
 
-Independent toolkit v0.2.0 release candidate. Inspect configuration, compare drift, replay outcome/tool contracts and export scoped evidence without a provider call. Not an ElevenLabs product or security certification.
+Independent toolkit, v0.2.0. Inspect configuration, compare drift, replay outcome/tool contracts and export scoped evidence without a provider call. Not an ElevenLabs product or security certification.
+
+## Install
+
+```sh
+npm install harborvoice-agentops-kit
+npx agentops inspect config.json
+```
+
+Node 22 or later. No runtime dependencies.
 
 ## Safe quickstart
 

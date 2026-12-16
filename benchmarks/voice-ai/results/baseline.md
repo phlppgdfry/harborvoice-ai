@@ -5,8 +5,8 @@ Evidence types must be interpreted separately.
 ```json
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-09T13:28:19.000Z",
-  "sourceCommit": "3cee65658c699bfd6ca92048e6485e2b98003633",
+  "generatedAt": "2026-12-15T23:59:10.757Z",
+  "sourceCommit": "882b54c34fc4b1ce3e8067814f479e266fe58cac",
   "configVersion": "7f4c15621015cc8386d3449092c57e2312cf6086e900ab27a667a6f264f4f96a",
   "results": [
     {

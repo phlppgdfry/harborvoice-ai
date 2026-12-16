@@ -2,12 +2,33 @@
   "name": "harborvoice-agentops-kit",
   "version": "0.2.0",
   "description": "Independent, evidence-first operations for ElevenLabs agents",
+  "keywords": [
+    "elevenlabs",
+    "voice-agent",
+    "conversational-ai",
+    "evaluation",
+    "testing",
+    "agentops",
+    "evidence"
+  ],
+  "author": "Philippe Godfroy",
+  "homepage": "https://github.com/phlppgdfry/harborvoice-ai/tree/main/packages/agentops-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phlppgdfry/harborvoice-ai.git",
+    "directory": "packages/agentops-kit"
+  },
+  "bugs": {
+    "url": "https://github.com/phlppgdfry/harborvoice-ai/issues"
+  },
   "type": "module",
   "license": "MIT",
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md"
   ],
   "exports": {
     ".": "./dist/index.js"
@@ -19,7 +40,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "tsc -p tsconfig.test.json && node --import tsx --test test/*.test.ts",
-    "check": "npm run build && npm test"
+    "check": "npm run build && npm test",
+    "prepublishOnly": "npm run check"
   },
   "engines": {
     "node": ">=22"
@@ -29,5 +51,8 @@
     "tsx": "^4.0.0",
     "typescript": "^5.9.0",
     "@elevenlabs/elevenlabs-js": "2.77.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
