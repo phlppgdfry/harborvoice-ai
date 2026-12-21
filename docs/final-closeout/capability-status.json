@@ -3,9 +3,9 @@
   "rows": 122,
   "allowedOnThisPlan": 100,
   "counts": {
-    "verified": 94,
+    "verified": 95,
     "configured": 1,
-    "owner": 3,
+    "owner": 2,
     "planned": 0,
     "restricted": 16,
     "submitted": 2,
@@ -157,8 +157,8 @@
       "name": "Instant Voice Cloning",
       "family": "Voice",
       "status": "owner",
-      "since": "2026-12-16",
-      "note": "Allowed on Creator; waits for the owner's own recording (script and tooling ready)",
+      "since": "2026-12-21",
+      "note": "Recording (84 s) is ready; the API key lacks voices_write, so the clone waits for that permission or a web-app upload",
       "evidence": "docs/december/own-voice-reading-script.md",
       "docs": "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/instant-voice-cloning"
     },
@@ -166,10 +166,10 @@
       "id": "pvc",
       "name": "Professional Voice Cloning",
       "family": "Voice",
-      "status": "owner",
-      "since": "2026-12-16",
-      "note": "Allowed on Creator (1 slot); needs the owner's recording and live verification",
-      "evidence": "docs/december/own-voice-reading-script.md",
+      "status": "verified",
+      "since": "2026-12-21",
+      "note": "Owner's own PVC trained on 18 min of English audio and live-verified in the app; a Dutch and an English check sentence transcribed back at 95% and 89% word overlap",
+      "evidence": "docs/december/own-voice-pvc.json",
       "docs": "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/professional-voice-cloning"
     },
     {

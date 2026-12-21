@@ -1,19 +1,21 @@
 # ElevenLabs capability status (current)
 
-Checked 24 November 2026; changelog re-checked 25 November; agent rows updated 8 December after the credit reset; counts updated 9, 10, 14 and 16 December (see [december](../december/README.md)). This file is the **current** view of the 122 rows in the historical [capability matrix](../final-excellence/capability-matrix.json); older matrices are snapshots. Per-item project status lives in [MASTER-COMPLETION-TRACKER.md](MASTER-COMPLETION-TRACKER.md).
+Checked 24 November 2026; changelog re-checked 25 November; agent rows updated 8 December after the credit reset; counts updated 9, 10, 14, 16 and 21 December (see [december](../december/README.md)). This file is the **current** view of the 122 rows in the historical [capability matrix](../final-excellence/capability-matrix.json); older matrices are snapshots. Per-item project status lives in [MASTER-COMPLETION-TRACKER.md](MASTER-COMPLETION-TRACKER.md).
 
 ## Counts
 
-| Status                                                      | Matrix (10 Nov) |  24 Nov |   9 Dec |  10 Dec |  14 Dec | Now (16 Dec) |
-| ----------------------------------------------------------- | --------------: | ------: | ------: | ------: | ------: | -----------: |
-| Verified (existing or live)                                 |              59 |      63 |      77 |      91 |      92 |       **94** |
-| Configured, delivery not yet proven (alerts)                |               2 |       2 |       1 |       2 |       2 |            1 |
-| Waits for the owner (privacy decision, own-voice recording) |               0 |       1 |       1 |       1 |       1 |            3 |
-| Planned / not yet demonstrated                              |              33 |      30 |      17 |       1 |       0 |            0 |
-| Plan restricted, permission blocked or blocked              |              18 |      18 |      18 |      19 |      19 |           16 |
-| Submitted for external review                               |               2 |       2 |       2 |       2 |       2 |            2 |
-| Not applicable, not supported or not verified               |               8 |       6 |       6 |       6 |       6 |            6 |
-| **Total**                                                   |         **122** | **122** | **122** | **122** | **122** |      **122** |
+| Status                                                      | Matrix (10 Nov) |  24 Nov |   9 Dec |  10 Dec |  14 Dec |  16 Dec | Now (21 Dec) |
+| ----------------------------------------------------------- | --------------: | ------: | ------: | ------: | ------: | ------: | -----------: |
+| Verified (existing or live)                                 |              59 |      63 |      77 |      91 |      92 |      94 |       **95** |
+| Configured, delivery not yet proven (alerts)                |               2 |       2 |       1 |       2 |       2 |       1 |            1 |
+| Waits for the owner (privacy decision, own-voice recording) |               0 |       1 |       1 |       1 |       1 |       3 |            2 |
+| Planned / not yet demonstrated                              |              33 |      30 |      17 |       1 |       0 |       0 |            0 |
+| Plan restricted, permission blocked or blocked              |              18 |      18 |      18 |      19 |      19 |      16 |           16 |
+| Submitted for external review                               |               2 |       2 |       2 |       2 |       2 |       2 |            2 |
+| Not applicable, not supported or not verified               |               8 |       6 |       6 |       6 |       6 |       6 |            6 |
+| **Total**                                                   |         **122** | **122** | **122** | **122** | **122** | **122** |      **122** |
+
+Changed on 21 December (1 row): `pvc` verified. The owner recorded about 18 minutes of English, trained a Professional Voice Clone in the web app and passed the live verification; `scripts/december/pvc-check.ts` let it say one Dutch and one English sentence and transcribed them back (95% and 89% word overlap, [own-voice-pvc.json](../december/own-voice-pvc.json)). `ivc` still waits: the 84-second recording is ready, but the API key lacks `voices_write`. Of the 100 rows this plan allows, **95 are verified (95%)**.
 
 Changed on 16 December (5 rows, no new spending on features): `webhooks-general` verified (ElevenLabs itself reports the workspace webhook delivered, HTTP 200, for 3 of 3 calls in [nora-voice.json](../december/nora-voice.json)); `dubbing-key` verified (the key got Dubbing write on 14 Dec and an API dub was created, see [dubbing-studio.json](../december/dubbing-studio.json)); `ivc` and `pvc` moved from "blocked" to "waits for the owner": the Creator plan allows both, only the owner's own recording is missing ([reading script and tooling](../december/own-voice-reading-script.md)). Of the 100 rows this plan allows, **94 are verified (94%)**. Every row with its status and evidence: [capability-status.json](capability-status.json) and the [Capability Explorer](https://phlppgdfry.github.io/harborvoice-ai/learn/capabilities.html), both generated by `scripts/december/capability-explorer.mjs`, which fails when they disagree with this table.
 
