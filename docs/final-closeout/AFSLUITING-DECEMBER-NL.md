@@ -163,11 +163,13 @@ HarborVoice is een portfolioproject, dus dat zou niet eerlijk zijn. Het kan wel 
 
 ## Wat jij nog moet doen
 
-1. **Luisteren** (map `HarborVoice-luisteren` op je bureaublad, met LEES-MIJ): klinkt Nora als Matilda goed in EN, NL en FR? Zijn _Northern Lights_ en de Vlaamse stem goed? Een "ja" of "nee" per bestand is genoeg.
-2. **Je eigen stem inspreken** (10 minuten): lees de tekst in `HarborVoice-jouw-stem` op je bureaublad voor en zet de opname in die map. Dan maak ik de kloon en test ik ze. Voor de professionele kloon (PVC): 30 minuten of meer opnemen en de live verificatie in de app doen (zie de voorleestekst).
-3. **npm-login** voor de AgentOps Kit: typ `! npm login` in deze sessie (wachtwoord en 2FA doe jij). Daarna publiceer ik versie 0.2.0.
-4. **Grafana Cloud-lab:** de automatische veiligheidscontrole houdt het gebruik van dat token nog altijd tegen, ook na je "doe 3 ook". Het token is volgens het aanmaakscript bovendien op 22 september verlopen. Twee mogelijkheden: keur de geblokkeerde stap goed als Claude Code erom vraagt, of maak in Grafana Cloud een nieuw token met `traces:write` voor stack 1820535 en zet het in `~/grafana-observability-lab/.local/cloud-token`.
-5. **Pilot:** nodig 5 tot 8 mensen uit (tekst in `PILOT-EN-WORKSHOP-NL.md`) en geef me het tijdstip van het eerste gesprek.
+Bijgewerkt op 21 december.
+
+1. **Luisteren: gedaan (21 dec).** Nora als Matilda, de openingszinnen in vier talen en _Northern Lights_: alles goed. De Vlaamse remix-stem klinkt volgens jou nog eerder Nederlands dan Vlaams; die gebruiken we dus niet als "Vlaamse" stem.
+2. **Eigen stem.** De professionele kloon (PVC) is getraind en gecontroleerd: een Nederlandse en een Engelse zin komen bij het terugtranscriberen voor 95% en 89% overeen ([own-voice-pvc.json](../december/own-voice-pvc.json)). De snelle kloon (IVC) is op 22 december gemaakt, na jouw akkoord om `voices_write` aan de sleutel toe te voegen: 88% (NL) en 94% (EN) ([own-voice-clone.json](../december/own-voice-clone.json)). De controle-opnames van je stem staan alleen lokaal, niet in de publieke repo.
+3. **npm-login** voor de AgentOps Kit: log in via de Terminal-app met `npm login` (zie hieronder als de beveiligingscode faalt). Inloggen op de website alleen is niet genoeg.
+4. **Grafana Cloud: gedaan (22 dec).** Eigen toegangsbeleid `harborvoice-otel-traces` (alleen `traces:write`, token 90 dagen geldig, lokaal in `~/.config/harborvoice/`). Drie gesprekken van Nora staan als traces in Tempo; alle 39 spans teruggelezen ([otel-grafana-cloud.json](../december/otel-grafana-cloud.json)).
+5. **Pilot:** voorlopig niet; je hebt nu niemand om uit te nodigen (beslist op 21 dec). Het pilotpakket blijft klaar in `PILOT-EN-WORKSHOP-NL.md`.
 6. **Workshop:** kies een publiek en een datum.
 7. **Operatorcode:** die is op 16 december per ongeluk in mijn sessielog verschenen (alleen lokaal en in deze sessie, nergens naartoe gestuurd). Wil je zeker zijn, roteer hem dan.
 8. **Product Launch-flow:** blijft privé (jouw keuze bevestigd).

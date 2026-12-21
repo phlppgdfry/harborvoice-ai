@@ -1,0 +1,83 @@
+{
+  "checkedAt": "2026-12-21T23:37:56.425Z",
+  "collector": "https://otlp-gateway-prod-gb-south-1.grafana.net/otlp/v1/traces",
+  "results": [
+    {
+      "conversationId": "conv_0401m9y1f10hf4es6d3msck6gycs",
+      "traceId": "307d0f3f4bd22d10f9b4da3abf1966d6",
+      "spans": 13,
+      "spanNames": [
+        "elevenlabs.conversation",
+        "elevenlabs.recv.agent_response",
+        "elevenlabs.recv.user_transcript",
+        "elevenlabs.tool.end_call"
+      ],
+      "protobufBytes": 20819,
+      "collectorStatus": 200
+    },
+    {
+      "conversationId": "conv_7101m9y1g8h4f07a1krbt0f5zxvr",
+      "traceId": "d6006580b668d4f04a51af351f215990",
+      "spans": 10,
+      "spanNames": [
+        "elevenlabs.conversation",
+        "elevenlabs.recv.agent_response",
+        "elevenlabs.recv.user_transcript"
+      ],
+      "protobufBytes": 18428,
+      "collectorStatus": 200
+    },
+    {
+      "conversationId": "conv_9101m9y1dxhpfwzahs8666t9a75n",
+      "traceId": "c512a5c07bd229d12bccd35e69dbbb5f",
+      "spans": 16,
+      "spanNames": [
+        "elevenlabs.conversation",
+        "elevenlabs.recv.agent_response",
+        "elevenlabs.recv.user_transcript",
+        "elevenlabs.tool.lookup_shipment"
+      ],
+      "protobufBytes": 25337,
+      "collectorStatus": 200
+    }
+  ],
+  "backend": "Grafana Cloud Tempo (stack 1820535, region prod-gb-south-1), OTLP/HTTP protobuf, own access policy \"harborvoice-otel-traces\" (traces:write only, token expires after 90 days)",
+  "readBack": {
+    "checkedAt": "2026-12-21T23:39:25+00:00",
+    "via": "gcx traces get (Tempo datasource grafanacloud-traces)",
+    "traces": [
+      {
+        "traceId": "307d0f3f4bd22d10f9b4da3abf1966d6",
+        "spansSent": 13,
+        "spansReadBack": 13,
+        "spanNames": [
+          "elevenlabs.conversation",
+          "elevenlabs.recv.agent_response",
+          "elevenlabs.recv.user_transcript",
+          "elevenlabs.tool.end_call"
+        ]
+      },
+      {
+        "traceId": "d6006580b668d4f04a51af351f215990",
+        "spansSent": 10,
+        "spansReadBack": 10,
+        "spanNames": [
+          "elevenlabs.conversation",
+          "elevenlabs.recv.agent_response",
+          "elevenlabs.recv.user_transcript"
+        ]
+      },
+      {
+        "traceId": "c512a5c07bd229d12bccd35e69dbbb5f",
+        "spansSent": 16,
+        "spansReadBack": 16,
+        "spanNames": [
+          "elevenlabs.conversation",
+          "elevenlabs.recv.agent_response",
+          "elevenlabs.recv.user_transcript",
+          "elevenlabs.tool.lookup_shipment"
+        ]
+      }
+    ]
+  }
+}

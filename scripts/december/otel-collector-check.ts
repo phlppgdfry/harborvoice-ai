@@ -5,10 +5,24 @@
 // sends it to an OTLP/HTTP collector (default http://127.0.0.1:4318/v1/traces,
 // e.g. Vector's opentelemetry source), which only accepts protobuf.
 //   node --env-file=.env.local --import tsx scripts/december/otel-collector-check.ts conv_... [conv_...]
-import { writeFileSync } from "node:fs";
+// Hosted backend (22 Dec, Grafana Cloud Tempo): set OTLP_TRACES_ENDPOINT to the
+// stack's OTLP gateway + /v1/traces, OTLP_BASIC_USER to the instance ID and
+// OTLP_TOKEN_FILE to a file holding an access-policy token with traces:write.
+// The token is read from the file and never printed. OTLP_REPORT picks the
+// output file (default docs/december/otel-collector-check.json).
+import { readFileSync, writeFileSync } from "node:fs";
 
 const ENDPOINT =
   process.env.OTLP_TRACES_ENDPOINT || "http://127.0.0.1:4318/v1/traces";
+const AUTH =
+  process.env.OTLP_BASIC_USER && process.env.OTLP_TOKEN_FILE
+    ? "Basic " +
+      Buffer.from(
+        `${process.env.OTLP_BASIC_USER}:${readFileSync(process.env.OTLP_TOKEN_FILE, "utf8").trim()}`,
+      ).toString("base64")
+    : undefined;
+const REPORT =
+  process.env.OTLP_REPORT || "docs/december/otel-collector-check.json";
 
 // --- minimal protobuf writer -------------------------------------------------
 const varint = (n: bigint) => {
@@ -146,7 +160,10 @@ for (const id of process.argv.slice(2).filter((a) => a.startsWith("conv_"))) {
   const body = encode(otlp);
   const send = await fetch(ENDPOINT, {
     method: "POST",
-    headers: { "content-type": "application/x-protobuf" },
+    headers: {
+      "content-type": "application/x-protobuf",
+      ...(AUTH ? { authorization: AUTH } : {}),
+    },
     body: new Uint8Array(body),
   });
   results.push({
@@ -168,7 +185,7 @@ for (const id of process.argv.slice(2).filter((a) => a.startsWith("conv_"))) {
   );
 }
 writeFileSync(
-  "docs/december/otel-collector-check.json",
+  REPORT,
   JSON.stringify(
     { checkedAt: new Date().toISOString(), collector: ENDPOINT, results },
     null,

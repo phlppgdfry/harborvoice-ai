@@ -15,3 +15,6 @@ playwright-report/
 # Worktree-local dependency links
 node_modules
 **/node_modules
+
+# Owner voice-clone check audio stays local (not published)
+public/december/own-voice-*.mp3
