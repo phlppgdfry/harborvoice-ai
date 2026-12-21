@@ -1,0 +1,27 @@
+{
+  "createdAt": "2026-12-21T23:34:11.859Z",
+  "voiceId": "SOerB0bAVVJwrvx3b3Iv",
+  "name": "Philippe Godfroy (own voice, IVC)",
+  "recordings": [
+    {
+      "file": "harboicevoiceicsnellekloon.m4a",
+      "seconds": 84,
+      "audio": true
+    }
+  ],
+  "totalSeconds": 84,
+  "checks": [
+    {
+      "lang": "nl",
+      "file": "public/december/own-voice-nl.mp3",
+      "heard": "Goeiedag, ik ben Philippe. Dit is mijn eigen stem, geclonet met ElevenLabs voor de Harbour Voice demo",
+      "wordOverlap": 0.88
+    },
+    {
+      "lang": "en",
+      "file": "public/december/own-voice-en.mp3",
+      "heard": "Hello, I'm Philippe. This is my own voice cloned with ElevenLabs for the Harbor Voice demo",
+      "wordOverlap": 0.94
+    }
+  ]
+}

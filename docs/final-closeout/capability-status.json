@@ -3,9 +3,9 @@
   "rows": 122,
   "allowedOnThisPlan": 100,
   "counts": {
-    "verified": 95,
+    "verified": 96,
     "configured": 1,
-    "owner": 2,
+    "owner": 1,
     "planned": 0,
     "restricted": 16,
     "submitted": 2,
@@ -156,10 +156,10 @@
       "id": "ivc",
       "name": "Instant Voice Cloning",
       "family": "Voice",
-      "status": "owner",
-      "since": "2026-12-21",
-      "note": "Recording (84 s) is ready; the API key lacks voices_write, so the clone waits for that permission or a web-app upload",
-      "evidence": "docs/december/own-voice-reading-script.md",
+      "status": "verified",
+      "since": "2026-12-22",
+      "note": "Owner's own 84 s recording cloned through the API (voices_write added with the owner's OK); Dutch and English check sentences transcribed back at 88% and 94% word overlap",
+      "evidence": "docs/december/own-voice-clone.json",
       "docs": "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/instant-voice-cloning"
     },
     {

@@ -266,10 +266,10 @@ const changes = {
     "ElevenLabs reports the workspace webhook delivered (HTTP 200) for 3 of 3 calls",
   ),
   ivc: change(
-    "2026-12-21",
-    "owner",
-    "docs/december/own-voice-reading-script.md",
-    "Recording (84 s) is ready; the API key lacks voices_write, so the clone waits for that permission or a web-app upload",
+    "2026-12-22",
+    "verified",
+    "docs/december/own-voice-clone.json",
+    "Owner's own 84 s recording cloned through the API (voices_write added with the owner's OK); Dutch and English check sentences transcribed back at 88% and 94% word overlap",
   ),
   pvc: change(
     "2026-12-21",
