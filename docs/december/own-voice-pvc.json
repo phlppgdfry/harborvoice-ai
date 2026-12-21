@@ -1,35 +1,33 @@
 {
- "checkedAt": "2026-12-21T19:03:20.001Z",
- "voiceId": "SoOlpwB2TG2GugGec9b3",
- "name": "Philippe Godfroy (PVC)",
- "trainingLanguage": "en",
- "verifiedLanguages": [
-  "en/en-dutch"
- ],
- "trainingSamples": [
-  {
-   "seconds": 259
-  },
-  {
-   "seconds": 751
-  },
-  {
-   "seconds": 94
-  }
- ],
- "trainingSeconds": 1104,
- "checks": [
-  {
-   "lang": "nl",
-   "file": "public/december/own-voice-pvc-nl.mp3",
-   "heard": "Goedendag, ik ben Philippe. Referentie HV streepje 2048 staat op kade vier, zone C. De douane houdt de container nog tegen",
-   "wordOverlap": 0.95
-  },
-  {
-   "lang": "en",
-   "file": "public/december/own-voice-pvc-en.mp3",
-   "heard": "Hello, I'm Philippe. Reference HV dash two zero four eight is on K four, zone C. Customs is still holding the container",
-   "wordOverlap": 0.89
-  }
- ]
+  "checkedAt": "2026-12-21T19:03:20.001Z",
+  "voiceId": "SoOlpwB2TG2GugGec9b3",
+  "name": "Philippe Godfroy (PVC)",
+  "trainingLanguage": "en",
+  "verifiedLanguages": ["en/en-dutch"],
+  "trainingSamples": [
+    {
+      "seconds": 259
+    },
+    {
+      "seconds": 751
+    },
+    {
+      "seconds": 94
+    }
+  ],
+  "trainingSeconds": 1104,
+  "checks": [
+    {
+      "lang": "nl",
+      "file": "public/december/own-voice-pvc-nl.mp3",
+      "heard": "Goedendag, ik ben Philippe. Referentie HV streepje 2048 staat op kade vier, zone C. De douane houdt de container nog tegen",
+      "wordOverlap": 0.95
+    },
+    {
+      "lang": "en",
+      "file": "public/december/own-voice-pvc-en.mp3",
+      "heard": "Hello, I'm Philippe. Reference HV dash two zero four eight is on K four, zone C. Customs is still holding the container",
+      "wordOverlap": 0.89
+    }
+  ]
 }
