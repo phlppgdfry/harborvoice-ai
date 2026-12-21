@@ -25,7 +25,7 @@ Verified since 24 November (14 rows): `postcall`, `tts-ws`, `voice-remix`, `mult
 
 Verified on 10 December (14 rows): `spotlight`, `analytics`, `architect`, `otel`, `speech-engine`, `agent-workflows`, `workflow-code`, `handoff-agent`, `webhook-tools`, `multimodal`, `widget`, `genfm`, `lipsync` and `avatar` ([10 Dec section](../december/README.md#the-last-unused-features-10-dec)). `alerts` is configured but no alert has fired, so it sits with the webhooks under "configured". `monitoring` moved to plan restricted: the API answers `monitoring_enterprise_only`. On 10 December the one row still planned was `dubbing-studio` (no editor for the existing dubs; a new Dubbing v2 dub of 27 s costs 6,088 credits). Of the 97 rows this plan allows, **91 are verified (94%)**.
 
-Honest limits of the 10 December rows: all traffic is synthetic or a developer test; the widget was tested in the dashboard preview, not embedded; the workflow is pushed with the API from versioned code, not with `elevenlabs agents push`; OpenTelemetry went to a local collector, not a hosted backend; image input needs a different LLM than Main uses; GenFM and the lipsync clip have not been listened to by a person.
+Honest limits of the 10 December rows: all traffic is synthetic or a developer test; the widget was tested in the dashboard preview, not embedded; the workflow is pushed with the API from versioned code, not with `elevenlabs agents push`; OpenTelemetry went to a local collector and, on 22 December, to Grafana Cloud Tempo (39 of 39 spans read back); image input needs a different LLM than Main uses; GenFM and the lipsync clip have not been listened to by a person.
 
 Changed rows since the matrix:
 

@@ -167,8 +167,8 @@ Bijgewerkt op 21 december.
 
 1. **Luisteren: gedaan (21 dec).** Nora als Matilda, de openingszinnen in vier talen en _Northern Lights_: alles goed. De Vlaamse remix-stem klinkt volgens jou nog eerder Nederlands dan Vlaams; die gebruiken we dus niet als "Vlaamse" stem.
 2. **Eigen stem.** De professionele kloon (PVC) is getraind en gecontroleerd: een Nederlandse en een Engelse zin komen bij het terugtranscriberen voor 95% en 89% overeen ([own-voice-pvc.json](../december/own-voice-pvc.json)). De snelle kloon (IVC) is op 22 december gemaakt, na jouw akkoord om `voices_write` aan de sleutel toe te voegen: 88% (NL) en 94% (EN) ([own-voice-clone.json](../december/own-voice-clone.json)). De controle-opnames van je stem staan alleen lokaal, niet in de publieke repo.
-3. **npm-login** voor de AgentOps Kit: typ `! npm login` in een Claude Code-sessie. Inloggen op de website alleen is niet genoeg.
-4. **Grafana Cloud:** de stack werkt weer. Voor een token met `traces:write` moet je in Chrome ingelogd zijn op grafana.com (of `gcx cloud login` opnieuw doen).
+3. **npm-login** voor de AgentOps Kit: log in via de Terminal-app met `npm login` (zie hieronder als de beveiligingscode faalt). Inloggen op de website alleen is niet genoeg.
+4. **Grafana Cloud: gedaan (22 dec).** Eigen toegangsbeleid `harborvoice-otel-traces` (alleen `traces:write`, token 90 dagen geldig, lokaal in `~/.config/harborvoice/`). Drie gesprekken van Nora staan als traces in Tempo; alle 39 spans teruggelezen ([otel-grafana-cloud.json](../december/otel-grafana-cloud.json)).
 5. **Pilot:** voorlopig niet; je hebt nu niemand om uit te nodigen (beslist op 21 dec). Het pilotpakket blijft klaar in `PILOT-EN-WORKSHOP-NL.md`.
 6. **Workshop:** kies een publiek en een datum.
 7. **Operatorcode:** die is op 16 december per ongeluk in mijn sessielog verschenen (alleen lokaal en in deze sessie, nergens naartoe gestuurd). Wil je zeker zijn, roteer hem dan.
