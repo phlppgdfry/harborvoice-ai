@@ -35,7 +35,7 @@
   },
   "types": "./dist/index.d.ts",
   "bin": {
-    "agentops": "./dist/cli.js"
+    "agentops": "dist/cli.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
