@@ -3,8 +3,8 @@
   "rows": 122,
   "allowedOnThisPlan": 100,
   "counts": {
-    "verified": 96,
-    "configured": 1,
+    "verified": 97,
+    "configured": 0,
     "owner": 1,
     "planned": 0,
     "restricted": 16,
@@ -1146,10 +1146,10 @@
       "id": "alerts",
       "name": "Agent alerts",
       "family": "Additional platform surface",
-      "status": "configured",
-      "since": "2026-12-10",
-      "note": "Set on Main; no alert fired in a 6-error test (alerting is Alpha)",
-      "evidence": "docs/december/alert-test.json",
+      "status": "verified",
+      "since": "2026-12-22",
+      "note": "Tool-failure alerts (spike and sustained, lookup_shipment) fired after 12 test conversations with 34 tool errors; two convai_alerting_notification webhooks delivered with HTTP 200",
+      "evidence": "docs/december/alert-test-2.json",
       "docs": "https://elevenlabs.io/docs/eleven-agents/operate/alerts"
     },
     {

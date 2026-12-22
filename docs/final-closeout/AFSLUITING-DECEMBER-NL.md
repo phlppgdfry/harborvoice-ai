@@ -173,3 +173,4 @@ Bijgewerkt op 22 december. Niets hiervan blokkeert het project; alles wat zonder
 6. **Workshop:** geschrapt (jouw keuze, 22 dec). Het materiaal blijft beschikbaar op `public/learn/workshop.html`.
 7. **Operatorcode:** die is op 16 december per ongeluk in mijn sessielog verschenen (alleen lokaal en in deze sessie, nergens naartoe gestuurd). Wil je zeker zijn, roteer hem dan.
 8. **Product Launch-flow:** blijft privé (jouw keuze bevestigd).
+9. **Waarschuwingen (alerts): gedaan (22 dec).** Twaalf testgesprekken waarin het opzoeken van een zending bewust faalde (1.073 credits). Beide tool-waarschuwingen gingen af en kwamen met HTTP 200 aan op je webhook ([alert-test-2.json](../december/alert-test-2.json)). Daarmee zijn 97 van de 100 toegelaten functies bewezen; de laatste drie zijn jouw privacykeuze en twee reviews bij ElevenLabs.

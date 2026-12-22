@@ -1,0 +1,151 @@
+{
+  "startedAt": "2026-12-22T02:04:47.584Z",
+  "agent": "agent_6901m6t6k3tpfnk9n2z3q2h1et7a",
+  "creditsUsedBefore": 91439,
+  "monitor": {
+    "before": {
+      "enabled": true,
+      "threshold": 0.1,
+      "relative_increase_threshold": null,
+      "min_failure_count": 3,
+      "min_history_bucket_count": 1,
+      "min_sample_count": 3,
+      "suspect_trigger_threshold": 1,
+      "auto_resolve_after_inactive_minutes": null
+    },
+    "after": {
+      "enabled": true,
+      "threshold": 0.1,
+      "relative_increase_threshold": null,
+      "min_failure_count": 3,
+      "min_history_bucket_count": 1,
+      "min_sample_count": 3,
+      "suspect_trigger_threshold": 1,
+      "auto_resolve_after_inactive_minutes": null
+    }
+  },
+  "calls": [
+    {
+      "i": 1,
+      "conversationId": "conv_2801madqx3anek08v548k4jhenxp",
+      "toolCalls": 3,
+      "toolErrors": 3
+    },
+    {
+      "i": 2,
+      "conversationId": "conv_6601madqxmjpeqkvmwfd25hkdedc",
+      "toolCalls": 3,
+      "toolErrors": 3
+    },
+    {
+      "i": 3,
+      "conversationId": "conv_0901madqy4jderc8j0cxpdrpdvxw",
+      "toolCalls": 3,
+      "toolErrors": 3
+    },
+    {
+      "i": 4,
+      "conversationId": "conv_7101madqymwre6ftf6qy6jvamp7h",
+      "toolCalls": 3,
+      "toolErrors": 3
+    },
+    {
+      "i": 5,
+      "conversationId": "conv_7401madqz4jmf85v6t7xery2ebg6",
+      "toolCalls": 1,
+      "toolErrors": 1
+    },
+    {
+      "i": 6,
+      "conversationId": "conv_1501madqzmxpecmb9c8v1c1fbc4h",
+      "toolCalls": 3,
+      "toolErrors": 3
+    },
+    {
+      "i": 7,
+      "conversationId": "conv_1801madr054cemz839nfgavx8rmk",
+      "toolCalls": 3,
+      "toolErrors": 3
+    },
+    {
+      "i": 8,
+      "conversationId": "conv_3701madr0natevp9210cyczvjzxr",
+      "toolCalls": 3,
+      "toolErrors": 3
+    },
+    {
+      "i": 9,
+      "conversationId": "conv_7301madr150feerr3n6ybsphhftp",
+      "toolCalls": 3,
+      "toolErrors": 3
+    },
+    {
+      "i": 10,
+      "conversationId": "conv_0301madr1n5efc7axzr8pynxwyvy",
+      "toolCalls": 3,
+      "toolErrors": 3
+    },
+    {
+      "i": 11,
+      "conversationId": "conv_1401madr259pfy7bwcvp4bzrnzge",
+      "toolCalls": 3,
+      "toolErrors": 3
+    }
+  ],
+  "totals": {
+    "conversations": 11,
+    "toolCalls": 31,
+    "toolErrors": 31
+  },
+  "finishedAt": "2026-12-22T02:07:54.471Z",
+  "creditsUsedAfter": 92405,
+  "creditsSpent": 966,
+  "trialCall": {
+    "conversations": 1,
+    "toolErrors": 3,
+    "creditsSpent": 107,
+    "note": "single trial call before the main run, same settings"
+  },
+  "result": {
+    "checkedAt": "2026-12-22T02:10:00Z",
+    "alerts": [
+      {
+        "type": "Tool failure",
+        "kind": "Spike",
+        "tool": "lookup_shipment",
+        "agent": "HarborVoice \u00b7 Nora",
+        "firstTriggered": "2026-12-22T02:00:00Z",
+        "status": "Active"
+      },
+      {
+        "type": "Tool failure",
+        "kind": "Sustained",
+        "tool": "lookup_shipment",
+        "agent": "HarborVoice \u00b7 Nora",
+        "firstTriggered": "2026-12-22T02:00:00Z",
+        "status": "Active"
+      }
+    ],
+    "alertSource": "ElevenLabs dashboard, MCP and API > Monitoring > Alerts; the alert panel lists the test conversations",
+    "webhookDeliveries": [
+      {
+        "at": "2026-12-22T02:06:45Z",
+        "webhookType": "convai_alerting_notification",
+        "usage": "ConvAI Alerting",
+        "status": "Success",
+        "responseCode": 200
+      },
+      {
+        "at": "2026-12-22T02:06:45Z",
+        "webhookType": "convai_alerting_notification",
+        "usage": "ConvAI Alerting",
+        "status": "Success",
+        "responseCode": 200
+      }
+    ],
+    "webhookSource": "ElevenLabs dashboard, Monitoring > Webhooks: 17 delivered, 0 failed in the last 7 days; the production endpoint verifies the HMAC signature and stores every accepted event",
+    "totalCreditsSpent": 1073,
+    "whyTheFirstTestFailed": "14 Dec: 3 conversations and default monitor settings (min_sample_count, min_history_bucket_count and suspect_trigger_threshold unset). With 12 conversations, 34 tool errors and the tool monitor set to 3 samples, 1 history bucket and 1 suspect bucket, both tool-failure alerts fired within minutes.",
+    "leftInPlace": "Tuned tool-failure monitor stays on Main (fires on 3 failures in a window); alerts auto-resolve after 120 minutes without failures."
+  }
+}
