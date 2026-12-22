@@ -4,10 +4,17 @@ Independent toolkit, v0.2.0. Inspect configuration, compare drift, replay outcom
 
 ## Install
 
+Not on npm yet (publication postponed). Install from the repository:
+
 ```sh
-npm install harborvoice-agentops-kit
-npx agentops inspect config.json
+git clone https://github.com/phlppgdfry/harborvoice-ai.git
+cd harborvoice-ai/packages/agentops-kit
+npm install && npm run build
+npm install -g .
+agentops inspect config.json
 ```
+
+Once it is published, this becomes `npm install harborvoice-agentops-kit`.
 
 Node 22 or later. No runtime dependencies.
 
