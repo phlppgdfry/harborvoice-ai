@@ -4,7 +4,7 @@ Updated 9 December 2026 (evening). Dutch close-out with the full list: [AFSLUITI
 
 ## Still open
 
-**Current list (22 December):** see "Wat jij nog moet doen" in [AFSLUITING-DECEMBER-NL.md](AFSLUITING-DECEMBER-NL.md). Done: listening checks, both own-voice clones (IVC and PVC), traces in Grafana Cloud. Postponed: npm publication of the AgentOps Kit (npm's security-key step fails) and the pilot (no participants yet). Workshop dropped by the owner. Nora speaks with Matilda (female), matching her name.
+**Current list (22 December):** see "Wat jij nog moet doen" in [AFSLUITING-DECEMBER-NL.md](AFSLUITING-DECEMBER-NL.md). Done: listening checks, both own-voice clones (IVC and PVC), traces in Grafana Cloud. AgentOps Kit published on npm (`harborvoice-agentops-kit@0.2.0`). Postponed: the pilot (no participants yet). Workshop dropped by the owner. Nora speaks with Matilda (female), matching her name.
 
 1. **Real voice test with a microphone — now optional.** Synthetic calls in EN/NL/FR on 7–8 December covered speech recognition, tool calls, interruption and latency ([december](../december/README.md)). A human test still adds accents, background noise and real hesitation. The script below still applies.
    - Where: <https://harborvoice-ai.vercel.app> on a laptop with Chrome (or a phone) and a headset.
