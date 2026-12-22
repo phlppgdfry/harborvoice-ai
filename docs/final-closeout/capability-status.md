@@ -88,13 +88,13 @@ Results 8 December: [december/README.md](../december/README.md#creative-tools-8-
 
 ### Needs an owner decision (no credits)
 
-| Item                              | Why it waits                                                                                                                                                    |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Server/webhook tools              | **Done 10 Dec**: read-only tool on the public `/api/status`; no new endpoint was needed                                                                         |
-| Publish AgentOps Kit to npm       | **Ready 16 Dec** (metadata, pack and install smoke test); waits only for your `npm login`                                                                       |
-| ElevenLabs Startup Grant          | **Advised against for now (16 Dec)**: needs a company with a product going to market; HarborVoice is a portfolio project ([details](AFSLUITING-DECEMBER-NL.md)) |
-| Pilot, workshop, paying customers | Needs real people                                                                                                                                               |
-| Capability Explorer page          | **Done 16 Dec**: [learn/capabilities.html](https://phlppgdfry.github.io/harborvoice-ai/learn/capabilities.html), generated and checked against this file        |
+| Item                              | Why it waits                                                                                                                                                        |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Server/webhook tools              | **Done 10 Dec**: read-only tool on the public `/api/status`; no new endpoint was needed                                                                             |
+| Publish AgentOps Kit to npm       | **Published 22 Dec** as [`harborvoice-agentops-kit@0.2.0`](https://www.npmjs.com/package/harborvoice-agentops-kit); install from npm and the `agentops` CLI checked |
+| ElevenLabs Startup Grant          | **Advised against for now (16 Dec)**: needs a company with a product going to market; HarborVoice is a portfolio project ([details](AFSLUITING-DECEMBER-NL.md))     |
+| Pilot, workshop, paying customers | Needs real people                                                                                                                                                   |
+| Capability Explorer page          | **Done 16 Dec**: [learn/capabilities.html](https://phlppgdfry.github.io/harborvoice-ai/learn/capabilities.html), generated and checked against this file            |
 
 ### Not possible on this account
 
