@@ -235,12 +235,6 @@ const changes = {
     "docs/december/avatar-lipsync.json",
     "Stock avatar",
   ),
-  alerts: change(
-    "2026-12-10",
-    "configured",
-    "docs/december/alert-test.json",
-    "Set on Main; no alert fired in a 6-error test (alerting is Alpha)",
-  ),
   monitoring: change(
     "2026-12-10",
     "restricted",
@@ -264,6 +258,12 @@ const changes = {
     "verified",
     "docs/december/nora-voice.json",
     "ElevenLabs reports the workspace webhook delivered (HTTP 200) for 3 of 3 calls",
+  ),
+  alerts: change(
+    "2026-12-22",
+    "verified",
+    "docs/december/alert-test-2.json",
+    "Tool-failure alerts (spike and sustained, lookup_shipment) fired after 12 test conversations with 34 tool errors; two convai_alerting_notification webhooks delivered with HTTP 200",
   ),
   ivc: change(
     "2026-12-22",
