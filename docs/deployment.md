@@ -96,3 +96,7 @@ The concurrently merged deployment freeze is retained in `vercel.json` as
 `git.deploymentEnabled=false`: Git pushes do not automatically publish a new Vercel
 deployment. Keep the successful GitHub verification gate and use an intentional reviewed
 deployment/promotion. Do not remove the freeze as a shortcut for a pending status.
+
+## Phone relay token (optional)
+
+`VOICE_TOOLS_TOKEN` lets the Twilio phone relay (github.com/phlppgdfry/harborvoice-twilio) call `POST /api/tools/lookup` and `POST /api/escalations` without the operator token. It opens nothing else: not the workspace, not review decisions. It must differ from `OPERATOR_TOKEN`; generate it with `openssl rand -hex 32` and set it in the Vercel project environment. Tested in `tests/voice-tools-token.test.ts`.

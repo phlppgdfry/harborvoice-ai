@@ -387,6 +387,20 @@ export function createApp(
         return;
       }
     }
+    // A phone relay (the Twilio Conversation Relay server) gets its own token
+    // that opens only the two voice-agent tools: never the workspace, the
+    // operator decisions or anything else the operator token allows.
+    const toolsToken = process.env.VOICE_TOOLS_TOKEN;
+    if (
+      toolsToken &&
+      toolsToken !== process.env.OPERATOR_TOKEN &&
+      req.method === "POST" &&
+      (req.path === "/tools/lookup" || req.path === "/escalations") &&
+      equalSecret(req.headers.authorization || "", `Bearer ${toolsToken}`)
+    ) {
+      next();
+      return;
+    }
     const token = process.env.OPERATOR_TOKEN;
     if (
       token &&
